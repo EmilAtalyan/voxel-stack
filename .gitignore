@@ -1,0 +1,14 @@
+# Local Codex workspace metadata
+.agents/
+.codex/
+work/
+
+# Local browser profiles used for testing
+outputs/chrome-profile/
+outputs/edge-profile/
+
+# Runtime noise
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Открыть Voxel Stack</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --accent: #67d8ff;
+      --text: #f8fafc;
+      --muted: #aab6d3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgb(56 189 248 / 18%), transparent 30rem),
+        radial-gradient(circle at 80% 80%, rgb(99 102 241 / 18%), transparent 28rem),
+        linear-gradient(180deg, #050914, #07111f 55%, #020617);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .card {
+      width: min(90vw, 560px);
+      padding: 36px 42px;
+      border: 1px solid rgb(103 216 255 / 45%);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgb(15 23 42 / 94%), rgb(2 6 23 / 98%));
+      box-shadow: 0 0 35px rgb(56 189 248 / 18%), inset 0 1px 0 rgb(255 255 255 / 8%);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 60px);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    h1 span:first-child {
+      color: #67e8f9;
+      text-shadow: 0 0 22px rgb(103 216 255 / 35%);
+    }
+
+    h1 span:last-child {
+      color: #f8fafc;
+      text-shadow: 0 0 18px rgb(255 255 255 / 20%);
+    }
+
+    p {
+      margin: 22px 0 26px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    a,
+    button {
+      display: grid;
+      width: 100%;
+      min-height: 58px;
+      place-items: center;
+      border: 1px solid rgb(167 243 255 / 72%);
+      border-radius: 14px;
+      background: linear-gradient(90deg, #0891b2, #38bdf8 52%, #0ea5e9);
+      box-shadow: 0 0 22px rgb(56 189 248 / 28%), inset 0 1px 0 rgb(255 255 255 / 25%);
+      color: #f8fdff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 19px;
+      font-weight: 850;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgb(103 216 255 / 36%), inset 0 1px 0 rgb(255 255 255 / 30%);
+      outline: none;
+    }
+
+    .plain-link {
+      display: inline-block;
+      width: auto;
+      min-height: auto;
+      margin-top: 18px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1><span>Voxel</span><br><span>Stack</span></h1>
+    <p>Нажми на ссылку ниже, чтобы открыть игру в отдельном окне или новой вкладке.</p>
+    <a href="index.html" target="_blank" rel="noopener" onclick="window.open('index.html', '_blank', 'noopener,noreferrer,width=1180,height=760'); return false;">Открыть игру в новом окне</a>
+    <a class="plain-link" href="index.html" target="_blank" rel="noopener">Обычная ссылка на игру</a>
+  </main>
+</body>
+</html>

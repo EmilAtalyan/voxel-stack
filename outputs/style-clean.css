@@ -1,0 +1,7166 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #020617;
+  --panel: rgba(3, 15, 34, 0.82);
+  --panel-strong: rgba(5, 22, 45, 0.92);
+  --panel-soft: rgba(14, 116, 144, 0.12);
+  --line: rgba(103, 232, 249, 0.48);
+  --line-soft: rgba(103, 232, 249, 0.24);
+  --cyan: #67e8f9;
+  --cyan-strong: #22d3ee;
+  --blue: #38bdf8;
+  --text: #f8fbff;
+  --muted: #a8bdd5;
+  --danger: #ff4d6d;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 0 32px rgba(34, 211, 238, 0.18);
+  --inner: inset 0 0 24px rgba(34, 211, 238, 0.08);
+  --font: "Russo One", "Arial Black", "Segoe UI", system-ui, sans-serif;
+  --body-font: "Segoe UI", Tahoma, Arial, sans-serif;
+  --game-background-image: url("assets/images/ui/main-menu-bg.png");
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+}
+
+#gameApp {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  min-width: 320px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #020617;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.game-viewport {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(14px, 2.2vw, 28px);
+}
+
+.hidden,
+.screen.hidden {
+  display: none !important;
+}
+
+.global-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #020617;
+}
+
+.global-background-image {
+  position: absolute;
+  inset: -1%;
+  background-image: var(--game-background-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.96;
+  transform: scale(1.01);
+  animation: bgDrift 26s ease-in-out infinite;
+}
+
+.global-background-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(3, 7, 18, 0.08), rgba(2, 6, 23, 0.34) 58%, rgba(2, 6, 23, 0.64)),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.08), rgba(2, 6, 23, 0.46));
+}
+
+.global-background-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.08;
+}
+
+.global-background-particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(103, 232, 249, 0.45) 1px, transparent 1px),
+    radial-gradient(circle, rgba(124, 58, 237, 0.35) 1px, transparent 1px);
+  background-size: 190px 190px, 290px 290px;
+  background-position: 24px 36px, 90px 140px;
+  opacity: 0.12;
+  animation: particlesDrift 28s linear infinite;
+}
+
+.right-voxel-decoration {
+  position: absolute;
+  right: clamp(16px, 4vw, 68px);
+  bottom: clamp(14px, 3.5vh, 54px);
+  width: clamp(180px, 23vw, 360px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.right-voxel-blocks {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 18px rgba(34, 211, 238, 0.46))
+    drop-shadow(0 0 28px rgba(139, 92, 246, 0.28));
+}
+
+.global-frame,
+.global-frame-corners {
+  position: absolute;
+  inset: clamp(10px, 1.6vw, 22px);
+  z-index: 20;
+  pointer-events: none;
+  border: 1px solid rgba(34, 211, 238, 0.52);
+  box-shadow: inset 0 0 38px rgba(34, 211, 238, 0.06);
+}
+
+.global-frame-corners {
+  inset: clamp(18px, 2.4vw, 34px);
+  border-color: rgba(103, 232, 249, 0.18);
+}
+
+@keyframes bgDrift {
+  0%,
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.025) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes particlesDrift {
+  to {
+    transform: translateY(80px);
+  }
+}
+
+.screen-card,
+.main-menu-card,
+.modes-card,
+.settings-card,
+.controls-card,
+.side-panel,
+.board-wrap,
+.game-topbar,
+.overlay-card,
+.music-picker-panel {
+  background:
+    linear-gradient(180deg, rgba(8, 30, 52, 0.84), rgba(2, 10, 28, 0.9));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow), var(--inner);
+  backdrop-filter: blur(12px);
+}
+
+.menu-screen,
+#modesScreen,
+#settingsScreen,
+#controlsScreen {
+  display: grid;
+  place-items: center;
+}
+
+.menu-scene {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.main-menu-card {
+  width: min(92vw, 560px);
+  max-height: min(92dvh, 720px);
+  padding: clamp(20px, 3vh, 30px) clamp(24px, 3vw, 36px);
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: clamp(10px, 1.5vh, 18px);
+  overflow: hidden;
+}
+
+.menu-title-wrap {
+  display: grid;
+  place-items: center;
+}
+
+.menu-logo {
+  display: block;
+  width: min(72%, 340px);
+  max-width: 100%;
+  max-height: clamp(112px, 18vh, 165px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(103, 232, 249, 0.4));
+  user-select: none;
+  pointer-events: none;
+}
+
+.menu-logo-fallback {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(42px, 8vw, 70px);
+  line-height: 0.86;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 22px rgba(103, 232, 249, 0.58);
+}
+
+.logo-line {
+  display: block;
+}
+
+.logo-cyan,
+.logo-accent {
+  color: var(--cyan);
+}
+
+.logo-light {
+  color: #eaf6ff;
+}
+
+.menu-meta {
+  display: grid;
+  gap: 6px;
+  color: #dbeafe;
+  text-align: center;
+  font-size: clamp(16px, 1.8vw, 18px);
+}
+
+.menu-meta p,
+.message {
+  margin: 0;
+}
+
+.selected-mode span,
+.high-score-line span {
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.menu-divider {
+  position: relative;
+  width: min(58%, 280px);
+  height: 20px;
+  margin: 0 auto;
+}
+
+.menu-divider::before,
+.menu-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 18px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+
+.menu-divider::before {
+  left: 0;
+}
+
+.menu-divider::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.menu-divider span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--cyan);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 16px rgba(103, 232, 249, 0.85);
+}
+
+.message {
+  min-height: 20px;
+  color: var(--cyan);
+  text-align: center;
+  font-size: 14px;
+}
+
+.menu-buttons {
+  display: grid;
+  gap: clamp(10px, 1.4vh, 14px);
+  align-content: start;
+}
+
+.menu-button,
+.screen-action,
+.settings-choice-button,
+.music-picker-close,
+.topbar-button,
+.pause-button,
+.mode-card,
+.setting-row,
+.language-option,
+.music-track-option {
+  position: relative;
+  min-height: 58px;
+  border: 1px solid rgba(103, 232, 249, 0.44);
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(8, 35, 62, 0.72), rgba(2, 12, 31, 0.9));
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    opacity 0.2s ease;
+  box-shadow: inset 0 0 18px rgba(14, 165, 233, 0.08);
+}
+
+.menu-button,
+.screen-action {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  font-family: var(--font);
+  font-size: clamp(17px, 1.9vw, 21px);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+/* Back actions do not have a leading icon. Keep their text optically centered. */
+.settings-back-button {
+  grid-template-columns: minmax(0, 1fr) 28px;
+  padding-left: 44px;
+}
+
+.settings-back-button .menu-button-label {
+  grid-column: 1;
+}
+
+.settings-back-button .menu-arrow {
+  grid-column: 2;
+}
+
+.menu-button:hover:not(:disabled),
+.screen-action:hover:not(:disabled),
+.settings-choice-button:hover,
+.music-picker-close:hover,
+.topbar-button:hover,
+.pause-button:hover,
+.menu-button:focus-visible,
+.screen-action:focus-visible,
+.settings-choice-button:focus-visible,
+.music-picker-close:focus-visible,
+.topbar-button:focus-visible,
+.pause-button:focus-visible,
+.setting-row:hover,
+.setting-row:focus-visible,
+.language-option:hover,
+.language-option:focus-visible,
+.music-track-option:hover,
+.music-track-option:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, 0.9);
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.58), rgba(2, 18, 42, 0.94));
+  box-shadow:
+    0 0 22px rgba(34, 211, 238, 0.32),
+    inset 0 0 22px rgba(34, 211, 238, 0.14);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgba(165, 243, 252, 0.96);
+  outline-offset: 3px;
+}
+
+.menu-button:active:not(:disabled),
+.screen-action:active:not(:disabled),
+.settings-choice-button:active,
+.music-track-option:active,
+.language-option:active,
+.setting-row:active {
+  transform: scale(0.985);
+}
+
+.menu-button:disabled {
+  opacity: 0.46;
+  cursor: default;
+  transform: none;
+}
+
+.menu-button:disabled,
+.screen-action:disabled,
+[aria-disabled="true"]:not(.mode-card) {
+  opacity: 0.46;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.menu-button-label,
+.menu-button-text {
+  justify-self: center;
+  min-width: 0;
+  text-align: center;
+  color: #f8fbff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+.menu-icon,
+.menu-button-icon,
+.mode-icon-box,
+.settings-icon,
+.hud-icon,
+.topbar-button-icon,
+.pause-button-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(7, 30, 55, 0.66);
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.12);
+}
+
+.menu-icon img,
+.menu-button-icon img,
+.mode-icon-box img,
+.settings-icon img,
+.hud-icon img,
+.topbar-button-icon img,
+.pause-button-icon img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.55));
+}
+
+.menu-icon-fallback {
+  display: none;
+  color: var(--cyan);
+}
+
+.menu-arrow,
+.mode-arrow,
+.pause-button-arrow,
+.settings-choice-arrow {
+  justify-self: end;
+  color: var(--cyan);
+  font-size: 34px;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(103, 232, 249, 0.8);
+}
+
+.exit {
+  border-color: rgba(255, 77, 109, 0.5);
+}
+
+.exit .menu-button-label,
+.exit .menu-arrow {
+  color: #ff6b84;
+}
+
+.exit:hover:not(:disabled) {
+  border-color: rgba(255, 77, 109, 0.9);
+  box-shadow: 0 0 22px rgba(255, 77, 109, 0.22), inset 0 0 18px rgba(255, 77, 109, 0.12);
+}
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.screen-logo {
+  display: none;
+}
+
+.screen-header h2 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(32px, 4vw, 46px);
+  color: #eaf6ff;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(103, 232, 249, 0.5);
+}
+
+.modes-card,
+.settings-card,
+.controls-card {
+  width: min(92vw, 760px);
+  max-height: calc(100dvh - 48px);
+  padding: clamp(18px, 2.3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mode-list,
+.settings-list,
+.controls-list {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 232, 249, 0.65) rgba(2, 8, 23, 0.35);
+}
+
+.mode-list {
+  display: grid;
+  gap: 12px;
+}
+
+.mode-card {
+  min-height: clamp(68px, 8vh, 82px);
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto 26px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(8, 35, 62, 0.72), rgba(2, 12, 31, 0.86));
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    min-height 0.24s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.mode-card:hover,
+.mode-card:focus-visible,
+.mode-card.is-expanded,
+.mode-card.active {
+  min-height: clamp(104px, 12vh, 126px);
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, 0.92);
+  box-shadow:
+    0 0 22px rgba(103, 232, 249, 0.3),
+    inset 0 0 22px rgba(103, 232, 249, 0.1);
+}
+
+.mode-card.active,
+.mode-card.is-selected {
+  border-color: rgba(103, 232, 249, 1);
+  background: linear-gradient(180deg, rgba(12, 45, 82, 0.92), rgba(3, 16, 38, 0.96));
+  box-shadow:
+    0 0 26px rgba(103, 232, 249, 0.4),
+    inset 0 0 24px rgba(103, 232, 249, 0.14);
+}
+
+.mode-card.locked {
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
+.mode-card.locked:hover,
+.mode-card.locked:focus-visible {
+  border-color: rgba(255, 77, 109, 0.68);
+  box-shadow:
+    0 0 18px rgba(255, 77, 109, 0.24),
+    inset 0 0 18px rgba(255, 77, 109, 0.08);
+}
+
+.mode-content {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.mode-title {
+  font-family: var(--font);
+  font-size: 19px;
+  color: #f8fbff;
+}
+
+.mode-description {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  color: var(--cyan);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: max-height 0.24s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mode-card:hover .mode-description,
+.mode-card:focus-visible .mode-description,
+.mode-card.is-expanded .mode-description,
+.mode-card.active .mode-description {
+  max-height: 86px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mode-status {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.locked-status {
+  color: var(--muted);
+}
+
+.mode-arrow {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.mode-card:hover .mode-arrow,
+.mode-card:focus-visible .mode-arrow {
+  transform: translateX(4px);
+}
+
+.mode-error-shake {
+  animation: modeErrorShake 0.32s ease;
+}
+
+@keyframes modeErrorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.settings-list {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-category {
+  display: grid;
+  gap: 10px;
+}
+
+.settings-category-title,
+.how-to-play h3 {
+  margin: 0 0 4px;
+  color: var(--cyan);
+  font-family: var(--font);
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.setting-row,
+.language-option,
+.settings-row {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(103, 232, 249, 0.26);
+  border-radius: 14px;
+  background: rgba(2, 12, 31, 0.58);
+  color: var(--text);
+}
+
+.settings-label,
+.settings-slider-label {
+  font-weight: 800;
+  color: #f8fbff;
+}
+
+.settings-value,
+.settings-check {
+  color: var(--cyan);
+}
+
+.settings-toggle {
+  min-width: 78px;
+  min-height: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 5px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 999px;
+  background: rgba(2, 8, 23, 0.72);
+  color: var(--cyan);
+  font-weight: 900;
+  box-shadow: inset 0 0 14px rgba(103, 232, 249, 0.08);
+}
+
+.settings-toggle.is-on,
+.toggle-row.is-on {
+  border-color: rgba(103, 232, 249, 0.92);
+  box-shadow:
+    0 0 18px rgba(103, 232, 249, 0.3),
+    inset 0 0 18px rgba(103, 232, 249, 0.1);
+}
+
+.settings-toggle.is-off {
+  border-color: rgba(255, 77, 109, 0.72);
+  color: #ff6b84;
+  box-shadow:
+    0 0 14px rgba(255, 77, 109, 0.18),
+    inset 0 0 14px rgba(255, 77, 109, 0.06);
+}
+
+.toggle-row.is-off {
+  border-color: rgba(255, 77, 109, 0.34);
+}
+
+.settings-sub-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.settings-slider-content {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  grid-column: span 2;
+}
+
+.range-control {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 52px;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--cyan);
+}
+
+.language-options {
+  display: grid;
+  gap: 10px;
+}
+
+.language-option.active,
+.language-option.is-selected,
+.music-track-option.active,
+.music-track-option.is-selected {
+  border-color: rgba(103, 232, 249, 1);
+  background: linear-gradient(180deg, rgba(12, 45, 82, 0.92), rgba(3, 16, 38, 0.96));
+  box-shadow:
+    0 0 24px rgba(103, 232, 249, 0.36),
+    inset 0 0 22px rgba(103, 232, 249, 0.14);
+}
+
+.language-check,
+.music-track-check {
+  justify-self: end;
+  min-width: 24px;
+  color: var(--cyan);
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(103, 232, 249, 0.82);
+}
+
+.settings-choice-button {
+  min-height: 42px;
+  display: inline-grid;
+  grid-template-columns: 1fr 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: var(--cyan);
+}
+
+.settings-back-button {
+  margin-top: 8px;
+}
+
+.controls-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.controls-list li {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 12px;
+  background: rgba(2, 12, 31, 0.58);
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: 8px;
+  background: rgba(3, 15, 34, 0.9);
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.how-to-play {
+  margin-top: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+#gameScreen.game-screen {
+  display: grid;
+  grid-template-rows: 76px minmax(0, 600px);
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 26px);
+}
+
+#gameScreen.game-screen.hidden {
+  display: none !important;
+}
+
+.game-topbar {
+  width: min(100%, 1040px);
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(130px, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+}
+
+.topbar-mode,
+.topbar-actions,
+.mode-info-text {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-mode {
+  justify-self: start;
+  gap: 10px;
+}
+
+.mode-info-text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.mode-name {
+  color: var(--cyan);
+  font-family: var(--font);
+  font-size: 15px;
+}
+
+.topbar-title-wrap {
+  justify-self: center;
+}
+
+.game-topbar h1 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f8fbff;
+  text-shadow: 0 0 18px rgba(103, 232, 249, 0.58);
+}
+
+.topbar-actions {
+  justify-self: end;
+}
+
+.topbar-button {
+  min-height: 50px;
+  display: inline-grid;
+  grid-template-columns: 34px auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-weight: 800;
+}
+
+.topbar-button-icon,
+.hud-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.topbar-button-icon img,
+.hud-icon img {
+  width: 25px;
+  height: 25px;
+}
+
+.game-layout {
+  width: min(100%, 1040px);
+  height: min(600px, calc(100dvh - 132px));
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(170px, 230px) minmax(260px, 360px) minmax(180px, 240px);
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.left-column,
+.right-column {
+  min-width: 0;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vh, 22px);
+}
+
+.side-panel {
+  min-width: 0;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.hold-panel {
+  flex: 0 0 min(34vh, 270px);
+}
+
+.bonus-panel {
+  flex: 1 1 auto;
+  min-height: 170px;
+}
+
+.hud-label,
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #dff8ff;
+  font-family: var(--font);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.label-text {
+  min-width: 0;
+}
+
+#holdCanvas,
+#nextCanvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px auto 0;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.52);
+}
+
+#holdCanvas {
+  width: min(150px, 100%);
+  aspect-ratio: 1;
+}
+
+.keys {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.bonus-list {
+  min-height: 100px;
+  margin-top: 14px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.bonus-empty {
+  min-height: 76px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(103, 232, 249, 0.24);
+  border-radius: 12px;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 14px;
+  text-align: center;
+}
+
+.bonus-message {
+  padding: 8px 10px;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 10px;
+  background: rgba(14, 116, 144, 0.12);
+}
+
+.bonus-title {
+  display: block;
+  color: var(--cyan);
+  font-weight: 900;
+}
+
+.bonus-points {
+  color: #e0f2fe;
+}
+
+.board-wrap {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 1.5vw, 18px);
+  height: 100%;
+}
+
+#gameCanvas {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 2;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.86);
+  box-shadow: 0 0 24px rgba(103, 232, 249, 0.16);
+}
+
+.info-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat {
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 13px;
+  background: rgba(2, 12, 31, 0.5);
+}
+
+.value {
+  color: #f8fbff;
+  font-family: var(--font);
+  font-size: clamp(22px, 3vw, 30px);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.46);
+}
+
+.next-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 14px;
+  background: rgba(2, 12, 31, 0.48);
+}
+
+#nextCanvas {
+  width: min(150px, 100%);
+}
+
+#restartButton,
+.info-panel > .keys {
+  display: none !important;
+}
+
+.game-overlay,
+.music-picker-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.game-overlay.hidden,
+.music-picker-overlay:not(.active) {
+  display: none !important;
+}
+
+.overlay-card {
+  width: min(92vw, 520px);
+  max-height: 86dvh;
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.overlay-card h2 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(38px, 6vw, 56px);
+  color: #f8fbff;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(103, 232, 249, 0.7);
+}
+
+.overlay-details {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.overlay-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.overlay-actions .pause-button {
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 800;
+}
+
+.music-picker-panel {
+  width: min(94vw, 780px);
+  max-height: 86dvh;
+  padding: 22px;
+  overflow-y: auto;
+}
+
+.music-picker-title {
+  font-family: var(--font);
+  font-size: 28px;
+  text-align: center;
+  color: var(--cyan);
+}
+
+.music-picker-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.music-picker-section-title {
+  margin-bottom: 10px;
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.music-picker-list {
+  display: grid;
+  gap: 10px;
+}
+
+.music-track-option {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 12px;
+  background: rgba(2, 12, 31, 0.58);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.music-track-option.active,
+.music-track-option.is-selected {
+  border-color: rgba(103, 232, 249, 1);
+  box-shadow:
+    0 0 24px rgba(103, 232, 249, 0.36),
+    inset 0 0 22px rgba(103, 232, 249, 0.14);
+}
+
+.music-picker-hint {
+  margin-top: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.music-picker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.music-picker-close {
+  min-height: 52px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .main-menu-card {
+    max-height: calc(100dvh - 32px);
+    padding: 16px 26px;
+    gap: 9px;
+  }
+
+  .menu-logo {
+    max-height: 118px;
+  }
+
+  .menu-button {
+    min-height: 50px;
+  }
+
+  #gameScreen.game-screen {
+    grid-template-rows: 64px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .game-topbar {
+    min-height: 62px;
+  }
+
+  .game-layout {
+    height: min(560px, calc(100dvh - 108px));
+    grid-template-columns: minmax(160px, 205px) minmax(250px, 330px) minmax(170px, 220px);
+  }
+
+  .hold-panel {
+    flex-basis: 230px;
+  }
+
+  .bonus-panel {
+    min-height: 150px;
+  }
+
+  .stat {
+    min-height: 48px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .right-voxel-decoration {
+    right: 14px;
+    width: clamp(170px, 19vw, 220px);
+    opacity: 0.78;
+  }
+}
+
+@media (max-width: 900px) {
+  html,
+  body,
+  #gameApp,
+  .game-viewport,
+  .screen-layer {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .screen {
+    overflow-y: auto;
+  }
+
+  .game-viewport {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .global-frame,
+  .global-frame-corners,
+  .right-voxel-decoration {
+    display: none;
+  }
+
+  .main-menu-card {
+    width: min(94vw, 540px);
+    max-height: none;
+  }
+
+  .modes-card,
+  .settings-card,
+  .controls-card {
+    width: min(94vw, 640px);
+    max-height: calc(100dvh - 28px);
+  }
+
+  #gameScreen.game-screen {
+    grid-template-rows: auto auto;
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  .game-topbar,
+  .game-layout {
+    width: min(420px, 100%);
+  }
+
+  .game-topbar {
+    grid-template-columns: 1fr auto;
+    min-height: 64px;
+  }
+
+  .topbar-title-wrap {
+    display: none;
+  }
+
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .left-column,
+  .right-column {
+    display: none;
+  }
+
+  .board-wrap {
+    width: 100%;
+  }
+
+  #gameCanvas {
+    width: min(300px, calc(100vw - 80px));
+    height: auto;
+  }
+
+  .music-picker-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .screen {
+    padding: 12px;
+  }
+
+  .main-menu-card {
+    padding: 18px;
+  }
+
+  .menu-logo {
+    width: min(78%, 280px);
+    max-height: 120px;
+  }
+
+  .menu-button,
+  .screen-action {
+    grid-template-columns: 46px minmax(0, 1fr) 22px;
+    min-height: 52px;
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+
+  .menu-icon,
+  .mode-icon-box,
+  .settings-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .menu-icon img,
+  .mode-icon-box img,
+  .settings-icon img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mode-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 94px;
+  }
+
+  .mode-status,
+  .mode-arrow {
+    display: none;
+  }
+
+  .setting-row,
+  .language-option,
+  .settings-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .settings-value,
+  .settings-check,
+  .settings-choice-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .settings-back-button {
+    grid-template-columns: minmax(0, 1fr) 22px;
+    padding-left: 34px;
+  }
+}
+
+/* Mode themes and hover preview. Hover never changes the saved mode. */
+body.theme-classic {
+  --game-background-image: url("assets/images/ui/main-menu-bg.png");
+  --mode-primary: #67e8f9;
+  --mode-secondary: #38bdf8;
+  --mode-glow: rgba(103, 232, 249, 0.28);
+}
+
+body.theme-relax {
+  --game-background-image: url("assets/images/backgrounds/relax-mode-bg.png");
+  --mode-primary: #2dd4bf;
+  --mode-secondary: #34d399;
+  --mode-glow: rgba(45, 212, 191, 0.28);
+}
+
+body.theme-speed {
+  --game-background-image: url("assets/images/backgrounds/speed-mode-bg.png");
+  --mode-primary: #60a5fa;
+  --mode-secondary: #2563eb;
+  --mode-glow: rgba(96, 165, 250, 0.28);
+}
+
+body.theme-survival {
+  --game-background-image: url("assets/images/backgrounds/survival-mode-bg.png");
+  --mode-primary: #fb923c;
+  --mode-secondary: #f97316;
+  --mode-glow: rgba(251, 146, 60, 0.28);
+}
+
+body.theme-challenge {
+  --game-background-image: url("assets/images/backgrounds/challenge-mode-bg.png");
+  --mode-primary: #c084fc;
+  --mode-secondary: #9333ea;
+  --mode-glow: rgba(192, 132, 252, 0.28);
+}
+
+body.theme-time {
+  --game-background-image: url("assets/images/backgrounds/time-mode-bg.png");
+  --mode-primary: #7dd3fc;
+  --mode-secondary: #0ea5e9;
+  --mode-glow: rgba(125, 211, 252, 0.28);
+}
+
+body.theme-hardcore {
+  --game-background-image: url("assets/images/backgrounds/hardcore-mode-bg.png");
+  --mode-primary: #fb7185;
+  --mode-secondary: #ef4444;
+  --mode-glow: rgba(251, 113, 133, 0.28);
+}
+
+#modesScreen {
+  isolation: isolate;
+}
+
+#modesScreen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 36%, var(--mode-glow), transparent 58%);
+  opacity: 0.34;
+  transition: opacity 220ms ease, background 220ms ease;
+}
+
+body.mode-preview-active #modesScreen::before {
+  opacity: 0.82;
+}
+
+#modesScreen > * {
+  position: relative;
+  z-index: 1;
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.is-expanded {
+  transform: translateY(-2px);
+}
+
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected {
+  border-color: color-mix(in srgb, var(--mode-primary) 58%, transparent);
+  box-shadow:
+    0 0 13px color-mix(in srgb, var(--mode-primary) 16%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--mode-primary) 7%, transparent);
+}
+
+#modesScreen .mode-status.available-status {
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+.relax-save-indicator {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 13px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 10px;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(13, 68, 62, 0.48), rgba(5, 24, 30, 0.72));
+  color: #ccfbf1;
+  font-size: 11px;
+  box-shadow:
+    inset 0 0 14px rgba(45, 212, 191, 0.08),
+    0 0 14px rgba(45, 212, 191, 0.12);
+}
+
+.relax-save-indicator.hidden {
+  display: none !important;
+}
+
+.relax-save-label {
+  color: #eaffff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(45, 212, 191, 0.38);
+}
+
+.relax-save-dots {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.relax-heart {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+
+.relax-heart.active {
+  color: #ff3b6b;
+  -webkit-text-stroke: 0.35px rgba(255, 220, 228, 0.75);
+  text-shadow:
+    0 0 6px rgba(255, 45, 85, 0.85),
+    0 0 12px rgba(255, 45, 85, 0.45),
+    0 0 18px rgba(255, 0, 64, 0.25);
+  filter: drop-shadow(0 0 4px rgba(255, 45, 85, 0.7));
+}
+
+.relax-heart.empty {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(120, 190, 190, 0.3);
+  text-shadow: none;
+  filter: none;
+}
+
+.relax-lives-count {
+  justify-self: end;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(45, 212, 191, 0.3);
+}
+
+body.theme-relax #gameScreen .topbar,
+body.theme-relax #gameScreen .side-panel,
+body.theme-relax #gameScreen .board-wrap {
+  border-color: rgba(45, 212, 191, 0.44);
+  box-shadow:
+    0 0 14px rgba(45, 212, 191, 0.1),
+    inset 0 0 18px rgba(45, 212, 191, 0.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #modesScreen::before,
+  #modesScreen .mode-card {
+    transition: none !important;
+  }
+}
+
+#modesScreen .mode-card.active .mode-description,
+#modesScreen .mode-card.is-selected .mode-description {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected {
+  min-height: clamp(56px, 6.8vh, 72px);
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description,
+#modesScreen .mode-card.is-expanded .mode-description,
+#modesScreen .mode-card.active:hover .mode-description,
+#modesScreen .mode-card.active:focus-visible .mode-description,
+#modesScreen .mode-card.active.is-expanded .mode-description {
+  max-height: 48px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.active.is-expanded,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.is-selected.is-expanded {
+  min-height: clamp(82px, 9.5vh, 102px);
+}
+
+/* Individual mode identity stays local to the mode selection screen. */
+#modesScreen .mode-card {
+  --card-mode-color: #38bdf8;
+  --card-mode-rgb: 56, 189, 248;
+  --mode-color: var(--card-mode-color);
+  --mode-rgb: var(--card-mode-rgb);
+  border-color: rgba(var(--mode-rgb), 0.34);
+  background: linear-gradient(180deg, rgba(8, 20, 45, 0.84), rgba(2, 8, 23, 0.96));
+  box-shadow:
+    0 0 14px rgba(var(--mode-rgb), 0.12),
+    inset 0 0 14px rgba(var(--mode-rgb), 0.05);
+}
+
+#modesScreen .mode-card[data-mode="classic"] {
+  --card-mode-color: #38bdf8;
+  --card-mode-rgb: 56, 189, 248;
+}
+
+#modesScreen .mode-card[data-mode="relax"] {
+  --card-mode-color: #2dd4bf;
+  --card-mode-rgb: 45, 212, 191;
+}
+
+#modesScreen .mode-card[data-mode="speed"] {
+  --card-mode-color: #00cfff;
+  --card-mode-rgb: 0, 207, 255;
+}
+
+#modesScreen .mode-card[data-mode="survival"] {
+  --card-mode-color: #fb923c;
+  --card-mode-rgb: 251, 146, 60;
+}
+
+#modesScreen .mode-card[data-mode="challenge"] {
+  --card-mode-color: #a855f7;
+  --card-mode-rgb: 168, 85, 247;
+}
+
+#modesScreen .mode-card[data-mode="time"],
+#modesScreen .mode-card[data-mode="timed"] {
+  --card-mode-color: #60a5fa;
+  --card-mode-rgb: 96, 165, 250;
+}
+
+#modesScreen .mode-card[data-mode="hardcore"] {
+  --card-mode-color: #ef4444;
+  --card-mode-rgb: 239, 68, 68;
+}
+
+#modesScreen .mode-card .mode-title,
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card .mode-arrow {
+  color: var(--mode-color);
+}
+
+#modesScreen .mode-card .mode-title {
+  text-shadow:
+    0 0 10px rgba(var(--mode-rgb), 0.52),
+    0 0 18px rgba(var(--mode-rgb), 0.2);
+}
+
+#modesScreen .mode-card .mode-description {
+  color: rgba(var(--mode-rgb), 0.92);
+}
+
+#modesScreen .mode-card .mode-icon-box {
+  border-color: rgba(var(--mode-rgb), 0.38);
+  background: rgba(var(--mode-rgb), 0.1);
+  box-shadow:
+    0 0 14px rgba(var(--mode-rgb), 0.34),
+    inset 0 0 12px rgba(var(--mode-rgb), 0.1);
+}
+
+#modesScreen .mode-card .mode-icon-box img {
+  filter:
+    drop-shadow(0 0 8px rgba(var(--mode-rgb), 0.62))
+    drop-shadow(0 0 13px rgba(var(--mode-rgb), 0.3));
+}
+
+#modesScreen .mode-card .mode-status {
+  border-color: rgba(var(--mode-rgb), 0.44);
+  box-shadow:
+    0 0 12px rgba(var(--mode-rgb), 0.16),
+    inset 0 0 10px rgba(var(--mode-rgb), 0.07);
+}
+
+#modesScreen .mode-card .mode-arrow {
+  text-shadow: 0 0 12px rgba(var(--mode-rgb), 0.64);
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible {
+  border-color: rgba(var(--mode-rgb), 0.9);
+  box-shadow:
+    0 0 24px rgba(var(--mode-rgb), 0.34),
+    inset 0 0 22px rgba(var(--mode-rgb), 0.11);
+}
+
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected {
+  border-color: rgba(var(--mode-rgb), 1);
+  background: linear-gradient(180deg, rgba(var(--mode-rgb), 0.18), rgba(2, 8, 23, 0.96));
+  box-shadow:
+    0 0 28px rgba(var(--mode-rgb), 0.42),
+    inset 0 0 24px rgba(var(--mode-rgb), 0.15);
+}
+
+#modesScreen .mode-card.active .mode-title,
+#modesScreen .mode-card.is-selected .mode-title,
+#modesScreen .mode-card.active .mode-status,
+#modesScreen .mode-card.is-selected .mode-status {
+  color: #fff;
+}
+
+#modesScreen .mode-card.locked,
+#modesScreen .mode-card[data-available="false"] {
+  opacity: 0.86;
+}
+
+#modesScreen .mode-card.locked:hover,
+#modesScreen .mode-card.locked:focus-visible,
+#modesScreen .mode-card[data-available="false"]:hover,
+#modesScreen .mode-card[data-available="false"]:focus-visible {
+  border-color: rgba(var(--mode-rgb), 0.68);
+  box-shadow:
+    0 0 21px rgba(var(--mode-rgb), 0.29),
+    inset 0 0 18px rgba(var(--mode-rgb), 0.08);
+}
+
+/* Icon artwork is shown directly; buttons and cards provide the surrounding frame. */
+#mainMenuScreen .menu-icon,
+#mainMenuScreen .menu-button-icon,
+#modesScreen .mode-icon-box,
+#settingsScreen .settings-icon {
+  padding: 0 !important;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#mainMenuScreen .menu-icon img,
+#mainMenuScreen .menu-button-icon img,
+#modesScreen .mode-icon-box img,
+#settingsScreen .settings-icon img {
+  display: block;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+#mainMenuScreen .menu-icon img,
+#mainMenuScreen .menu-button-icon img,
+#settingsScreen .settings-icon img {
+  filter:
+    drop-shadow(0 0 7px rgba(103, 232, 249, 0.58))
+    drop-shadow(0 0 12px rgba(34, 211, 238, 0.22));
+}
+
+#modesScreen .mode-icon-box img {
+  filter:
+    drop-shadow(0 0 8px rgba(var(--mode-rgb), 0.65))
+    drop-shadow(0 0 14px rgba(var(--mode-rgb), 0.32));
+}
+
+/* Active cards stay highlighted, while descriptions open only on interaction. */
+#modesScreen .mode-description {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition:
+    max-height 0.22s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description,
+#modesScreen .mode-card.is-expanded .mode-description {
+  max-height: 48px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#modesScreen .mode-card {
+  grid-template-columns: clamp(46px, 4.2vw, 60px) minmax(0, 1fr) clamp(70px, 7vw, 96px) 24px;
+}
+
+#modesScreen .mode-icon-box {
+  width: clamp(46px, 4.2vw, 60px);
+  height: clamp(46px, 4.2vw, 60px);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: visible;
+  border: 1px solid rgba(var(--mode-rgb), 0.38) !important;
+  border-radius: clamp(12px, 1.1vw, 16px) !important;
+  background: rgba(var(--mode-rgb), 0.1) !important;
+  box-shadow:
+    0 0 16px rgba(var(--mode-rgb), 0.38),
+    inset 0 0 12px rgba(var(--mode-rgb), 0.12) !important;
+}
+
+#modesScreen .mode-icon-box img,
+#modesScreen img.mode-icon {
+  display: block;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 8px rgba(var(--mode-rgb), 0.7))
+    drop-shadow(0 0 14px rgba(var(--mode-rgb), 0.35));
+}
+
+@media (max-width: 560px) {
+  #modesScreen .mode-card {
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+  }
+
+  #modesScreen .mode-icon-box {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Final sizing pass: game, modes and settings share one stable viewport system. */
+:root {
+  --game-panel-title-size: clamp(12px, 1vw, 15px);
+  --game-stat-value-size: clamp(20px, 2vw, 28px);
+  --game-small-text-size: clamp(10px, 0.8vw, 12px);
+}
+
+#modesScreen,
+#settingsScreen {
+  padding: clamp(18px, 2.2vw, 38px);
+  overflow: hidden;
+}
+
+#modesScreen .modes-card,
+#settingsScreen .settings-card {
+  width: min(68vw, 820px);
+  height: min(82%, 680px);
+  max-width: 100%;
+  max-height: 100%;
+  padding: clamp(18px, 2vw, 28px);
+  overflow: hidden;
+}
+
+#modesScreen .screen-header h2,
+#settingsScreen .screen-header h2 {
+  margin: 0 0 clamp(12px, 1.5vh, 20px);
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+#modesScreen .mode-list,
+#settingsScreen .settings-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: clamp(6px, 0.8vw, 10px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 232, 249, 0.65) rgba(2, 8, 23, 0.35);
+}
+
+#modesScreen .mode-list::-webkit-scrollbar,
+#settingsScreen .settings-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+#modesScreen .mode-list::-webkit-scrollbar-track,
+#settingsScreen .settings-list::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(2, 8, 23, 0.35);
+}
+
+#modesScreen .mode-list::-webkit-scrollbar-thumb,
+#settingsScreen .settings-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(103, 232, 249, 0.7);
+  box-shadow: 0 0 10px rgba(103, 232, 249, 0.4);
+}
+
+#modesScreen .mode-list {
+  gap: clamp(9px, 1.1vh, 13px);
+}
+
+#modesScreen .mode-card {
+  min-height: clamp(56px, 6.8vh, 72px);
+  grid-template-columns: clamp(40px, 3.8vw, 50px) minmax(0, 1fr) clamp(70px, 7vw, 96px) 24px;
+  gap: clamp(9px, 1.1vw, 14px);
+  padding: clamp(7px, 0.9vh, 10px) clamp(11px, 1.3vw, 16px);
+  border-radius: clamp(12px, 1.1vw, 16px);
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-expanded {
+  min-height: clamp(82px, 9.5vh, 102px);
+}
+
+#modesScreen .mode-icon-box {
+  width: clamp(38px, 3.6vw, 48px);
+  height: clamp(38px, 3.6vw, 48px);
+  overflow: visible;
+}
+
+#modesScreen .mode-icon-box img,
+#modesScreen img.mode-icon {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+#modesScreen .mode-title {
+  overflow: hidden;
+  font-size: clamp(14px, 1.3vw, 19px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#modesScreen .mode-description {
+  font-size: clamp(10px, 0.8vw, 12px);
+  line-height: 1.3;
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description,
+#modesScreen .mode-card.active .mode-description,
+#modesScreen .mode-card.is-expanded .mode-description {
+  max-height: 46px;
+}
+
+#modesScreen .mode-status {
+  justify-self: end;
+  min-width: 70px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 999px;
+  background: rgba(2, 8, 23, 0.46);
+  font-size: clamp(9px, 0.75vw, 11px);
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+#modesScreen .settings-back-button,
+#settingsScreen .settings-back-button {
+  flex: 0 0 auto;
+  min-height: clamp(46px, 5.8vh, 58px);
+  margin-top: clamp(9px, 1.1vh, 14px);
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+
+#settingsScreen .settings-list {
+  display: grid;
+  gap: clamp(9px, 1.1vh, 13px);
+}
+
+#settingsScreen .settings-category {
+  gap: clamp(7px, 0.9vh, 10px);
+  padding: clamp(9px, 1vw, 13px);
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 15px;
+  background: rgba(2, 8, 23, 0.3);
+}
+
+#settingsScreen .settings-category-title {
+  font-size: clamp(13px, 1.1vw, 17px);
+}
+
+#settingsScreen .setting-row,
+#settingsScreen .settings-row,
+#settingsScreen .language-option {
+  min-height: clamp(46px, 5.6vh, 58px);
+  grid-template-columns: clamp(38px, 3.5vw, 46px) minmax(0, 1fr) auto;
+  gap: clamp(9px, 1vw, 13px);
+  padding: clamp(7px, 0.9vh, 10px) clamp(10px, 1.2vw, 15px);
+}
+
+#settingsScreen .settings-label,
+#settingsScreen .settings-slider-label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(13px, 1.05vw, 16px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settingsScreen .settings-sub-label {
+  overflow: hidden;
+  font-size: clamp(10px, 0.8vw, 12px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settingsScreen input[type="range"] {
+  width: min(100%, 260px);
+}
+
+#settingsScreen .settings-choice-button {
+  min-width: clamp(96px, 9vw, 132px);
+  min-height: 36px;
+  font-size: clamp(11px, 0.9vw, 13px);
+}
+
+#gameScreen.game-screen {
+  grid-template-rows: clamp(60px, 7.5vh, 74px) minmax(0, 600px);
+  gap: clamp(9px, 1.1vh, 13px);
+  padding: clamp(12px, 1.7vw, 24px);
+  font-family: var(--font);
+}
+
+#gameScreen .game-topbar {
+  width: min(100%, 1040px);
+  min-height: clamp(58px, 7.5vh, 74px);
+  grid-template-columns: minmax(190px, 1fr) auto minmax(140px, 1fr);
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: clamp(7px, 0.8vw, 11px) clamp(12px, 1.3vw, 20px);
+  border-radius: clamp(15px, 1.4vw, 20px);
+}
+
+#gameScreen .game-topbar h1 {
+  font-size: clamp(28px, 3.5vw, 43px);
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+#gameScreen .game-layout {
+  width: min(100%, 1000px);
+  height: min(600px, calc(100dvh - 124px));
+  grid-template-columns: minmax(180px, 220px) minmax(300px, 340px) minmax(190px, 230px);
+  gap: clamp(13px, 1.5vw, 20px);
+}
+
+#gameScreen .left-column {
+  gap: clamp(12px, 1.4vh, 18px);
+}
+
+#gameScreen .side-panel {
+  padding: clamp(10px, 1vw, 14px);
+  border-radius: clamp(14px, 1.2vw, 18px);
+}
+
+#gameScreen .hold-panel {
+  flex-basis: min(31vh, 240px);
+}
+
+#gameScreen .bonus-panel {
+  min-height: 170px;
+}
+
+#gameScreen .hud-icon,
+#gameScreen .topbar-button-icon,
+#gameScreen .pause-button-icon {
+  width: clamp(24px, 2vw, 30px);
+  height: clamp(24px, 2vw, 30px);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  padding: 0 !important;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#gameScreen .hud-icon img,
+#gameScreen .topbar-button-icon img,
+#gameScreen .pause-button-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(103, 232, 249, 0.62));
+}
+
+#gameScreen .hud-label,
+#gameScreen .label {
+  min-width: 0;
+  gap: 7px;
+  font-size: var(--game-panel-title-size);
+  white-space: nowrap;
+}
+
+#gameScreen .label-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#gameScreen .keys,
+#gameScreen .small-text {
+  font-size: var(--game-small-text-size);
+}
+
+#gameScreen .board-wrap {
+  height: 100%;
+  padding: clamp(8px, 0.9vw, 13px);
+  border-radius: clamp(16px, 1.4vw, 21px);
+}
+
+#gameScreen #gameCanvas {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 2;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 9px;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.14);
+}
+
+#gameScreen .info-panel {
+  gap: clamp(8px, 1vh, 11px);
+}
+
+#gameScreen .stat {
+  min-height: clamp(48px, 6vh, 58px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 12px;
+}
+
+#gameScreen .stat .value {
+  justify-self: end;
+  max-width: 92px;
+  overflow: hidden;
+  font-size: var(--game-stat-value-size);
+  line-height: 1;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#gameScreen .next-box {
+  padding: clamp(9px, 1vw, 13px);
+  border-radius: 13px;
+}
+
+#gameScreen #holdCanvas {
+  width: min(132px, 100%);
+}
+
+#gameScreen #nextCanvas {
+  width: min(140px, 100%);
+  max-height: 255px;
+}
+
+#gameScreen #pauseButton {
+  min-height: clamp(42px, 5.2vh, 52px);
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  padding: 0 clamp(11px, 1.1vw, 16px);
+  font-size: clamp(13px, 1vw, 16px);
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  #modesScreen .modes-card,
+  #settingsScreen .settings-card {
+    width: min(68vw, 780px);
+    height: min(86%, 620px);
+    padding: 16px 22px;
+  }
+
+  #modesScreen .screen-header h2,
+  #settingsScreen .screen-header h2 {
+    margin-bottom: 12px;
+    font-size: clamp(27px, 3vw, 40px);
+  }
+
+  #modesScreen .mode-card {
+    min-height: 54px;
+  }
+
+  #modesScreen .mode-card:hover,
+  #modesScreen .mode-card:focus-visible,
+  #modesScreen .mode-card.active,
+  #modesScreen .mode-card.is-expanded {
+    min-height: 80px;
+  }
+
+  #settingsScreen .setting-row,
+  #settingsScreen .settings-row,
+  #settingsScreen .language-option {
+    min-height: 44px;
+  }
+
+  #gameScreen .game-layout {
+    height: min(550px, calc(100dvh - 104px));
+    grid-template-columns: minmax(165px, 205px) minmax(270px, 310px) minmax(175px, 215px);
+    gap: 13px;
+  }
+}
+
+@media (max-width: 900px) {
+  #modesScreen,
+  #settingsScreen {
+    padding: 12px;
+  }
+
+  #modesScreen .modes-card,
+  #settingsScreen .settings-card {
+    width: min(94vw, 620px);
+    height: calc(100dvh - 24px);
+    padding: 16px;
+  }
+
+  #modesScreen .mode-card {
+    grid-template-columns: 42px minmax(0, 1fr) 68px 20px;
+    min-height: 58px;
+  }
+
+  #modesScreen .mode-description {
+    display: none;
+  }
+
+  #settingsScreen .setting-row,
+  #settingsScreen .settings-row,
+  #settingsScreen .language-option {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+
+  #gameScreen #gameCanvas {
+    width: min(300px, calc(100vw - 64px));
+    height: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  #modesScreen .mode-card {
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+  }
+
+  #modesScreen .mode-status,
+  #settingsScreen .settings-sub-label {
+    display: none;
+  }
+}
+
+/* Final mode interaction override: active does not mean permanently expanded. */
+#modesScreen .mode-card {
+  grid-template-columns: clamp(46px, 4.2vw, 60px) minmax(0, 1fr) clamp(70px, 7vw, 96px) 24px;
+}
+
+#modesScreen .mode-card.active .mode-description,
+#modesScreen .mode-card.is-selected .mode-description {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description,
+#modesScreen .mode-card.is-expanded .mode-description,
+#modesScreen .mode-card.active:hover .mode-description,
+#modesScreen .mode-card.active:focus-visible .mode-description,
+#modesScreen .mode-card.active.is-expanded .mode-description {
+  max-height: 48px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#modesScreen .mode-icon-box {
+  width: clamp(46px, 4.2vw, 60px);
+  height: clamp(46px, 4.2vw, 60px);
+  overflow: visible;
+  border: 1px solid rgba(var(--mode-rgb), 0.38) !important;
+  border-radius: clamp(12px, 1.1vw, 16px) !important;
+  background: rgba(var(--mode-rgb), 0.1) !important;
+  box-shadow:
+    0 0 16px rgba(var(--mode-rgb), 0.38),
+    inset 0 0 12px rgba(var(--mode-rgb), 0.12) !important;
+}
+
+#modesScreen .mode-icon-box img,
+#modesScreen img.mode-icon {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 8px rgba(var(--mode-rgb), 0.7))
+    drop-shadow(0 0 14px rgba(var(--mode-rgb), 0.35));
+}
+
+@media (max-width: 900px) {
+  #modesScreen .mode-card {
+    grid-template-columns: 48px minmax(0, 1fr) 68px 20px;
+  }
+
+  #modesScreen .mode-icon-box {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  #modesScreen .mode-card {
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+  }
+}
+
+/* Modes polish: clean icon placement and balanced rows. */
+#modesScreen .mode-list {
+  gap: clamp(10px, 1.2vh, 14px);
+  padding-right: clamp(16px, 1.5vw, 22px);
+  scrollbar-color: rgba(103, 232, 249, 0.42) rgba(2, 8, 23, 0.24);
+}
+
+#modesScreen .mode-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#modesScreen .mode-list::-webkit-scrollbar-thumb {
+  background: rgba(103, 232, 249, 0.42);
+  box-shadow: 0 0 7px rgba(103, 232, 249, 0.22);
+}
+
+#modesScreen .mode-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  min-height: clamp(72px, 8vh, 82px);
+  gap: clamp(12px, 1.25vw, 18px);
+  padding: clamp(8px, 1vh, 11px) clamp(14px, 1.4vw, 18px);
+}
+
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected {
+  min-height: clamp(72px, 8vh, 82px);
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.is-expanded,
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.active.is-expanded,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.is-selected.is-expanded {
+  min-height: clamp(96px, 10.5vh, 112px);
+}
+
+#modesScreen .mode-icon-box {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#modesScreen .mode-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+}
+
+#modesScreen .mode-title,
+#modesScreen .mode-status,
+#modesScreen .mode-arrow {
+  align-self: center;
+}
+
+#modesScreen .settings-back-button {
+  min-height: clamp(52px, 6.2vh, 60px);
+  margin-top: clamp(10px, 1.2vh, 14px);
+  border-radius: clamp(12px, 1.1vw, 16px);
+}
+
+@media (max-width: 560px) {
+  #modesScreen .mode-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  #modesScreen .mode-list {
+    padding-right: 12px;
+  }
+}
+
+/* Final game-screen layout: visual sizing only; canvas internals stay unchanged. */
+#gameScreen.game-screen {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  justify-items: center;
+  gap: clamp(10px, 1.2vh, 16px);
+  padding: clamp(12px, 1.4vw, 24px);
+  overflow: hidden;
+}
+
+#gameScreen .game-topbar {
+  width: min(100%, 1080px);
+  min-height: clamp(58px, 7vh, 78px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) auto minmax(160px, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  padding: clamp(8px, 1vw, 14px) clamp(14px, 1.5vw, 22px);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: clamp(16px, 1.5vw, 22px);
+  background: linear-gradient(180deg, rgba(5, 15, 36, 0.72), rgba(2, 8, 23, 0.88));
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.16),
+    inset 0 0 22px rgba(103, 232, 249, 0.06);
+}
+
+#gameScreen .game-topbar h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1;
+  font-weight: 1000;
+  letter-spacing: 0.12em;
+  color: #e9fbff;
+  white-space: nowrap;
+  text-shadow:
+    0 0 12px rgba(103, 232, 249, 0.72),
+    0 0 26px rgba(34, 211, 238, 0.42);
+}
+
+#gameScreen .game-layout {
+  width: min(100%, 1080px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns:
+    minmax(190px, 235px)
+    minmax(300px, 360px)
+    minmax(220px, 270px);
+  gap: clamp(14px, 1.5vw, 22px);
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+#gameScreen .left-column {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(12px, 1.4vh, 18px);
+  align-content: stretch;
+}
+
+#gameScreen .side-panel,
+#gameScreen .hold-panel,
+#gameScreen .bonus-panel {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.2vw, 18px);
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: clamp(16px, 1.4vw, 22px);
+  background: linear-gradient(180deg, rgba(8, 20, 45, 0.76), rgba(2, 8, 23, 0.92));
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.12),
+    inset 0 0 20px rgba(103, 232, 249, 0.05);
+}
+
+#gameScreen .hold-panel,
+#gameScreen .bonus-panel {
+  flex: initial;
+}
+
+#gameScreen .board-wrap,
+#gameScreen .game-board-wrapper {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  justify-self: center;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 1vw, 16px);
+  border: 1px solid rgba(103, 232, 249, 0.38);
+  border-radius: clamp(18px, 1.6vw, 24px);
+  background: linear-gradient(180deg, rgba(8, 20, 45, 0.66), rgba(2, 8, 23, 0.92));
+  box-shadow:
+    0 0 28px rgba(34, 211, 238, 0.18),
+    inset 0 0 24px rgba(103, 232, 249, 0.06);
+}
+
+#gameScreen #gameCanvas {
+  display: block;
+  width: auto !important;
+  height: min(100%, 610px) !important;
+  max-width: min(30vw, 340px);
+  max-height: 100%;
+  aspect-ratio: 1 / 2;
+  border-radius: clamp(10px, 1vw, 14px);
+  background: rgba(2, 6, 23, 0.86);
+}
+
+#gameScreen .right-column,
+#gameScreen .stats-column {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(4, auto) minmax(0, 1fr);
+  gap: clamp(9px, 1.1vh, 13px);
+  align-content: stretch;
+}
+
+#gameScreen .stat,
+#gameScreen .stat-card {
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(52px, 6.2vh, 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 12px);
+  padding: clamp(8px, 1vh, 12px) clamp(11px, 1.2vw, 15px);
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: clamp(14px, 1.2vw, 18px);
+  background: linear-gradient(180deg, rgba(8, 20, 45, 0.78), rgba(2, 8, 23, 0.92));
+}
+
+#gameScreen .stat .label,
+#gameScreen .stat-label {
+  min-width: 0;
+  overflow: visible;
+  font-size: clamp(12px, 0.95vw, 14px);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#gameScreen .stat .label-text {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+#gameScreen .stat .value,
+#gameScreen .stat-value {
+  justify-self: end;
+  min-width: fit-content;
+  max-width: 112px;
+  overflow: hidden;
+  font-size: clamp(20px, 1.85vw, 30px);
+  line-height: 1;
+  font-weight: 1000;
+  color: #fff;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#gameScreen .stat:nth-child(4) .label {
+  font-size: clamp(11px, 0.88vw, 13px);
+}
+
+#gameScreen .stat:nth-child(4) .value {
+  font-size: clamp(19px, 1.7vw, 28px);
+}
+
+#gameScreen .next-box,
+#gameScreen .next-panel {
+  width: 100%;
+  min-height: 0;
+  padding: clamp(11px, 1.2vw, 16px);
+  border-radius: clamp(14px, 1.2vw, 18px);
+}
+
+#gameScreen #nextCanvas,
+#gameScreen .next-preview {
+  display: block;
+  width: min(100%, 170px) !important;
+  height: auto !important;
+  max-height: 100%;
+  margin: 8px auto 0;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.72);
+}
+
+#gameScreen .hud-icon,
+#gameScreen .topbar-button-icon,
+#gameScreen .game-hud-icon,
+#gameScreen .panel-icon,
+#gameScreen .stat-icon,
+#gameScreen .pause-icon,
+#gameScreen .hold-icon,
+#gameScreen .bonus-icon,
+#gameScreen .next-icon,
+#gameScreen .mode-hud-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#gameScreen .hud-icon img,
+#gameScreen .topbar-button-icon img,
+#gameScreen .game-hud-icon img,
+#gameScreen .panel-icon img,
+#gameScreen .stat-icon img,
+#gameScreen .pause-icon img,
+#gameScreen .hold-icon img,
+#gameScreen .bonus-icon img,
+#gameScreen .next-icon img,
+#gameScreen .mode-hud-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 8px rgba(103, 232, 249, 0.65))
+    drop-shadow(0 0 14px rgba(34, 211, 238, 0.28));
+}
+
+body:has(#gameScreen:not(.hidden)) .right-voxel-decoration,
+#gameScreen .right-voxel-blocks,
+#gameScreen .right-voxel-decoration {
+  display: none !important;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  #gameScreen .game-topbar {
+    min-height: 56px;
+  }
+
+  #gameScreen .game-topbar h1 {
+    font-size: clamp(28px, 3.2vw, 42px);
+  }
+
+  #gameScreen .game-layout {
+    grid-template-columns:
+      minmax(170px, 220px)
+      minmax(270px, 340px)
+      minmax(210px, 250px);
+    gap: 14px;
+  }
+
+  #gameScreen #gameCanvas {
+    height: min(100%, 560px) !important;
+  }
+
+  #gameScreen .stat,
+  #gameScreen .stat-card {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 900px) {
+  #gameScreen.game-screen {
+    overflow-y: auto;
+  }
+
+  #gameScreen .game-layout {
+    width: min(100%, 520px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  #gameScreen .left-column,
+  #gameScreen .right-column,
+  #gameScreen .stats-column {
+    display: none;
+  }
+
+  #gameScreen .game-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 54px;
+  }
+
+  #gameScreen .topbar-title-wrap {
+    display: none;
+  }
+
+  #gameScreen #gameCanvas {
+    width: auto !important;
+    height: min(70dvh, 600px) !important;
+    max-width: 92vw;
+  }
+}
+
+/* Compact sizing pass: keep every screen comfortably inside the global frame. */
+#gameScreen.game-screen {
+  padding: clamp(10px, 1.2vw, 18px);
+  gap: clamp(8px, 1vh, 12px);
+}
+
+#gameScreen .game-topbar {
+  width: min(100%, 1060px);
+  min-height: clamp(52px, 6.4vh, 70px);
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: clamp(6px, 0.8vw, 12px) clamp(12px, 1.4vw, 20px);
+  border-radius: clamp(14px, 1.4vw, 20px);
+  overflow: hidden;
+}
+
+#gameScreen .game-topbar h1 {
+  font-size: clamp(30px, 3.6vw, 50px);
+}
+
+#gameScreen .game-layout {
+  width: min(100%, 1040px);
+  height: 100%;
+  max-height: 570px;
+  align-self: center;
+  grid-template-columns:
+    minmax(175px, 220px)
+    minmax(280px, 340px)
+    minmax(200px, 245px);
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+#gameScreen .left-column,
+#gameScreen .right-column,
+#gameScreen .stats-column {
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(8px, 1vh, 14px);
+  overflow: hidden;
+}
+
+#gameScreen .left-column {
+  grid-template-rows: minmax(180px, 0.9fr) minmax(220px, 1.1fr);
+}
+
+#gameScreen .side-panel,
+#gameScreen .hold-panel,
+#gameScreen .bonus-panel,
+#gameScreen .stat-card,
+#gameScreen .stat,
+#gameScreen .next-panel,
+#gameScreen .next-box {
+  padding: clamp(10px, 1.1vw, 16px);
+  border-radius: clamp(14px, 1.2vw, 20px);
+}
+
+#gameScreen .board-wrap,
+#gameScreen .game-board-wrapper {
+  height: min(100%, 570px);
+  align-self: center;
+  padding: clamp(8px, 0.9vw, 14px);
+  border-radius: clamp(16px, 1.4vw, 22px);
+  overflow: hidden;
+}
+
+#gameScreen #gameCanvas {
+  width: auto !important;
+  height: min(100%, 560px) !important;
+  max-width: min(28vw, 320px);
+  max-height: 100%;
+  aspect-ratio: 1 / 2;
+  border-radius: clamp(8px, 0.8vw, 12px);
+}
+
+#gameScreen .stat,
+#gameScreen .stat-card {
+  min-height: clamp(48px, 6vh, 64px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(8px, 1vw, 12px);
+}
+
+#gameScreen .stat-label,
+#gameScreen .stat .label {
+  font-size: clamp(12px, 0.95vw, 14px);
+}
+
+#gameScreen .stat-value,
+#gameScreen .stat .value {
+  max-width: 110px;
+  font-size: clamp(20px, 1.9vw, 30px);
+}
+
+#modesScreen,
+#settingsScreen {
+  width: 100%;
+  height: 100%;
+  padding: clamp(18px, 2vw, 34px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#modesScreen .modes-card,
+#modesScreen .wide-panel,
+#settingsScreen .settings-card,
+#settingsScreen .menu-card {
+  width: min(640px, 48vw);
+  height: min(680px, 82%);
+  max-width: 92vw;
+  max-height: 88%;
+  padding: clamp(20px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: clamp(20px, 1.8vw, 28px);
+}
+
+#settingsScreen .settings-list,
+#modesScreen .mode-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: grid;
+  gap: clamp(8px, 1vh, 12px);
+  padding-right: 10px;
+  padding-bottom: 6px;
+}
+
+#settingsScreen .settings-row,
+#settingsScreen .setting-row,
+#settingsScreen .toggle-row,
+#settingsScreen .range-row,
+#settingsScreen .select-row,
+#settingsScreen .language-option {
+  min-height: clamp(46px, 5.6vh, 60px);
+  grid-template-columns: clamp(34px, 3vw, 44px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  padding: clamp(7px, 0.8vh, 10px) clamp(10px, 1.2vw, 16px);
+  overflow: hidden;
+}
+
+#settingsScreen .setting-title,
+#settingsScreen .settings-title {
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+#settingsScreen .setting-desc,
+#settingsScreen .settings-desc {
+  font-size: clamp(10px, 0.85vw, 12px);
+}
+
+#settingsScreen input[type="range"] {
+  width: min(220px, 18vw);
+}
+
+#modesScreen .mode-card {
+  min-height: clamp(56px, 6.4vh, 68px);
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: clamp(10px, 1.2vw, 16px);
+  padding: clamp(8px, 0.9vh, 11px) clamp(12px, 1.3vw, 18px);
+}
+
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected {
+  min-height: clamp(56px, 6.4vh, 68px);
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.is-expanded,
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.active.is-expanded,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.is-selected.is-expanded {
+  min-height: clamp(86px, 9.5vh, 104px);
+}
+
+#modesScreen .mode-title {
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.1;
+}
+
+#modesScreen .mode-status {
+  min-width: clamp(60px, 5.5vw, 84px);
+  font-size: clamp(10px, 0.85vw, 12px);
+}
+
+#modesScreen .settings-back-button,
+#settingsScreen .settings-back-button {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: clamp(44px, 5.3vh, 58px);
+  margin-top: clamp(8px, 1vh, 14px);
+}
+
+#gameOverlay[data-state="countdown"] {
+  z-index: 80;
+  background: rgba(2, 6, 23, 0.38);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+#gameOverlay[data-state="countdown"] .overlay-card {
+  width: auto;
+  min-width: clamp(180px, 18vw, 280px);
+  min-height: clamp(160px, 20vh, 260px);
+  display: grid;
+  place-items: center;
+  gap: clamp(8px, 1.2vh, 14px);
+  padding: clamp(20px, 2vw, 34px);
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.52);
+  border-radius: clamp(22px, 2vw, 32px);
+  background: linear-gradient(180deg, rgba(5, 15, 36, 0.82), rgba(2, 8, 23, 0.96));
+  box-shadow:
+    0 0 34px rgba(34, 211, 238, 0.3),
+    inset 0 0 26px rgba(103, 232, 249, 0.08);
+}
+
+#gameOverlay[data-state="countdown"] #overlayTitle {
+  font-size: clamp(13px, 1.2vw, 18px);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.82);
+  text-shadow: none;
+}
+
+#gameOverlay[data-state="countdown"] .overlay-details,
+#gameOverlay[data-state="countdown"] .overlay-details p {
+  margin: 0;
+  line-height: 1;
+}
+
+#gameOverlay[data-state="countdown"] .overlay-details strong {
+  display: block;
+  font-family: var(--font);
+  font-size: clamp(86px, 10vw, 150px);
+  line-height: 1;
+  font-weight: 1000;
+  color: #fff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.85),
+    0 0 38px rgba(103, 232, 249, 0.7),
+    0 0 60px rgba(34, 211, 238, 0.45);
+  animation: countdownNumberPop 0.28s ease;
+}
+
+@keyframes countdownNumberPop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  #gameScreen .game-layout {
+    max-height: 530px;
+    grid-template-columns:
+      minmax(165px, 205px)
+      minmax(260px, 315px)
+      minmax(190px, 225px);
+    gap: 12px;
+  }
+
+  #gameScreen #gameCanvas {
+    height: min(100%, 520px) !important;
+  }
+
+  #modesScreen .modes-card,
+  #settingsScreen .settings-card {
+    height: min(86%, 610px);
+  }
+}
+
+@media (max-width: 900px) {
+  #modesScreen .modes-card,
+  #settingsScreen .settings-card {
+    width: min(94vw, 600px);
+    height: calc(100dvh - 28px);
+    max-height: calc(100dvh - 28px);
+    padding: 16px;
+  }
+}
+
+/* Compact Game Over card. Keep this state independent from Pause and Countdown. */
+#gameOverlay[data-state="game-over"] {
+  z-index: 80;
+  padding: clamp(14px, 2vw, 26px);
+  overflow: hidden !important;
+  background: rgba(2, 6, 23, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+#gameOverlay[data-state="game-over"] .overlay-card {
+  width: min(520px, 92vw);
+  max-height: min(660px, calc(100% - 4px));
+  padding: clamp(18px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(10px, 1.35vh, 16px);
+  overflow: hidden !important;
+  border: 1px solid rgba(103, 232, 249, 0.5);
+  border-radius: clamp(20px, 2vw, 28px);
+  background: linear-gradient(180deg, rgba(5, 20, 42, 0.94), rgba(2, 8, 23, 0.98));
+  box-shadow:
+    0 0 34px rgba(34, 211, 238, 0.24),
+    inset 0 0 28px rgba(103, 232, 249, 0.08);
+}
+
+#gameOverlay[data-state="game-over"] #overlayTitle {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.56),
+    0 0 24px rgba(103, 232, 249, 0.38);
+}
+
+#gameOverlay[data-state="game-over"] .overlay-details {
+  min-height: 0;
+  margin: 0;
+  line-height: 1.2;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-stats {
+  display: grid;
+  gap: clamp(4px, 0.65vh, 8px);
+  width: 100%;
+  margin: 0;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-stats p {
+  min-height: clamp(22px, 3vh, 28px);
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  color: rgba(226, 232, 240, 0.82);
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 800;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-stats p:not(.new-record) {
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(103, 232, 249, 0.09);
+}
+
+#gameOverlay[data-state="game-over"] .game-over-stats span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-stats strong {
+  justify-self: end;
+  color: #67e8f9;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 1000;
+  text-align: right;
+  text-shadow: 0 0 10px rgba(103, 232, 249, 0.55);
+}
+
+#gameOverlay[data-state="game-over"] .game-over-xp strong {
+  color: #34d399;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.38);
+}
+
+#gameOverlay[data-state="game-over"] .game-over-tasks strong {
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.32);
+}
+
+#gameOverlay[data-state="game-over"] .game-over-stats .new-record {
+  grid-template-columns: 1fr;
+  min-height: auto;
+  padding: 3px 0;
+  color: #facc15;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.48);
+}
+
+#gameOverlay[data-state="game-over"] .overlay-actions {
+  flex: 0 0 auto;
+  display: grid;
+  gap: clamp(8px, 1vh, 12px);
+  width: 100%;
+  margin-top: auto;
+}
+
+#gameOverlay[data-state="game-over"] .overlay-action-button {
+  width: 100%;
+  min-height: clamp(48px, 6vh, 58px);
+  grid-template-columns: clamp(34px, 3vw, 42px) minmax(0, 1fr) clamp(20px, 2vw, 26px);
+  gap: 10px;
+  padding: 6px clamp(12px, 1.4vw, 18px);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: clamp(13px, 1.2vw, 16px);
+  background: linear-gradient(180deg, rgba(8, 28, 52, 0.82), rgba(2, 10, 28, 0.96));
+  box-shadow: inset 0 0 18px rgba(14, 165, 233, 0.08);
+  color: #f8fbff;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+#gameOverlay[data-state="game-over"] .overlay-action-button:hover,
+#gameOverlay[data-state="game-over"] .overlay-action-button:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(103, 232, 249, 0.92);
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.5), rgba(2, 18, 42, 0.96));
+  box-shadow:
+    0 0 22px rgba(34, 211, 238, 0.32),
+    inset 0 0 20px rgba(34, 211, 238, 0.12);
+}
+
+#gameOverlay[data-state="game-over"] .pause-button-icon {
+  width: clamp(32px, 3vw, 40px);
+  height: clamp(32px, 3vw, 40px);
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#gameOverlay[data-state="game-over"] .pause-button-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 7px rgba(103, 232, 249, 0.62))
+    drop-shadow(0 0 12px rgba(34, 211, 238, 0.24));
+}
+
+#gameOverlay[data-state="game-over"] .pause-button-text {
+  min-width: 0;
+  text-align: center;
+}
+
+#gameOverlay[data-state="game-over"] .pause-button-arrow {
+  font-size: clamp(28px, 2.5vw, 34px);
+}
+
+@media (max-height: 680px) {
+  #gameOverlay[data-state="game-over"] {
+    padding: 10px;
+  }
+
+  #gameOverlay[data-state="game-over"] .overlay-card {
+    max-height: calc(100% - 2px);
+    gap: 8px;
+    padding: 14px 18px;
+  }
+
+  #gameOverlay[data-state="game-over"] #overlayTitle {
+    font-size: clamp(28px, 4vw, 38px);
+  }
+
+  #gameOverlay[data-state="game-over"] .game-over-stats {
+    gap: 2px;
+  }
+
+  #gameOverlay[data-state="game-over"] .game-over-stats p {
+    min-height: 20px;
+    font-size: 12px;
+  }
+
+  #gameOverlay[data-state="game-over"] .game-over-stats strong {
+    font-size: 14px;
+  }
+
+  #gameOverlay[data-state="game-over"] .overlay-action-button {
+    min-height: 44px;
+  }
+}
+
+/* Final Modes layout: one stable row grid and a separate Back action. */
+#modesScreen .modes-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#modesScreen .screen-header {
+  flex: 0 0 auto;
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+}
+
+#modesScreen .mode-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: clamp(10px, 1.15vh, 13px);
+  margin: 0;
+  padding: clamp(9px, 1.1vh, 13px) clamp(18px, 1.6vw, 24px) clamp(12px, 1.4vh, 18px) clamp(4px, 0.5vw, 7px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 10px;
+  scroll-padding-bottom: 16px;
+}
+
+#modesScreen .mode-card,
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected {
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(68px, 7.4vh, 76px);
+  height: auto;
+  display: grid;
+  grid-template-columns: clamp(50px, 4.6vw, 62px) minmax(0, 1fr) clamp(68px, 6.5vw, 92px) clamp(20px, 1.8vw, 26px);
+  align-items: center;
+  justify-items: stretch;
+  column-gap: clamp(10px, 1.2vw, 16px);
+  row-gap: 0;
+  padding: clamp(8px, 0.9vh, 11px) clamp(12px, 1.25vw, 18px);
+  border-radius: clamp(14px, 1.25vw, 17px);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.is-expanded,
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.active.is-expanded,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.is-selected.is-expanded {
+  min-height: clamp(92px, 10.2vh, 112px);
+  transform: translateX(2px);
+}
+
+#modesScreen .mode-icon-box {
+  grid-column: 1;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#modesScreen .mode-content {
+  grid-column: 2;
+  min-width: 0;
+  align-self: center;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  margin: 0;
+  text-align: left;
+}
+
+#modesScreen .mode-title {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#modesScreen .mode-description {
+  width: 100%;
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-3px);
+  font-size: clamp(10px, 0.78vw, 12px);
+  line-height: 1.3;
+  transition:
+    max-height 0.22s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description,
+#modesScreen .mode-card.is-expanded .mode-description,
+#modesScreen .mode-card.active:hover .mode-description,
+#modesScreen .mode-card.active:focus-visible .mode-description,
+#modesScreen .mode-card.active.is-expanded .mode-description,
+#modesScreen .mode-card.is-selected:hover .mode-description,
+#modesScreen .mode-card.is-selected:focus-visible .mode-description,
+#modesScreen .mode-card.is-selected.is-expanded .mode-description {
+  max-height: 48px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#modesScreen .mode-card.active:not(:hover):not(:focus-visible):not(.is-expanded) .mode-description,
+#modesScreen .mode-card.is-selected:not(:hover):not(:focus-visible):not(.is-expanded) .mode-description {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+#modesScreen .mode-status {
+  grid-column: 3;
+  align-self: center;
+  justify-self: stretch;
+  min-width: 0;
+  min-height: clamp(28px, 3.2vh, 34px);
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: 4px clamp(8px, 0.8vw, 12px);
+  border-radius: 999px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#modesScreen .mode-arrow {
+  grid-column: 4;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  margin: 0;
+  font-size: clamp(27px, 2.2vw, 34px);
+  line-height: 1;
+  text-align: center;
+}
+
+#modesScreen #modesBackButton {
+  flex: 0 0 auto;
+  width: calc(100% - clamp(4px, 0.5vw, 7px) - clamp(18px, 1.6vw, 24px));
+  min-height: clamp(50px, 5.8vh, 58px);
+  margin: clamp(14px, 1.7vh, 20px) clamp(18px, 1.6vw, 24px) 0 clamp(4px, 0.5vw, 7px);
+  border-radius: clamp(14px, 1.25vw, 17px);
+}
+
+/* Keep the modes layout, but let the game background show around every mode card. */
+#modesScreen .modes-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Match Settings to Modes without changing its controls or layout geometry. */
+#settingsScreen .settings-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (max-width: 700px) {
+  #modesScreen .mode-list {
+    padding-right: 15px;
+  }
+
+  #modesScreen .mode-card,
+  #modesScreen .mode-card.active,
+  #modesScreen .mode-card.is-selected {
+    grid-template-columns: 48px minmax(0, 1fr) 66px 20px;
+    column-gap: 8px;
+    padding-inline: 10px;
+  }
+
+  #modesScreen .mode-status {
+    padding-inline: 6px;
+    font-size: 9px;
+  }
+
+  #modesScreen #modesBackButton {
+    width: calc(100% - 19px);
+    margin-right: 15px;
+  }
+}
+
+/* Subtle star field on the main menu, above the background and below the UI. */
+#mainMenuScreen .stars-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#mainMenuScreen .menu-scene {
+  position: relative;
+  z-index: 5;
+}
+
+#mainMenuScreen .star {
+  position: absolute;
+  left: var(--star-x);
+  top: var(--star-y);
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: rgba(248, 252, 255, 0.96);
+  opacity: var(--star-opacity);
+  box-shadow:
+    0 0 3px rgba(255, 255, 255, 0.48),
+    0 0 6px rgba(186, 230, 253, 0.20);
+  animation: menuStarTwinkle var(--star-duration) ease-in-out var(--star-delay) infinite;
+  will-change: opacity, transform;
+}
+
+#mainMenuScreen .star-bright {
+  background: #ffffff;
+  box-shadow:
+    0 0 4px rgba(255, 255, 255, 0.72),
+    0 0 10px rgba(125, 211, 252, 0.38);
+}
+
+@keyframes menuStarTwinkle {
+  0%, 100% {
+    opacity: var(--star-opacity-low);
+    transform: translate3d(0, 0, 0) scale(0.84);
+  }
+  50% {
+    opacity: var(--star-opacity);
+    transform: translate3d(0, calc(var(--star-drift) * -1), 0) scale(1);
+  }
+}
+
+@media (max-width: 700px) {
+  #mainMenuScreen .stars-layer {
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mainMenuScreen .star {
+    animation: none;
+    opacity: var(--star-opacity-low);
+  }
+}
+
+/* Final game presentation: one full-screen viewport and one stable HUD grid. */
+html,
+body,
+#gameApp,
+.game-viewport {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#gameApp {
+  display: block;
+}
+
+.game-viewport {
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.global-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.global-background-image {
+  inset: -1%;
+  background-size: cover;
+  background-position: center;
+}
+
+.global-frame,
+.global-frame-corners {
+  display: none;
+}
+
+#gameScreen.game-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  justify-items: center;
+  gap: clamp(10px, 1.4vh, 16px);
+  padding: clamp(12px, 1.5vw, 24px);
+  overflow: hidden;
+}
+
+#gameScreen .game-topbar {
+  width: min(100%, 1120px);
+  min-height: clamp(58px, 7.2vh, 76px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto minmax(160px, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  padding: clamp(8px, 1vh, 13px) clamp(14px, 1.5vw, 22px);
+  border-radius: clamp(16px, 1.5vw, 22px);
+}
+
+#gameScreen .topbar-mode {
+  min-width: 0;
+  justify-self: start;
+}
+
+#gameScreen .topbar-title-wrap {
+  justify-self: center;
+}
+
+#gameScreen .topbar-actions {
+  justify-self: end;
+}
+
+#gameScreen .game-topbar h1 {
+  font-size: clamp(30px, 3.5vw, 48px);
+  letter-spacing: 0.12em;
+}
+
+#gameScreen .game-layout {
+  width: min(100%, 1120px);
+  height: min(100%, 690px);
+  max-height: 690px;
+  min-width: 0;
+  min-height: 0;
+  align-self: center;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns:
+    minmax(190px, 230px)
+    minmax(290px, 340px)
+    minmax(215px, 260px);
+  gap: clamp(14px, 1.55vw, 22px);
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+#gameScreen .left-column {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(12px, 1.4vh, 18px);
+  overflow: hidden;
+}
+
+#gameScreen .hold-panel,
+#gameScreen .bonus-panel {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.2vw, 18px);
+  overflow: hidden;
+}
+
+#gameScreen .hold-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+#gameScreen .bonus-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+#gameScreen #holdCanvas {
+  width: min(100%, 150px) !important;
+  height: auto !important;
+  max-height: 100%;
+  place-self: center;
+  aspect-ratio: 1;
+}
+
+#gameScreen .bonus-list {
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#gameScreen .board-wrap,
+#gameScreen .game-board-wrapper {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 1vw, 16px);
+  overflow: hidden;
+}
+
+#gameScreen #gameCanvas {
+  display: block;
+  width: auto !important;
+  height: calc(100% - (2 * clamp(10px, 1vw, 16px))) !important;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 2;
+}
+
+#gameScreen .info-panel.right-column,
+#gameScreen .right-column.stats-panel {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(4, auto) minmax(0, 1fr);
+  gap: clamp(8px, 1.05vh, 12px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#gameScreen .stat,
+#gameScreen .stat-card {
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(50px, 6.2vh, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 12px);
+  padding: clamp(8px, 0.9vh, 11px) clamp(12px, 1.2vw, 16px);
+  overflow: hidden;
+}
+
+#gameScreen .stat .label,
+#gameScreen .stat-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#gameScreen .stat .label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#gameScreen .stat .value,
+#gameScreen .stat-value {
+  justify-self: end;
+  min-width: fit-content;
+  max-width: 118px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#gameScreen .next-box,
+#gameScreen .next-panel {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: clamp(11px, 1.2vw, 16px);
+  overflow: hidden;
+}
+
+#gameScreen #nextCanvas,
+#gameScreen .next-preview {
+  display: block;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 6px auto 0;
+  place-self: center;
+  aspect-ratio: 5 / 9;
+}
+
+#gameScreen .hud-icon,
+#gameScreen .topbar-button-icon,
+#gameScreen .game-hud-icon,
+#gameScreen .panel-icon,
+#gameScreen .stat-icon,
+#gameScreen .pause-icon,
+#gameScreen .hold-icon,
+#gameScreen .bonus-icon,
+#gameScreen .next-icon,
+#gameScreen .mode-hud-icon {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  #gameScreen.game-screen {
+    gap: 8px;
+    padding: 8px 14px;
+  }
+
+  #gameScreen .game-topbar {
+    min-height: 52px;
+    padding-block: 6px;
+  }
+
+  #gameScreen .game-topbar h1 {
+    font-size: clamp(27px, 3.1vw, 40px);
+  }
+
+  #gameScreen .game-layout {
+    height: 100%;
+    max-height: none;
+    grid-template-columns:
+      minmax(170px, 205px)
+      minmax(260px, 310px)
+      minmax(195px, 230px);
+    gap: 12px;
+  }
+
+  #gameScreen .left-column,
+  #gameScreen .info-panel.right-column,
+  #gameScreen .right-column.stats-panel {
+    gap: 8px;
+  }
+
+  #gameScreen .hold-panel,
+  #gameScreen .bonus-panel,
+  #gameScreen .next-box,
+  #gameScreen .next-panel {
+    padding: 10px;
+  }
+
+  #gameScreen .stat,
+  #gameScreen .stat-card {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+
+  #gameScreen .keys,
+  #gameScreen .small-text {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  #gameScreen.game-screen {
+    padding: 10px;
+    overflow-y: auto;
+  }
+
+  #gameScreen .game-topbar {
+    width: min(100%, 520px);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #gameScreen .topbar-title-wrap {
+    display: none;
+  }
+
+  #gameScreen .game-layout {
+    width: min(100%, 520px);
+    height: min(72dvh, 620px);
+    max-height: 620px;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  #gameScreen .left-column,
+  #gameScreen .info-panel.right-column,
+  #gameScreen .right-column.stats-panel {
+    display: none;
+  }
+}
+
+/* Authoritative visual overrides: keep these after every responsive layout rule. */
+#gameScreen .right-column .hud-label,
+#gameScreen .right-column .label-text,
+#gameScreen .right-column .panel-title {
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.18),
+    0 0 8px rgba(103, 232, 249, 0.12) !important;
+}
+
+#gameScreen .right-column .hud-icon img,
+#gameScreen .right-column .stat-icon img,
+#gameScreen .right-column .panel-icon img {
+  filter:
+    drop-shadow(0 0 4px rgba(103, 232, 249, 0.35))
+    drop-shadow(0 0 8px rgba(103, 232, 249, 0.18)) !important;
+}
+
+#gameScreen .right-column .stat .value,
+#gameScreen .right-column .stat-value,
+#gameScreen #score,
+#gameScreen #lines,
+#gameScreen #level,
+#gameScreen #highScore {
+  display: inline-block;
+  justify-self: end;
+  align-self: center;
+  min-width: 0 !important;
+  max-width: 120px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: #fff;
+  font-size: clamp(20px, 1.8vw, 30px);
+  font-weight: 900;
+  line-height: 1;
+  text-align: right;
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.12),
+    0 0 6px rgba(103, 232, 249, 0.08) !important;
+}
+
+#settingsScreen .settings-choice-button.music-picker-button {
+  min-width: clamp(120px, 12vw, 170px);
+  min-height: clamp(38px, 4.8vh, 48px);
+  display: inline-grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 0 clamp(14px, 1.4vw, 20px);
+  border: 1px solid rgba(103, 232, 249, 0.62);
+  border-radius: clamp(14px, 1.3vw, 18px);
+  background: linear-gradient(180deg, rgba(8, 34, 58, 0.88), rgba(2, 8, 23, 0.96));
+  color: #67e8f9;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 900;
+  box-shadow:
+    0 0 16px rgba(103, 232, 249, 0.20),
+    inset 0 0 14px rgba(103, 232, 249, 0.08);
+}
+
+#settingsScreen .settings-choice-button.music-picker-button:hover {
+  transform: translateY(-2px);
+  border-color: #67e8f9;
+  box-shadow:
+    0 0 22px rgba(103, 232, 249, 0.35),
+    inset 0 0 18px rgba(103, 232, 249, 0.12);
+}
+
+#settingsScreen .settings-choice-button.music-picker-button:active {
+  transform: scale(0.98);
+}
+
+#settingsScreen .music-picker-button .button-arrow {
+  color: #67e8f9;
+  font-size: 22px;
+  line-height: 1;
+  text-shadow: 0 0 9px rgba(103, 232, 249, 0.55);
+}
+
+#modesScreen .mode-card.locked,
+#modesScreen .mode-card[data-available="false"] {
+  cursor: not-allowed;
+}
+
+#modesScreen .mode-card.locked.mode-error,
+#modesScreen .mode-card[data-available="false"].mode-error {
+  border-color: #ff4d5f !important;
+  background: linear-gradient(180deg, rgba(90, 12, 28, 0.78), rgba(18, 4, 12, 0.96)) !important;
+  box-shadow:
+    0 0 26px rgba(255, 77, 95, 0.42),
+    inset 0 0 22px rgba(255, 77, 95, 0.16) !important;
+}
+
+#modesScreen .mode-card.mode-error .mode-title,
+#modesScreen .mode-card.mode-error .mode-status,
+#modesScreen .mode-card.mode-error .mode-arrow {
+  color: #ff4d5f !important;
+  text-shadow:
+    0 0 10px rgba(255, 77, 95, 0.75),
+    0 0 18px rgba(255, 77, 95, 0.35) !important;
+}
+
+/* Player profile: isolated from gameplay layout and existing screen navigation. */
+#mainMenuScreen {
+  position: relative;
+}
+
+.player-profile-button {
+  position: absolute;
+  top: clamp(18px, 3.2vh, 42px);
+  right: clamp(18px, 3.5vw, 58px);
+  z-index: 8;
+  width: clamp(220px, 21vw, 320px);
+  min-height: clamp(70px, 8vh, 88px);
+  display: grid;
+  grid-template-columns: clamp(48px, 4vw, 60px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid rgba(103, 232, 249, 0.46);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(5, 20, 42, 0.88), rgba(2, 8, 23, 0.97));
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.15), inset 0 0 16px rgba(103, 232, 249, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.player-profile-button:hover,
+.player-profile-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, 0.95);
+  box-shadow: 0 0 24px rgba(103, 232, 249, 0.30), inset 0 0 18px rgba(103, 232, 249, 0.10);
+  outline: none;
+}
+
+.player-avatar,
+.profile-avatar-large {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.player-avatar {
+  width: clamp(46px, 4vw, 58px);
+  height: clamp(46px, 4vw, 58px);
+  border-radius: 12px;
+}
+
+.player-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.8);
+  transform-origin: 50% 46%;
+  filter: drop-shadow(0 0 7px rgba(103, 232, 249, 0.45));
+}
+
+.profile-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.35);
+  transform-origin: 50% 48%;
+  filter: drop-shadow(0 0 7px rgba(103, 232, 249, 0.45));
+}
+
+.player-profile-content {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+
+.player-profile-content strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-level-text {
+  color: #67e8f9;
+  font-size: clamp(10px, 0.85vw, 13px);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.player-xp-line,
+.profile-xp-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.20);
+}
+
+.player-xp-line span,
+.profile-xp-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #22d3ee);
+  box-shadow: 0 0 9px rgba(103, 232, 249, 0.55);
+  transition: width 0.35s ease;
+}
+
+.player-xp-text {
+  color: rgba(226, 232, 240, 0.76);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.player-profile-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 2.5vw, 34px);
+  background: rgba(1, 5, 18, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+.player-profile-overlay.hidden {
+  display: none;
+}
+
+.player-profile-panel {
+  position: relative;
+  width: min(92vw, 780px);
+  max-height: min(90dvh, 820px);
+  overflow: auto;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid rgba(103, 232, 249, 0.64);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(6, 24, 49, 0.98), rgba(2, 8, 23, 0.99));
+  color: #fff;
+  box-shadow: 0 0 34px rgba(34, 211, 238, 0.24), inset 0 0 28px rgba(59, 130, 246, 0.08);
+  scrollbar-color: rgba(103, 232, 249, 0.52) rgba(2, 8, 23, 0.55);
+  scrollbar-width: thin;
+}
+
+.player-profile-panel h2 {
+  margin: 0 42px 22px;
+  color: #f8fafc;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 1000;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(103, 232, 249, 0.30);
+}
+
+.profile-close-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: 10px;
+  background: rgba(3, 14, 33, 0.88);
+  color: #bff6ff;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-close-x:hover {
+  border-color: #67e8f9;
+  box-shadow: 0 0 14px rgba(103, 232, 249, 0.28);
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  border-radius: 14px;
+  background: rgba(3, 14, 33, 0.58);
+}
+
+.profile-avatar-large {
+  width: 104px;
+  height: 104px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+}
+
+.profile-identity {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.player-name-block {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.player-name-view {
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: 12px;
+  background: rgba(2, 8, 23, 0.58);
+}
+
+.player-name-copy {
+  min-width: 0;
+}
+
+.profile-label,
+.player-name-field > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #a5f3fc;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#profilePlayerNameText {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 1000;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.20), 0 0 10px rgba(103, 232, 249, 0.14);
+}
+
+.player-name-edit {
+  display: grid;
+  gap: 10px;
+}
+
+.player-name-edit.hidden {
+  display: none !important;
+}
+
+.small-profile-button,
+.name-edit-actions button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(103, 232, 249, 0.46);
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(8, 34, 58, 0.88), rgba(2, 8, 23, 0.96));
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.small-profile-button:hover,
+.name-edit-actions button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(103, 232, 249, 0.95);
+  box-shadow: 0 0 16px rgba(103, 232, 249, 0.26), inset 0 0 14px rgba(103, 232, 249, 0.08);
+}
+
+.name-edit-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#playerNameInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(103, 232, 249, 0.40);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(1, 8, 24, 0.82);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+}
+
+#playerNameInput:focus {
+  border-color: #67e8f9;
+  box-shadow: 0 0 15px rgba(103, 232, 249, 0.20);
+}
+
+.profile-level-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #dbeafe;
+  font-size: 13px;
+}
+
+.profile-level-row strong {
+  color: #67e8f9;
+  text-transform: uppercase;
+}
+
+.profile-progress-note {
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 11px;
+  text-align: right;
+}
+
+.profile-section {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 14px;
+  background: rgba(2, 11, 29, 0.58);
+}
+
+.profile-section h3 {
+  margin: 0 0 14px;
+  color: #a5f3fc;
+  font-size: 14px;
+  font-weight: 1000;
+  letter-spacing: 0.06em;
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-stat-card {
+  min-width: 0;
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: rgba(8, 20, 45, 0.62);
+}
+
+.profile-stat-card span {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-stat-card strong {
+  justify-self: end;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.daily-tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#dailyTasksDate {
+  color: rgba(226, 232, 240, 0.64);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.daily-tasks-list {
+  display: grid;
+  gap: 9px;
+}
+
+.daily-task-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  padding: 10px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 10px;
+  background: rgba(5, 18, 39, 0.75);
+}
+
+.daily-task-card.completed {
+  border-color: rgba(52, 211, 153, 0.46);
+}
+
+.daily-task-card.claimed {
+  opacity: 0.65;
+}
+
+.daily-task-info {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+}
+
+.daily-task-title {
+  overflow: hidden;
+  color: #f8fafc;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.daily-task-progress {
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.daily-task-reward {
+  grid-column: 1 / -1;
+  color: rgba(226, 232, 240, 0.62);
+  font-size: 11px;
+}
+
+.daily-task-button,
+.profile-action {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  border-radius: 10px;
+  background: rgba(4, 20, 43, 0.88);
+  color: #dffaff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.daily-task-button:hover:not(:disabled),
+.profile-action:hover {
+  transform: translateY(-1px);
+  border-color: #67e8f9;
+  box-shadow: 0 0 14px rgba(103, 232, 249, 0.24);
+}
+
+.daily-task-button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.profile-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 18px;
+}
+
+.profile-close-action {
+  min-height: 54px;
+}
+
+.level-up-toast {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  z-index: 95;
+  min-width: 220px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid rgba(103, 232, 249, 0.78);
+  border-radius: 13px;
+  background: rgba(2, 12, 31, 0.96);
+  color: #a5f3fc;
+  font-size: 12px;
+  font-weight: 1000;
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  box-shadow: 0 0 24px rgba(103, 232, 249, 0.26);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.level-up-toast strong {
+  color: #fff;
+  font-size: 24px;
+}
+
+.level-up-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.task-completed-toast-region {
+  position: fixed;
+  right: clamp(14px, 2vw, 32px);
+  bottom: clamp(14px, 2vw, 32px);
+  z-index: 9999;
+  width: min(420px, calc(100vw - 28px));
+  pointer-events: none;
+}
+
+.task-completed-toast {
+  width: 100%;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(103, 232, 249, 0.72);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(8, 20, 45, 0.96), rgba(2, 8, 23, 0.98));
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.28),
+    inset 0 0 18px rgba(103, 232, 249, 0.07);
+  color: #fff;
+  animation:
+    taskToastIn 0.35s ease forwards,
+    taskToastOut 0.35s ease forwards 3.2s;
+}
+
+.task-completed-toast-title {
+  margin-bottom: 8px;
+  color: #67e8f9;
+  font-size: 14px;
+  font-weight: 1000;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 9px rgba(103, 232, 249, 0.46);
+}
+
+.task-completed-toast-name {
+  margin-bottom: 6px;
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.task-completed-toast-reward {
+  color: #34d399;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+@keyframes taskToastIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes taskToastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(18px) scale(0.97); }
+}
+
+@media (max-width: 700px) {
+  .task-completed-toast-region {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-completed-toast {
+    animation-duration: 0.01ms, 0.01ms;
+  }
+}
+
+.game-over-stats .game-over-xp {
+  margin-top: 10px;
+  border-top: 1px solid rgba(103, 232, 249, 0.22);
+  padding-top: 10px;
+  color: #67e8f9;
+}
+
+.game-over-stats .game-over-xp strong {
+  color: #34d399;
+}
+
+.game-over-stats .game-over-tasks {
+  color: #fde68a;
+}
+
+.game-over-stats .game-over-tasks strong {
+  color: #fde047;
+}
+
+@media (max-width: 1120px) {
+  .player-profile-button {
+    top: 14px;
+    right: 14px;
+    width: 58px;
+    min-height: 58px;
+    grid-template-columns: 1fr;
+    padding: 5px;
+  }
+
+  .player-profile-button .player-profile-content {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .player-profile-button {
+    width: 58px;
+    min-height: 58px;
+    grid-template-columns: 1fr;
+    padding: 5px;
+  }
+
+  .player-profile-button .player-profile-content {
+    display: none;
+  }
+
+  .profile-summary {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .profile-avatar-large {
+    width: 74px;
+    height: 74px;
+  }
+}
+
+@media (max-width: 620px) {
+  .player-profile-overlay {
+    padding: 8px;
+  }
+
+  .player-profile-panel {
+    width: 100%;
+    max-height: 96dvh;
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+
+  .player-profile-panel h2 {
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+
+  .profile-summary {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 14px;
+  }
+
+  .profile-identity {
+    width: 100%;
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-task-card {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-task-button {
+    width: 100%;
+  }
+}
+
+/* Main menu: direct-on-background composition. Other screens keep their cards. */
+.right-voxel-decoration,
+.right-voxel-blocks,
+.menu-blocks-decoration,
+.voxel-pile,
+.blocks-pile,
+.menu-decoration-right {
+  display: none !important;
+}
+
+#mainMenuScreen .player-profile-button {
+  z-index: 20;
+}
+
+#mainMenuScreen .menu-scene {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 2.6vh, 32px);
+}
+
+#mainMenuScreen .main-menu-card {
+  width: min(90vw, 520px);
+  max-height: calc(100dvh - 36px);
+  box-sizing: border-box;
+  padding: 0;
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: clamp(8px, 1.2vh, 14px);
+  overflow: visible;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+#mainMenuScreen .menu-title-wrap,
+#mainMenuScreen .menu-meta,
+#mainMenuScreen .menu-divider,
+#mainMenuScreen .message,
+#mainMenuScreen .menu-buttons {
+  width: 100%;
+  min-width: 0;
+}
+
+#mainMenuScreen .menu-logo {
+  width: min(76%, 390px);
+  max-width: 100%;
+  max-height: clamp(118px, 18vh, 178px);
+  margin: 0 auto clamp(6px, 1vh, 12px);
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 12px rgba(103, 232, 249, 0.42))
+    drop-shadow(0 0 22px rgba(34, 211, 238, 0.20));
+}
+
+#mainMenuScreen .menu-meta {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin: 0;
+  color: rgba(238, 248, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+#mainMenuScreen .menu-meta p {
+  margin: 0;
+}
+
+#mainMenuScreen .menu-divider {
+  margin: 1px 0 3px;
+}
+
+#mainMenuScreen .message:empty {
+  display: none;
+}
+
+#mainMenuScreen .menu-buttons {
+  display: grid;
+  gap: clamp(9px, 1.15vh, 13px);
+  align-content: start;
+}
+
+#mainMenuScreen .menu-button {
+  width: 100%;
+  min-height: clamp(54px, 6.4vh, 66px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: clamp(38px, 3.4vw, 46px) minmax(0, 1fr) clamp(24px, 2.2vw, 30px);
+  align-items: center;
+  gap: clamp(10px, 1vw, 14px);
+  padding: clamp(7px, 0.9vh, 10px) clamp(16px, 1.5vw, 22px);
+  border-radius: clamp(13px, 1.2vw, 17px);
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  background: linear-gradient(180deg, rgba(8, 20, 45, 0.80), rgba(2, 8, 23, 0.94));
+  color: #f8fdff;
+  box-shadow:
+    0 0 16px rgba(34, 211, 238, 0.17),
+    inset 0 0 18px rgba(103, 232, 249, 0.055);
+}
+
+#mainMenuScreen .menu-button:hover,
+#mainMenuScreen .menu-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, 0.96);
+  box-shadow:
+    0 0 25px rgba(103, 232, 249, 0.34),
+    inset 0 0 20px rgba(103, 232, 249, 0.11);
+}
+
+#mainMenuScreen .menu-button:active {
+  transform: scale(0.985);
+}
+
+#mainMenuScreen .menu-button.exit-action {
+  border-color: rgba(255, 77, 95, 0.72);
+  background: linear-gradient(180deg, rgba(70, 10, 25, 0.76), rgba(12, 4, 12, 0.95));
+  color: #ff6475;
+}
+
+#mainMenuScreen .menu-button.exit-action:hover,
+#mainMenuScreen .menu-button.exit-action:focus-visible {
+  border-color: rgba(255, 100, 117, 0.98);
+  box-shadow:
+    0 0 24px rgba(255, 77, 95, 0.34),
+    inset 0 0 20px rgba(255, 77, 95, 0.10);
+}
+
+#mainMenuScreen .menu-icon,
+#mainMenuScreen .menu-button-icon {
+  width: clamp(38px, 3.4vw, 46px);
+  height: clamp(38px, 3.4vw, 46px);
+  min-width: 0;
+  padding: 0 !important;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+#mainMenuScreen .menu-icon img,
+#mainMenuScreen .menu-button-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 6px rgba(103, 232, 249, 0.52))
+    drop-shadow(0 0 10px rgba(34, 211, 238, 0.24));
+}
+
+#mainMenuScreen .menu-button-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.1;
+}
+
+#mainMenuScreen .menu-arrow {
+  justify-self: end;
+}
+
+#mainMenuScreen .news-panel,
+#mainMenuScreen .menu-news,
+#mainMenuScreen .news-card,
+#mainMenuScreen .bottom-menu-buttons,
+#mainMenuScreen .menu-bottom-buttons,
+#mainMenuScreen .quick-buttons,
+#mainMenuScreen .social-panel,
+#mainMenuScreen .social-buttons,
+#mainMenuScreen .footer-buttons,
+#mainMenuScreen .menu-footer {
+  display: none !important;
+}
+
+@media (max-height: 720px) {
+  #mainMenuScreen .menu-scene {
+    padding: 12px;
+  }
+
+  #mainMenuScreen .main-menu-card {
+    width: min(88vw, 470px);
+    max-height: calc(100dvh - 24px);
+    gap: 6px;
+  }
+
+  #mainMenuScreen .menu-logo {
+    width: min(68%, 310px);
+    max-height: 108px;
+    margin-bottom: 3px;
+  }
+
+  #mainMenuScreen .menu-buttons {
+    gap: 7px;
+  }
+
+  #mainMenuScreen .menu-button {
+    min-height: 47px;
+    padding-block: 5px;
+  }
+}
+
+@media (max-width: 620px) {
+  #mainMenuScreen .menu-scene {
+    align-items: center;
+    padding: 76px 14px 16px;
+  }
+
+  #mainMenuScreen .main-menu-card {
+    width: min(90vw, 450px);
+    max-height: calc(100dvh - 92px);
+    gap: 7px;
+  }
+
+  #mainMenuScreen .menu-logo {
+    width: min(74%, 300px);
+    max-height: 125px;
+  }
+
+  #mainMenuScreen .menu-button {
+    min-height: 51px;
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    padding: 6px 13px;
+  }
+
+  #mainMenuScreen .menu-icon,
+  #mainMenuScreen .menu-button-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Daily tasks: side tab and a dedicated responsive task window. */
+.daily-tasks-side-button {
+  position: absolute;
+  left: clamp(16px, 2.3vw, 38px);
+  top: 50%;
+  z-index: 18;
+  width: clamp(76px, 6.4vw, 98px);
+  min-height: clamp(190px, 25vh, 256px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 10px;
+  border: 1px solid rgba(103, 232, 249, 0.62);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(8, 24, 48, 0.86), rgba(2, 8, 23, 0.96));
+  color: #f3fdff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.20), inset 0 0 20px rgba(103, 232, 249, 0.07);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.daily-tasks-side-button:hover,
+.daily-tasks-side-button:focus-visible {
+  outline: none;
+  border-color: #67e8f9;
+  background: linear-gradient(180deg, rgba(10, 40, 67, 0.90), rgba(2, 10, 28, 0.97));
+  transform: translateY(-50%) translateX(4px);
+  box-shadow: 0 0 28px rgba(103, 232, 249, 0.38), inset 0 0 24px rgba(103, 232, 249, 0.12);
+}
+
+.daily-tasks-side-button.has-claimable-tasks {
+  border-color: rgba(52, 211, 153, 0.78);
+  box-shadow:
+    0 0 22px rgba(52, 211, 153, 0.24),
+    inset 0 0 18px rgba(52, 211, 153, 0.08);
+}
+
+.daily-tasks-side-button-badge {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  min-width: 30px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #22d3ee, #2563eb);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 1000;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+}
+
+.daily-tasks-side-button-icon,
+.daily-tasks-modal-icon {
+  display: grid;
+  place-items: center;
+  color: #67e8f9;
+  filter: drop-shadow(0 0 7px rgba(103, 232, 249, 0.55));
+}
+
+.daily-tasks-side-button-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.daily-tasks-clipboard-icon {
+  position: relative;
+  width: 27px;
+  height: 32px;
+  display: block;
+  border: 3px solid currentColor;
+  border-radius: 5px;
+  box-shadow: inset 0 0 8px rgba(103, 232, 249, 0.16);
+}
+
+.daily-tasks-clipboard-icon::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 13px;
+  height: 7px;
+  border: 3px solid currentColor;
+  border-radius: 5px 5px 2px 2px;
+  background: #07182e;
+  transform: translateX(-50%);
+}
+
+.daily-tasks-clipboard-icon::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  width: 12px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+
+.daily-tasks-side-button-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: #eafcff;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 1000;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(103, 232, 249, 0.50);
+}
+
+.daily-tasks-side-button-tooltip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  width: max-content;
+  max-width: 230px;
+  padding: 9px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: 9px;
+  background: rgba(2, 10, 27, 0.96);
+  color: #dffaff;
+  font-size: 12px;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-5px, -50%);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.daily-tasks-side-button:hover .daily-tasks-side-button-tooltip,
+.daily-tasks-side-button:focus-visible .daily-tasks-side-button-tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.daily-tasks-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2.5vw, 34px);
+  background: rgba(1, 5, 18, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.daily-tasks-overlay.hidden {
+  display: none;
+}
+
+.daily-tasks-panel {
+  position: relative;
+  width: min(94vw, 900px);
+  max-height: min(91dvh, 850px);
+  overflow: auto;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid rgba(103, 232, 249, 0.62);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(6, 24, 49, 0.985), rgba(2, 8, 23, 0.995));
+  color: #fff;
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.24), inset 0 0 28px rgba(59, 130, 246, 0.08);
+  scrollbar-color: rgba(103, 232, 249, 0.48) rgba(2, 8, 23, 0.55);
+  scrollbar-width: thin;
+}
+
+.daily-tasks-modal-header {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 0 48px 18px 0;
+  border-bottom: 1px solid rgba(103, 232, 249, 0.22);
+}
+
+.daily-tasks-modal-icon {
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(103, 232, 249, 0.32);
+  border-radius: 13px;
+  background: rgba(8, 30, 54, 0.66);
+}
+
+.daily-tasks-modal-header h2 {
+  margin: 0;
+  color: #f8fdff;
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 1000;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 12px rgba(103, 232, 249, 0.26);
+}
+
+.daily-tasks-modal-header p {
+  margin: 5px 0 0;
+  color: rgba(226, 245, 255, 0.72);
+  font-size: 13px;
+}
+
+.daily-tasks-modal-header > strong {
+  padding: 8px 13px;
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: 999px;
+  color: #67e8f9;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.daily-tasks-close-x {
+  z-index: 2;
+}
+
+.daily-tasks-modal-list,
+.daily-tasks-list {
+  display: grid;
+  gap: 16px;
+}
+
+.daily-task-category {
+  --task-color: 103, 232, 249;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.daily-task-category-medium {
+  --task-color: 251, 191, 36;
+}
+
+.daily-task-category-hard {
+  --task-color: 251, 82, 120;
+}
+
+.daily-task-category-title {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  color: rgb(var(--task-color));
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: 0.09em;
+  text-shadow: 0 0 8px rgba(var(--task-color), 0.24);
+}
+
+.daily-task-card {
+  min-width: 0;
+  min-height: 104px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border: 1px solid rgba(var(--task-color), 0.24);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(var(--task-color), 0.065), rgba(2, 9, 25, 0.78));
+  box-shadow: inset 0 0 18px rgba(var(--task-color), 0.035);
+}
+
+.daily-task-card.completed {
+  border-color: rgba(52, 211, 153, 0.62);
+  box-shadow: 0 0 15px rgba(52, 211, 153, 0.14), inset 0 0 16px rgba(52, 211, 153, 0.06);
+}
+
+.daily-task-card.claimed {
+  opacity: 0.58;
+}
+
+.daily-task-info {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+}
+
+.daily-task-title {
+  min-width: 0;
+  color: #f8fafc;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.daily-task-progress {
+  align-self: start;
+  color: rgb(var(--task-color));
+  font-size: 12px;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.daily-task-progress-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.daily-task-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(var(--task-color), 0.68), rgb(var(--task-color)));
+  box-shadow: 0 0 8px rgba(var(--task-color), 0.38);
+  transition: width 0.3s ease;
+}
+
+.daily-task-reward {
+  grid-column: 1 / -1;
+  color: rgba(226, 232, 240, 0.64);
+  font-size: 11px;
+}
+
+.daily-task-button {
+  min-width: 92px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(var(--task-color), 0.45);
+  border-radius: 10px;
+  background: rgba(var(--task-color), 0.08);
+  color: #e9fcff;
+  font-size: 11px;
+  font-weight: 1000;
+}
+
+.daily-task-button:hover:not(:disabled) {
+  border-color: rgb(var(--task-color));
+  box-shadow: 0 0 14px rgba(var(--task-color), 0.24);
+}
+
+.daily-task-button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+@media (max-width: 1100px) {
+  .daily-tasks-side-button {
+    top: auto;
+    bottom: 18px;
+    left: 18px;
+    width: 64px;
+    min-height: 64px;
+    padding: 8px;
+    border-radius: 16px;
+    transform: none;
+  }
+
+  .daily-tasks-side-button:hover,
+  .daily-tasks-side-button:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .daily-tasks-side-button-text {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .daily-tasks-panel {
+    width: 100%;
+    max-height: 96dvh;
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+
+  .daily-tasks-modal-header {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    padding-right: 38px;
+  }
+
+  .daily-tasks-modal-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .daily-tasks-modal-header > strong {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .daily-task-category {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-task-card {
+    min-height: 96px;
+  }
+}
+
+/* Keep the selected Classic mode visible without an overexposed double glow. */
+#modesScreen .mode-card[data-mode="classic"].active,
+#modesScreen .mode-card[data-mode="classic"].is-selected {
+  outline: none;
+  border-color: rgba(103, 232, 249, 0.54);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 48, 70, 0.78),
+    rgba(3, 18, 39, 0.9)
+  );
+  box-shadow:
+    0 0 12px rgba(34, 211, 238, 0.14),
+    inset 0 0 14px rgba(103, 232, 249, 0.06);
+}
+
+#modesScreen .mode-card[data-mode="classic"].active:hover,
+#modesScreen .mode-card[data-mode="classic"].active:focus-visible,
+#modesScreen .mode-card[data-mode="classic"].active.is-expanded,
+#modesScreen .mode-card[data-mode="classic"].is-selected:hover,
+#modesScreen .mode-card[data-mode="classic"].is-selected:focus-visible,
+#modesScreen .mode-card[data-mode="classic"].is-selected.is-expanded {
+  border-color: rgba(103, 232, 249, 0.66);
+  background: linear-gradient(
+    180deg,
+    rgba(16, 54, 78, 0.82),
+    rgba(3, 22, 44, 0.92)
+  );
+  box-shadow:
+    0 0 16px rgba(34, 211, 238, 0.18),
+    inset 0 0 16px rgba(103, 232, 249, 0.08);
+}
+
+/* Detailed Game Over report. The existing overlay and action buttons stay intact. */
+#gameOverlay[data-state="game-over"] .overlay-card {
+  width: min(640px, 94vw);
+  max-height: min(820px, calc(100dvh - 28px));
+}
+
+#gameOverlay[data-state="game-over"] .overlay-details {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 232, 249, 0.42) transparent;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-report {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+#gameOverlay[data-state="game-over"] .new-record {
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  border-radius: 10px;
+  background: rgba(250, 204, 21, 0.07);
+  color: #fde047;
+  font-weight: 1000;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+}
+
+#gameOverlay[data-state="game-over"] .game-over-mode {
+  min-height: 34px;
+  margin: 0;
+  padding: 7px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(103, 232, 249, 0.16);
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-mode strong {
+  color: #67e8f9;
+  text-align: right;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-section {
+  padding: 9px 11px 7px;
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  border-radius: 12px;
+  background: rgba(3, 14, 33, 0.48);
+}
+
+#gameOverlay[data-state="game-over"] .game-over-section h3 {
+  margin: 0 0 6px;
+  color: rgba(165, 243, 252, 0.86);
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: 0.1em;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-list {
+  display: grid;
+  gap: 0;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-list p {
+  min-height: 27px;
+  margin: 0;
+  padding: 4px 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.075);
+  color: rgba(226, 232, 240, 0.78);
+  font-size: clamp(11px, 0.95vw, 14px);
+  font-weight: 750;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-list p:last-child {
+  border-bottom: 0;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-list span {
+  min-width: 0;
+  text-align: left;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-list strong {
+  justify-self: end;
+  color: #f8fdff;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 1000;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-xp strong,
+#gameOverlay[data-state="game-over"] .game-over-task-reward strong {
+  color: #34d399;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-coins strong {
+  color: #fbbf24;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-tasks strong {
+  color: #fde047;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-profile-progress b {
+  margin: 0 4px;
+  color: #67e8f9;
+  font-weight: 1000;
+}
+
+@media (max-height: 700px) {
+  #gameOverlay[data-state="game-over"] .overlay-card {
+    max-height: calc(100dvh - 16px);
+    padding: 14px 18px;
+    gap: 8px;
+  }
+
+  #gameOverlay[data-state="game-over"] #overlayTitle {
+    font-size: clamp(26px, 4vw, 36px);
+  }
+
+  #gameOverlay[data-state="game-over"] .game-over-report {
+    gap: 7px;
+  }
+
+  #gameOverlay[data-state="game-over"] .game-over-section {
+    padding-block: 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  #gameOverlay[data-state="game-over"] .game-over-list p,
+  #gameOverlay[data-state="game-over"] .game-over-mode {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  #gameOverlay[data-state="game-over"] .game-over-list strong {
+    font-size: 12px;
+  }
+}
+
+/* Persistent game-mode theme. Mode-card colors remain independent. */
+:root {
+  --mode-primary: #67e8f9;
+  --mode-secondary: #38bdf8;
+  --mode-accent: #22d3ee;
+  --mode-rgb: 103, 232, 249;
+  --mode-glow: rgba(103, 232, 249, 0.45);
+  --mode-border: rgba(103, 232, 249, 0.65);
+  --mode-text: #eaffff;
+  --mode-icon-hue: 0deg;
+}
+
+body.theme-classic {
+  --mode-primary: #67e8f9;
+  --mode-secondary: #38bdf8;
+  --mode-accent: #22d3ee;
+  --mode-rgb: 103, 232, 249;
+  --mode-glow: rgba(103, 232, 249, 0.45);
+  --mode-border: rgba(103, 232, 249, 0.65);
+  --mode-text: #eaffff;
+  --mode-icon-hue: 0deg;
+}
+
+body.theme-relax {
+  --mode-primary: #2dd4bf;
+  --mode-secondary: #34d399;
+  --mode-accent: #10b981;
+  --mode-rgb: 45, 212, 191;
+  --mode-glow: rgba(45, 212, 191, 0.45);
+  --mode-border: rgba(45, 212, 191, 0.65);
+  --mode-text: #ecfdf5;
+  --mode-icon-hue: -18deg;
+}
+
+body.theme-speed {
+  --mode-primary: #60a5fa;
+  --mode-secondary: #2563eb;
+  --mode-accent: #3b82f6;
+  --mode-rgb: 96, 165, 250;
+  --mode-glow: rgba(96, 165, 250, 0.42);
+  --mode-border: rgba(96, 165, 250, 0.62);
+  --mode-text: #eff6ff;
+  --mode-icon-hue: 10deg;
+}
+
+body.theme-survival {
+  --mode-primary: #fb923c;
+  --mode-secondary: #f97316;
+  --mode-accent: #ea580c;
+  --mode-rgb: 251, 146, 60;
+  --mode-glow: rgba(251, 146, 60, 0.42);
+  --mode-border: rgba(251, 146, 60, 0.62);
+  --mode-text: #fff7ed;
+  --mode-icon-hue: 160deg;
+}
+
+body.theme-challenge {
+  --mode-primary: #c084fc;
+  --mode-secondary: #9333ea;
+  --mode-accent: #a855f7;
+  --mode-rgb: 192, 132, 252;
+  --mode-glow: rgba(192, 132, 252, 0.42);
+  --mode-border: rgba(192, 132, 252, 0.62);
+  --mode-text: #faf5ff;
+  --mode-icon-hue: 70deg;
+}
+
+body.theme-time {
+  --mode-primary: #7dd3fc;
+  --mode-secondary: #0ea5e9;
+  --mode-accent: #38bdf8;
+  --mode-rgb: 125, 211, 252;
+  --mode-glow: rgba(125, 211, 252, 0.42);
+  --mode-border: rgba(125, 211, 252, 0.62);
+  --mode-text: #f0f9ff;
+  --mode-icon-hue: 4deg;
+}
+
+body.theme-hardcore {
+  --mode-primary: #fb7185;
+  --mode-secondary: #ef4444;
+  --mode-accent: #f43f5e;
+  --mode-rgb: 251, 113, 133;
+  --mode-glow: rgba(251, 113, 133, 0.42);
+  --mode-border: rgba(251, 113, 133, 0.62);
+  --mode-text: #fff1f2;
+  --mode-icon-hue: 135deg;
+}
+
+body.theme-classic,
+body.theme-relax,
+body.theme-speed,
+body.theme-survival,
+body.theme-challenge,
+body.theme-time,
+body.theme-hardcore {
+  --line: var(--mode-border);
+  --line-soft: rgba(var(--mode-rgb), 0.24);
+  --cyan: var(--mode-primary);
+  --cyan-strong: var(--mode-accent);
+  --blue: var(--mode-secondary);
+  --panel-soft: rgba(var(--mode-rgb), 0.12);
+  --shadow: 0 0 32px rgba(var(--mode-rgb), 0.18);
+  --inner: inset 0 0 24px rgba(var(--mode-rgb), 0.08);
+}
+
+.global-background-overlay {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(var(--mode-rgb), 0.08), rgba(2, 6, 23, 0.32) 58%, rgba(2, 6, 23, 0.66)),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.08), rgba(2, 6, 23, 0.46));
+  transition: background 260ms ease;
+}
+
+.global-background-grid {
+  background-image:
+    linear-gradient(rgba(var(--mode-rgb), 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--mode-rgb), 0.06) 1px, transparent 1px);
+}
+
+.global-background-particles {
+  background-image:
+    radial-gradient(circle, rgba(var(--mode-rgb), 0.45) 1px, transparent 1px),
+    radial-gradient(circle, rgba(var(--mode-rgb), 0.2) 1px, transparent 1px);
+}
+
+.global-frame {
+  border-color: rgba(var(--mode-rgb), 0.52);
+  box-shadow: inset 0 0 38px rgba(var(--mode-rgb), 0.06);
+}
+
+.global-frame-corners {
+  border-color: rgba(var(--mode-rgb), 0.18);
+}
+
+.right-voxel-blocks {
+  filter:
+    hue-rotate(var(--mode-icon-hue))
+    drop-shadow(0 0 18px rgba(var(--mode-rgb), 0.42))
+    drop-shadow(0 0 28px rgba(var(--mode-rgb), 0.2));
+}
+
+.main-menu-card,
+.player-profile-button,
+.player-profile-panel,
+.daily-tasks-side-button:not(.has-claimable-tasks),
+.daily-tasks-panel,
+.music-picker-panel,
+#gameScreen .game-topbar,
+#gameScreen .side-panel,
+#gameScreen .board-wrap,
+#gameScreen .game-board-wrapper,
+#gameScreen .stat,
+#gameScreen .stat-card,
+#gameScreen .next-box,
+#gameScreen .next-panel,
+#gameOverlay .overlay-card {
+  border-color: rgba(var(--mode-rgb), 0.44);
+  box-shadow:
+    0 0 24px rgba(var(--mode-rgb), 0.14),
+    inset 0 0 22px rgba(var(--mode-rgb), 0.055);
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.menu-button:not(.exit),
+.screen-action,
+#settingsScreen .setting-row,
+#settingsScreen .settings-row,
+#settingsScreen .language-option,
+.settings-choice-button,
+.music-track-option,
+.topbar-button,
+.pause-button,
+#gameOverlay .overlay-action-button {
+  border-color: rgba(var(--mode-rgb), 0.42);
+  box-shadow: inset 0 0 18px rgba(var(--mode-rgb), 0.08);
+}
+
+.menu-button:not(.exit):hover:not(:disabled),
+.menu-button:not(.exit):focus-visible,
+.screen-action:hover:not(:disabled),
+.screen-action:focus-visible,
+#settingsScreen .setting-row:hover,
+#settingsScreen .setting-row:focus-visible,
+#settingsScreen .settings-row:hover,
+#settingsScreen .settings-row:focus-visible,
+#settingsScreen .language-option:hover,
+#settingsScreen .language-option:focus-visible,
+.settings-choice-button:hover,
+.settings-choice-button:focus-visible,
+.music-track-option:hover,
+.music-track-option:focus-visible,
+.topbar-button:hover,
+.topbar-button:focus-visible,
+.pause-button:hover,
+.pause-button:focus-visible,
+#gameOverlay .overlay-action-button:hover,
+#gameOverlay .overlay-action-button:focus-visible {
+  border-color: var(--mode-border);
+  background: linear-gradient(180deg, rgba(var(--mode-rgb), 0.24), rgba(2, 18, 42, 0.94));
+  box-shadow:
+    0 0 22px rgba(var(--mode-rgb), 0.28),
+    inset 0 0 22px rgba(var(--mode-rgb), 0.12);
+}
+
+.selected-mode span,
+.high-score-line span,
+.message,
+.settings-category-title,
+.settings-value,
+.settings-check,
+.settings-choice-button,
+.menu-button:not(.exit) .menu-arrow,
+.screen-action .menu-arrow,
+.pause-button-arrow,
+.mode-name,
+.bonus-title,
+.player-level-text,
+.daily-tasks-side-button-icon,
+.daily-tasks-modal-icon,
+.daily-tasks-modal-header > strong,
+#gameOverlay[data-state="game-over"] .game-over-mode strong,
+#gameOverlay[data-state="game-over"] .game-over-profile-progress b {
+  color: var(--mode-primary);
+}
+
+.screen-header h2,
+#gameScreen .game-topbar h1,
+#gameOverlay #overlayTitle,
+.player-profile-panel h2,
+.daily-tasks-modal-header h2 {
+  color: var(--mode-text);
+  text-shadow:
+    0 0 10px rgba(var(--mode-rgb), 0.38),
+    0 0 22px rgba(var(--mode-rgb), 0.2);
+}
+
+.menu-divider span {
+  background: var(--mode-primary);
+  box-shadow: 0 0 16px rgba(var(--mode-rgb), 0.68);
+}
+
+.menu-divider::before,
+.menu-divider::after {
+  background: linear-gradient(90deg, transparent, var(--mode-primary));
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline-color: color-mix(in srgb, var(--mode-primary) 88%, white);
+}
+
+.settings-toggle:not(.is-off),
+.language-option.active,
+.language-option.is-selected,
+.music-track-option.active,
+.music-track-option.is-selected {
+  border-color: var(--mode-border);
+  color: var(--mode-primary);
+  box-shadow:
+    0 0 18px rgba(var(--mode-rgb), 0.24),
+    inset 0 0 18px rgba(var(--mode-rgb), 0.09);
+}
+
+input[type="range"] {
+  accent-color: var(--mode-primary);
+}
+
+.player-xp-line span,
+.profile-xp-track span,
+.daily-tasks-side-button-badge {
+  background: linear-gradient(90deg, var(--mode-secondary), var(--mode-accent));
+  box-shadow: 0 0 9px rgba(var(--mode-rgb), 0.48);
+}
+
+.profile-close-x,
+.daily-tasks-modal-icon,
+.profile-summary,
+.profile-section,
+.profile-stat-card,
+.daily-tasks-modal-header,
+#gameOverlay[data-state="game-over"] .game-over-mode,
+#gameOverlay[data-state="game-over"] .game-over-section,
+#gameOverlay[data-state="game-over"] .game-over-list p {
+  border-color: rgba(var(--mode-rgb), 0.22);
+}
+
+.profile-close-x:hover,
+.profile-close-x:focus-visible {
+  border-color: var(--mode-border);
+  color: var(--mode-primary);
+  box-shadow: 0 0 14px rgba(var(--mode-rgb), 0.26);
+}
+
+#gameScreen #gameCanvas {
+  box-shadow: 0 0 24px rgba(var(--mode-rgb), 0.14);
+}
+
+#gameScreen .stat .value,
+#gameScreen .stat-value {
+  color: var(--mode-primary);
+  text-shadow: 0 0 6px rgba(var(--mode-rgb), 0.18);
+}
+
+#gameScreen #nextCanvas,
+#gameScreen .next-preview,
+#gameScreen .bonus-empty,
+#gameScreen .bonus-message {
+  border-color: rgba(var(--mode-rgb), 0.22);
+}
+
+#gameScreen .bonus-message {
+  background: rgba(var(--mode-rgb), 0.09);
+}
+
+.menu-logo,
+.menu-button-icon img,
+.settings-icon img,
+#gameScreen .hud-icon img,
+#gameScreen .topbar-button-icon img,
+#gameScreen .game-hud-icon img,
+#gameScreen .panel-icon img,
+#gameScreen .stat-icon img,
+#gameOverlay .pause-button-icon img {
+  filter:
+    hue-rotate(var(--mode-icon-hue))
+    drop-shadow(0 0 7px rgba(var(--mode-rgb), 0.48));
+}
+
+#gameOverlay[data-state="game-over"] .overlay-details {
+  scrollbar-color: rgba(var(--mode-rgb), 0.42) transparent;
+}
+
+/* Relax uses dark turquoise glass surfaces instead of the classic blue tint. */
+body.theme-relax .main-menu-card,
+body.theme-relax .player-profile-button,
+body.theme-relax .player-profile-panel,
+body.theme-relax .daily-tasks-side-button:not(.has-claimable-tasks),
+body.theme-relax .daily-tasks-panel,
+body.theme-relax .music-picker-panel,
+body.theme-relax #gameOverlay .overlay-card {
+  background:
+    linear-gradient(180deg, rgba(7, 47, 48, 0.9), rgba(2, 18, 27, 0.96)),
+    rgba(2, 18, 27, 0.94);
+}
+
+body.theme-relax .menu-button:not(.exit),
+body.theme-relax .screen-action,
+body.theme-relax #settingsScreen .setting-row,
+body.theme-relax #settingsScreen .settings-row,
+body.theme-relax #settingsScreen .language-option,
+body.theme-relax .settings-choice-button,
+body.theme-relax .music-track-option,
+body.theme-relax .topbar-button,
+body.theme-relax .pause-button,
+body.theme-relax #gameOverlay .overlay-action-button {
+  background:
+    linear-gradient(180deg, rgba(8, 58, 57, 0.66), rgba(2, 22, 31, 0.92));
+}
+
+body.theme-relax .menu-button:not(.exit):hover:not(:disabled),
+body.theme-relax .menu-button:not(.exit):focus-visible,
+body.theme-relax .screen-action:hover:not(:disabled),
+body.theme-relax .screen-action:focus-visible,
+body.theme-relax #settingsScreen .setting-row:hover,
+body.theme-relax #settingsScreen .setting-row:focus-visible,
+body.theme-relax #settingsScreen .settings-row:hover,
+body.theme-relax #settingsScreen .settings-row:focus-visible,
+body.theme-relax #settingsScreen .language-option:hover,
+body.theme-relax #settingsScreen .language-option:focus-visible,
+body.theme-relax .settings-choice-button:hover,
+body.theme-relax .settings-choice-button:focus-visible,
+body.theme-relax .music-track-option:hover,
+body.theme-relax .music-track-option:focus-visible,
+body.theme-relax .topbar-button:hover,
+body.theme-relax .topbar-button:focus-visible,
+body.theme-relax .pause-button:hover,
+body.theme-relax .pause-button:focus-visible,
+body.theme-relax #gameOverlay .overlay-action-button:hover,
+body.theme-relax #gameOverlay .overlay-action-button:focus-visible {
+  background:
+    linear-gradient(180deg, rgba(16, 122, 104, 0.46), rgba(2, 32, 38, 0.96));
+}
+
+body.theme-relax #gameScreen .game-topbar,
+body.theme-relax #gameScreen .side-panel,
+body.theme-relax #gameScreen .board-wrap,
+body.theme-relax #gameScreen .game-board-wrapper,
+body.theme-relax #gameScreen .stat,
+body.theme-relax #gameScreen .stat-card,
+body.theme-relax #gameScreen .next-box,
+body.theme-relax #gameScreen .next-panel {
+  background:
+    linear-gradient(180deg, rgba(6, 48, 48, 0.72), rgba(2, 18, 28, 0.94));
+}
+
+body.theme-relax #gameScreen #gameCanvas,
+body.theme-relax #gameScreen #holdCanvas,
+body.theme-relax #gameScreen #nextCanvas,
+body.theme-relax #gameScreen .next-preview {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(45, 212, 191, 0.07), transparent 54%),
+    rgba(2, 15, 24, 0.9);
+}
+
+body.theme-relax .profile-summary,
+body.theme-relax .profile-section,
+body.theme-relax .profile-stat-card,
+body.theme-relax .daily-tasks-modal-icon,
+body.theme-relax #gameOverlay[data-state="game-over"] .game-over-section {
+  background: rgba(4, 42, 42, 0.42);
+}
+
+body.theme-relax .global-background-overlay {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.13), rgba(2, 17, 28, 0.28) 56%, rgba(2, 8, 23, 0.68)),
+    linear-gradient(180deg, rgba(2, 24, 31, 0.08), rgba(2, 18, 27, 0.48));
+}
+
+/* Restore each mode card's own hover color and glow. */
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.is-expanded,
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.active.is-expanded,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.is-selected.is-expanded {
+  border-color: rgba(var(--mode-rgb), 0.92) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--mode-rgb), 0.2), rgba(2, 8, 23, 0.96)) !important;
+  box-shadow:
+    0 0 24px rgba(var(--mode-rgb), 0.38),
+    0 0 42px rgba(var(--mode-rgb), 0.14),
+    inset 0 0 22px rgba(var(--mode-rgb), 0.12) !important;
+}
+
+#modesScreen .mode-card:hover .mode-icon-box img,
+#modesScreen .mode-card:focus-visible .mode-icon-box img,
+#modesScreen .mode-card.is-expanded .mode-icon-box img {
+  filter:
+    drop-shadow(0 0 8px rgba(var(--mode-rgb), 0.82))
+    drop-shadow(0 0 16px rgba(var(--mode-rgb), 0.42)) !important;
+}
+
+/* Complete Relax palette: remove the remaining hard-coded blue surfaces. */
+body.theme-relax #mainMenuScreen .menu-button:not(.exit):not(.exit-action),
+body.theme-relax .profile-close-action,
+body.theme-relax .small-profile-button,
+body.theme-relax .name-edit-actions button,
+body.theme-relax .profile-action,
+body.theme-relax .daily-task-button,
+body.theme-relax #settingsScreen .music-picker-button,
+body.theme-relax .music-picker-close {
+  border-color: rgba(45, 212, 191, 0.56) !important;
+  background:
+    linear-gradient(180deg, rgba(7, 70, 62, 0.72), rgba(2, 24, 29, 0.96)) !important;
+  color: #dffcf5 !important;
+  box-shadow:
+    0 0 17px rgba(16, 185, 129, 0.16),
+    inset 0 0 18px rgba(45, 212, 191, 0.08) !important;
+}
+
+body.theme-relax #mainMenuScreen .menu-button:not(.exit):not(.exit-action):hover:not(:disabled),
+body.theme-relax #mainMenuScreen .menu-button:not(.exit):not(.exit-action):focus-visible,
+body.theme-relax .profile-close-action:hover,
+body.theme-relax .profile-close-action:focus-visible,
+body.theme-relax .small-profile-button:hover,
+body.theme-relax .small-profile-button:focus-visible,
+body.theme-relax .name-edit-actions button:hover,
+body.theme-relax .name-edit-actions button:focus-visible,
+body.theme-relax .profile-action:hover,
+body.theme-relax .profile-action:focus-visible,
+body.theme-relax .daily-task-button:hover:not(:disabled),
+body.theme-relax .daily-task-button:focus-visible,
+body.theme-relax #settingsScreen .music-picker-button:hover,
+body.theme-relax #settingsScreen .music-picker-button:focus-visible,
+body.theme-relax .music-picker-close:hover,
+body.theme-relax .music-picker-close:focus-visible {
+  border-color: rgba(94, 234, 212, 0.94) !important;
+  background:
+    linear-gradient(180deg, rgba(12, 112, 92, 0.62), rgba(2, 35, 37, 0.98)) !important;
+  box-shadow:
+    0 0 24px rgba(45, 212, 191, 0.3),
+    inset 0 0 20px rgba(45, 212, 191, 0.13) !important;
+}
+
+body.theme-relax .player-profile-button,
+body.theme-relax .player-profile-panel,
+body.theme-relax .music-picker-panel,
+body.theme-relax .daily-tasks-panel {
+  border-color: rgba(45, 212, 191, 0.5) !important;
+  background:
+    linear-gradient(180deg, rgba(5, 48, 45, 0.96), rgba(2, 18, 25, 0.99)) !important;
+  box-shadow:
+    0 0 28px rgba(16, 185, 129, 0.18),
+    inset 0 0 26px rgba(45, 212, 191, 0.07) !important;
+  scrollbar-color: rgba(45, 212, 191, 0.52) rgba(2, 18, 25, 0.55);
+}
+
+body.theme-relax .player-profile-button:hover,
+body.theme-relax .player-profile-button:focus-visible {
+  border-color: rgba(94, 234, 212, 0.92) !important;
+  box-shadow:
+    0 0 24px rgba(45, 212, 191, 0.28),
+    inset 0 0 18px rgba(45, 212, 191, 0.1) !important;
+}
+
+body.theme-relax .profile-summary,
+body.theme-relax .player-name-view,
+body.theme-relax .profile-section,
+body.theme-relax .profile-stat-card,
+body.theme-relax .daily-task-card,
+body.theme-relax .daily-tasks-modal-header,
+body.theme-relax .music-picker-section,
+body.theme-relax #playerNameInput {
+  border-color: rgba(45, 212, 191, 0.24) !important;
+  background: rgba(3, 50, 45, 0.44) !important;
+}
+
+body.theme-relax .profile-close-x {
+  border-color: rgba(45, 212, 191, 0.44) !important;
+  background: rgba(3, 47, 43, 0.86) !important;
+  color: #bdfbf0 !important;
+}
+
+body.theme-relax .profile-close-x:hover,
+body.theme-relax .profile-close-x:focus-visible {
+  border-color: rgba(94, 234, 212, 0.94) !important;
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.3) !important;
+}
+
+body.theme-relax .player-level-text,
+body.theme-relax .profile-label,
+body.theme-relax .player-name-field > span,
+body.theme-relax .profile-level-row strong,
+body.theme-relax .profile-section h3,
+body.theme-relax .daily-task-progress,
+body.theme-relax .music-picker-title,
+body.theme-relax .music-picker-section-title,
+body.theme-relax .music-picker-value,
+body.theme-relax #settingsScreen .music-picker-button .button-arrow,
+body.theme-relax .music-track-check {
+  color: #5eead4 !important;
+  text-shadow: 0 0 10px rgba(45, 212, 191, 0.36) !important;
+}
+
+body.theme-relax .player-avatar img,
+body.theme-relax .profile-avatar-large img {
+  filter: hue-rotate(-18deg) drop-shadow(0 0 7px rgba(45, 212, 191, 0.48)) !important;
+}
+
+body.theme-relax .music-picker-overlay,
+body.theme-relax .player-profile-overlay,
+body.theme-relax .daily-tasks-overlay {
+  background: rgba(1, 16, 20, 0.72) !important;
+}
+
+body.theme-relax .music-track-option {
+  border-color: rgba(45, 212, 191, 0.3) !important;
+  background:
+    linear-gradient(180deg, rgba(5, 61, 55, 0.58), rgba(2, 23, 29, 0.9)) !important;
+}
+
+body.theme-relax .music-track-option:hover,
+body.theme-relax .music-track-option:focus-visible,
+body.theme-relax .music-track-option.active,
+body.theme-relax .music-track-option.is-selected {
+  border-color: rgba(94, 234, 212, 0.88) !important;
+  background:
+    linear-gradient(180deg, rgba(12, 104, 87, 0.62), rgba(2, 31, 35, 0.96)) !important;
+  box-shadow:
+    0 0 21px rgba(45, 212, 191, 0.27),
+    inset 0 0 19px rgba(45, 212, 191, 0.11) !important;
+}
+
+body.theme-relax .settings-toggle:not(.is-off),
+body.theme-relax .language-option.active,
+body.theme-relax .language-option.is-selected {
+  border-color: rgba(94, 234, 212, 0.86) !important;
+  background:
+    linear-gradient(180deg, rgba(10, 91, 78, 0.62), rgba(2, 29, 34, 0.96)) !important;
+}
+
+body.theme-relax #playerNameInput:focus {
+  border-color: #5eead4 !important;
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.22) !important;
+}
+
+body.theme-relax #mainMenuScreen .menu-button.exit,
+body.theme-relax #mainMenuScreen .menu-button.exit-action {
+  border-color: rgba(255, 77, 95, 0.72) !important;
+  background:
+    linear-gradient(180deg, rgba(70, 10, 25, 0.76), rgba(12, 4, 12, 0.95)) !important;
+  color: #ff6475 !important;
+  box-shadow:
+    0 0 16px rgba(255, 77, 95, 0.17),
+    inset 0 0 18px rgba(255, 77, 95, 0.055) !important;
+}
+
+body.theme-relax #mainMenuScreen .menu-button.exit:hover,
+body.theme-relax #mainMenuScreen .menu-button.exit:focus-visible,
+body.theme-relax #mainMenuScreen .menu-button.exit-action:hover,
+body.theme-relax #mainMenuScreen .menu-button.exit-action:focus-visible {
+  border-color: rgba(255, 100, 117, 0.98) !important;
+  box-shadow:
+    0 0 24px rgba(255, 77, 95, 0.34),
+    inset 0 0 20px rgba(255, 77, 95, 0.1) !important;
+}
+
+/* Mode cards keep their own light glass palette regardless of the active theme. */
+#modesScreen .mode-card,
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected,
+#modesScreen .mode-card.locked,
+#modesScreen .mode-card[data-available="false"] {
+  border-color: rgba(var(--card-mode-rgb), 0.48) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(var(--card-mode-rgb), 0.16),
+      rgba(var(--card-mode-rgb), 0.075) 52%,
+      rgba(var(--card-mode-rgb), 0.035)) !important;
+  box-shadow:
+    0 0 16px rgba(var(--card-mode-rgb), 0.14),
+    inset 0 0 18px rgba(var(--card-mode-rgb), 0.055) !important;
+  backdrop-filter: blur(7px) saturate(118%);
+  -webkit-backdrop-filter: blur(7px) saturate(118%);
+}
+
+#modesScreen .mode-card.locked,
+#modesScreen .mode-card[data-available="false"] {
+  opacity: 0.94;
+}
+
+#modesScreen .mode-card .mode-title,
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card .mode-arrow,
+#modesScreen .mode-card.active .mode-title,
+#modesScreen .mode-card.active .mode-status,
+#modesScreen .mode-card.is-selected .mode-title,
+#modesScreen .mode-card.is-selected .mode-status {
+  color: var(--card-mode-color) !important;
+}
+
+#modesScreen .mode-card .mode-title {
+  text-shadow:
+    0 0 8px rgba(var(--card-mode-rgb), 0.48),
+    0 0 15px rgba(var(--card-mode-rgb), 0.18) !important;
+}
+
+#modesScreen .mode-card .mode-status {
+  border-color: rgba(var(--card-mode-rgb), 0.5) !important;
+  background: rgba(var(--card-mode-rgb), 0.075) !important;
+  box-shadow:
+    0 0 10px rgba(var(--card-mode-rgb), 0.12),
+    inset 0 0 10px rgba(var(--card-mode-rgb), 0.045) !important;
+}
+
+#modesScreen .mode-card .mode-description {
+  color: color-mix(in srgb, var(--card-mode-color) 72%, white) !important;
+}
+
+#modesScreen .mode-card .mode-arrow {
+  text-shadow: 0 0 11px rgba(var(--card-mode-rgb), 0.56) !important;
+}
+
+#modesScreen .mode-card .mode-icon-box img,
+#modesScreen .mode-card img.mode-icon {
+  filter:
+    drop-shadow(0 0 7px rgba(var(--card-mode-rgb), 0.65))
+    drop-shadow(0 0 13px rgba(var(--card-mode-rgb), 0.28)) !important;
+}
+
+/* The dark readability layer appears only while the card is being inspected. */
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.locked:hover,
+#modesScreen .mode-card.locked:focus-visible,
+#modesScreen .mode-card[data-available="false"]:hover,
+#modesScreen .mode-card[data-available="false"]:focus-visible {
+  border-color: rgba(var(--card-mode-rgb), 0.9) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(var(--card-mode-rgb), 0.25),
+      rgba(2, 12, 26, 0.76) 48%,
+      rgba(1, 7, 20, 0.88)) !important;
+  box-shadow:
+    0 0 23px rgba(var(--card-mode-rgb), 0.34),
+    0 0 38px rgba(var(--card-mode-rgb), 0.11),
+    inset 0 0 22px rgba(var(--card-mode-rgb), 0.1) !important;
+}
+
+#modesScreen .mode-card.active:not(:hover):not(:focus-visible),
+#modesScreen .mode-card.is-selected:not(:hover):not(:focus-visible) {
+  border-color: rgba(var(--card-mode-rgb), 0.72) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(var(--card-mode-rgb), 0.22),
+      rgba(var(--card-mode-rgb), 0.1) 56%,
+      rgba(var(--card-mode-rgb), 0.045)) !important;
+  box-shadow:
+    0 0 19px rgba(var(--card-mode-rgb), 0.22),
+    inset 0 0 18px rgba(var(--card-mode-rgb), 0.075) !important;
+}
+
+/* A selected mode stays compact; descriptions belong only to hover or keyboard focus. */
+#modesScreen .mode-card:not(:hover):not(:focus-visible) .mode-description {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  transform: translateY(-4px) !important;
+  pointer-events: none;
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description {
+  max-height: 70px !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Keep mode labels crisp while the neon remains on cards and artwork. */
+#modesScreen .mode-card .mode-title,
+#modesScreen .mode-card .mode-description,
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card.active .mode-title,
+#modesScreen .mode-card.is-selected .mode-title,
+#modesScreen .mode-card.mode-error .mode-title,
+#modesScreen .mode-card.mode-error .mode-status,
+#modesScreen #modesBackButton .menu-button-label,
+#modesScreen #modesBackButton .menu-button-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+  filter: none !important;
+}
+
+/* Mode artwork sits directly in the card without a separate tile behind it. */
+#modesScreen .mode-icon-box,
+#modesScreen .mode-card .mode-icon-box,
+#modesScreen .mode-card.active .mode-icon-box,
+#modesScreen .mode-card.is-selected .mode-icon-box,
+#modesScreen .mode-card.locked .mode-icon-box {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#modesScreen .mode-icon-box::before,
+#modesScreen .mode-icon-box::after {
+  display: none !important;
+  content: none !important;
+}
+
+#modesScreen .mode-icon-box img,
+#modesScreen img.mode-icon {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal;
+}
+
+/* Keep mode text calm and readable; color remains on cards and icons only. */
+#modesScreen .mode-card .mode-title,
+#modesScreen .mode-card.active .mode-title,
+#modesScreen .mode-card.is-selected .mode-title,
+#modesScreen .mode-card.mode-error .mode-title {
+  color: var(--card-mode-color) !important;
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#modesScreen .mode-card .mode-description {
+  color: color-mix(in srgb, var(--card-mode-color) 72%, #d7e1ea) !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card.active .mode-status,
+#modesScreen .mode-card.is-selected .mode-status,
+#modesScreen .mode-card.mode-error .mode-status,
+#modesScreen #modesBackButton,
+#modesScreen #modesBackButton .menu-button-label,
+#modesScreen #modesBackButton .menu-button-text {
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card.active .mode-status,
+#modesScreen .mode-card.is-selected .mode-status,
+#modesScreen .mode-card.mode-error .mode-status {
+  color: var(--card-mode-color) !important;
+}
+
+#modesScreen #modesBackButton,
+#modesScreen #modesBackButton .menu-button-label,
+#modesScreen #modesBackButton .menu-button-text {
+  color: #d7e1ea !important;
+}
+
+/* Disable the large preview halo behind mode cards. */
+#modesScreen::before,
+#modesScreen::after,
+body.mode-preview-active #modesScreen::before,
+body.mode-preview-active #modesScreen::after,
+#modesScreen .mode-preview-glow,
+#modesScreen .mode-hover-glow,
+#modesScreen .mode-preview-overlay {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+/* Unavailable modes use one clear red status while their titles keep mode colors. */
+#modesScreen .mode-card.locked .mode-status,
+#modesScreen .mode-card[data-available="false"] .mode-status {
+  color: #ff6475 !important;
+  border-color: rgba(255, 77, 95, 0.64) !important;
+  background: rgba(90, 12, 29, 0.24) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Final per-mode frosted glass palette. Geometry and mode behavior stay unchanged. */
+#modesScreen .mode-card {
+  --mode-color: #35b8ff;
+  --mode-color-soft: rgba(53, 184, 255, 0.22);
+  --mode-border: rgba(53, 184, 255, 0.55);
+  --mode-glow: rgba(53, 184, 255, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="classic"] {
+  --mode-color: #35b8ff;
+  --mode-color-soft: rgba(53, 184, 255, 0.22);
+  --mode-border: rgba(53, 184, 255, 0.55);
+  --mode-glow: rgba(53, 184, 255, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="relax"] {
+  --mode-color: #35d6b0;
+  --mode-color-soft: rgba(53, 214, 176, 0.22);
+  --mode-border: rgba(53, 214, 176, 0.55);
+  --mode-glow: rgba(53, 214, 176, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="speed"] {
+  --mode-color: #25cfff;
+  --mode-color-soft: rgba(37, 207, 255, 0.22);
+  --mode-border: rgba(37, 207, 255, 0.55);
+  --mode-glow: rgba(37, 207, 255, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="survival"] {
+  --mode-color: #f5a623;
+  --mode-color-soft: rgba(245, 166, 35, 0.22);
+  --mode-border: rgba(245, 166, 35, 0.55);
+  --mode-glow: rgba(245, 166, 35, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="challenge"] {
+  --mode-color: #a86bff;
+  --mode-color-soft: rgba(168, 107, 255, 0.22);
+  --mode-border: rgba(168, 107, 255, 0.55);
+  --mode-glow: rgba(168, 107, 255, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="time"],
+#modesScreen .mode-card[data-mode="timed"] {
+  --mode-color: #59b8ff;
+  --mode-color-soft: rgba(89, 184, 255, 0.22);
+  --mode-border: rgba(89, 184, 255, 0.55);
+  --mode-glow: rgba(89, 184, 255, 0.24);
+}
+
+#modesScreen .mode-card[data-mode="hardcore"] {
+  --mode-color: #ff4d4d;
+  --mode-color-soft: rgba(255, 77, 77, 0.22);
+  --mode-border: rgba(255, 77, 77, 0.55);
+  --mode-glow: rgba(255, 77, 77, 0.24);
+}
+
+#modesScreen .mode-card,
+#modesScreen .mode-card.active,
+#modesScreen .mode-card.is-selected,
+#modesScreen .mode-card.locked,
+#modesScreen .mode-card[data-available="false"] {
+  border-color: var(--mode-border) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), var(--mode-color-soft)),
+    rgba(10, 18, 30, 0.35) !important;
+  box-shadow:
+    0 0 18px var(--mode-glow),
+    inset 0 0 18px rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(10px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(112%) !important;
+}
+
+#modesScreen .mode-card .mode-title,
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card .mode-arrow,
+#modesScreen .mode-card.active .mode-title,
+#modesScreen .mode-card.active .mode-status,
+#modesScreen .mode-card.is-selected .mode-title,
+#modesScreen .mode-card.is-selected .mode-status,
+#modesScreen .mode-card.locked .mode-status,
+#modesScreen .mode-card[data-available="false"] .mode-status {
+  color: var(--mode-color) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#modesScreen .mode-card .mode-description {
+  color: rgba(255, 255, 255, 0.82) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card.locked .mode-status,
+#modesScreen .mode-card[data-available="false"] .mode-status {
+  border-color: var(--mode-border) !important;
+  background: color-mix(in srgb, var(--mode-color) 11%, transparent) !important;
+  box-shadow: inset 0 0 9px color-mix(in srgb, var(--mode-color) 8%, transparent) !important;
+}
+
+#modesScreen .mode-card:hover,
+#modesScreen .mode-card:focus-visible,
+#modesScreen .mode-card.is-expanded,
+#modesScreen .mode-card.active:hover,
+#modesScreen .mode-card.active:focus-visible,
+#modesScreen .mode-card.active.is-expanded,
+#modesScreen .mode-card.is-selected:hover,
+#modesScreen .mode-card.is-selected:focus-visible,
+#modesScreen .mode-card.is-selected.is-expanded,
+#modesScreen .mode-card.locked:hover,
+#modesScreen .mode-card.locked:focus-visible,
+#modesScreen .mode-card[data-available="false"]:hover,
+#modesScreen .mode-card[data-available="false"]:focus-visible {
+  border-color: color-mix(in srgb, var(--mode-color) 82%, white) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.07), color-mix(in srgb, var(--mode-color) 28%, transparent)),
+    rgba(7, 15, 27, 0.5) !important;
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--mode-color) 34%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--mode-color) 11%, transparent) !important;
+}
+
+#modesScreen .mode-card.active:not(:hover):not(:focus-visible),
+#modesScreen .mode-card.is-selected:not(:hover):not(:focus-visible) {
+  border-color: color-mix(in srgb, var(--mode-color) 74%, white) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.065), color-mix(in srgb, var(--mode-color) 28%, transparent)),
+    rgba(9, 18, 30, 0.42) !important;
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--mode-color) 28%, transparent),
+    inset 0 0 19px color-mix(in srgb, var(--mode-color) 10%, transparent) !important;
+}
+
+/* Unified readable typography. These rules change text only, never panel geometry. */
+:root {
+  --font-screen-title: clamp(42px, 4.8vw, 68px);
+  --font-panel-title: clamp(18px, 1.4vw, 24px);
+  --font-card-title: clamp(17px, 1.25vw, 22px);
+  --font-ui-main: clamp(15px, 1.05vw, 18px);
+  --font-ui-small: clamp(13px, 0.9vw, 16px);
+  --font-ui-tiny: clamp(11px, 0.8vw, 13px);
+  --font-button: clamp(18px, 1.35vw, 24px);
+  --font-number: clamp(20px, 1.7vw, 30px);
+  --font-settings: clamp(17px, 1.2vw, 21px);
+  --font-settings-small: clamp(14px, 1vw, 17px);
+}
+
+/* Mode Select: compact copy that fits the existing fixed card layout. */
+#modesScreen .screen-header h2,
+#modesScreen .modes-title,
+#modesScreen .mode-select-title,
+#modesScreen .screen-title {
+  font-size: clamp(38px, 4.2vw, 58px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+#modesScreen .mode-card .mode-title,
+#modesScreen .mode-card .mode-card-title,
+#modesScreen .mode-card .mode-name,
+#modesScreen .mode-card.active .mode-title,
+#modesScreen .mode-card.is-selected .mode-title {
+  font-size: clamp(15px, 1.15vw, 19px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.1px !important;
+}
+
+#modesScreen .mode-card .mode-description,
+#modesScreen .mode-card .mode-card-description,
+#modesScreen .mode-card .mode-card-text,
+#modesScreen .mode-card .mode-card-subtitle {
+  max-width: 360px;
+  font-size: clamp(11px, 0.85vw, 13px) !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+}
+
+#modesScreen .mode-card .mode-status,
+#modesScreen .mode-card .status-badge,
+#modesScreen .mode-card .mode-card-status {
+  font-size: clamp(10px, 0.75vw, 12px) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+#modesScreen .mode-card:hover .mode-description,
+#modesScreen .mode-card:focus-visible .mode-description,
+#modesScreen .mode-card.is-expanded .mode-description,
+#modesScreen .mode-card:hover .mode-card-description,
+#modesScreen .mode-card:focus-visible .mode-card-description,
+#modesScreen .mode-card.is-expanded .mode-card-description {
+  max-height: 42px !important;
+  overflow: hidden !important;
+}
+
+#modesScreen #modesBackButton,
+#modesScreen #modesBackButton .menu-button-label,
+#modesScreen #modesBackButton .menu-button-text {
+  font-size: var(--font-button) !important;
+  font-weight: 700 !important;
+}
+
+/* Settings intentionally use a larger reading size. */
+#settingsScreen .screen-header h2,
+#settingsScreen .settings-title,
+#settingsScreen .settings-screen-title {
+  font-size: clamp(34px, 3.5vw, 52px) !important;
+  font-weight: 800 !important;
+}
+
+#settingsScreen .settings-category-title,
+#settingsScreen .settings-section-title {
+  font-size: var(--font-panel-title) !important;
+  font-weight: 800 !important;
+}
+
+#settingsScreen .settings-label,
+#settingsScreen .settings-slider-label,
+#settingsScreen .settings-row-title,
+#settingsScreen .setting-title {
+  font-size: var(--font-settings) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+#settingsScreen .settings-sub-label,
+#settingsScreen .settings-row-description,
+#settingsScreen .setting-description,
+#settingsScreen .settings-hint {
+  font-size: var(--font-settings-small) !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+
+#settingsScreen .settings-value,
+#settingsScreen .settings-choice-button,
+#settingsScreen .settings-toggle,
+#settingsScreen .settings-select,
+#settingsScreen .settings-back-button {
+  font-size: var(--font-settings) !important;
+  font-weight: 700 !important;
+}
+
+/* Gameplay HUD. */
+#gameScreen .game-stat-label,
+#gameScreen .stat-label,
+#gameScreen .hud-label {
+  font-size: var(--font-ui-small) !important;
+  font-weight: 700 !important;
+}
+
+#gameScreen .game-stat-value,
+#gameScreen .stat-value,
+#gameScreen .hud-value,
+#gameScreen .stat > .value,
+#gameScreen #score,
+#gameScreen #lines,
+#gameScreen #level,
+#gameScreen #highScore {
+  font-size: var(--font-number) !important;
+  font-weight: 800 !important;
+}
+
+#gameScreen .panel-title,
+#gameScreen .side-panel-title {
+  font-size: var(--font-card-title) !important;
+  font-weight: 800 !important;
+}
+
+#gameScreen .hint-text,
+#gameScreen .help-text,
+#gameScreen .small-text,
+#gameScreen .keys,
+#gameScreen .bonus-empty,
+#gameScreen .relax-lives-count {
+  font-size: var(--font-ui-small) !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+
+#gameScreen .topbar-title-wrap h1 {
+  font-size: clamp(24px, 2.6vw, 40px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+#gameScreen .mode-label,
+#gameScreen .mode-name,
+#gameScreen .topbar-button-label,
+#gameScreen .relax-lives-title {
+  font-size: var(--font-ui-small) !important;
+  line-height: 1.2 !important;
+}
+
+/* Game Over report. */
+#gameOverlay[data-state="game-over"] #overlayTitle,
+#gameOverlay[data-state="game-over"] .game-over-title {
+  font-size: var(--font-screen-title) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-section h3,
+#gameOverlay[data-state="game-over"] .game-over-section-title {
+  font-size: var(--font-ui-small) !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-mode,
+#gameOverlay[data-state="game-over"] .game-over-list p,
+#gameOverlay[data-state="game-over"] .game-over-row,
+#gameOverlay[data-state="game-over"] .game-over-stat-row,
+#gameOverlay[data-state="game-over"] .game-over-reward-row {
+  font-size: var(--font-ui-main) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-list strong,
+#gameOverlay[data-state="game-over"] .game-over-value,
+#gameOverlay[data-state="game-over"] .game-over-stat-value,
+#gameOverlay[data-state="game-over"] .game-over-reward-value {
+  font-size: var(--font-ui-main) !important;
+  font-weight: 800 !important;
+}
+
+#gameOverlay[data-state="game-over"] .overlay-action-button,
+#gameOverlay[data-state="game-over"] .game-over-button {
+  font-size: var(--font-button) !important;
+  font-weight: 800 !important;
+}
+
+/* Main menu hierarchy. */
+#mainMenuScreen .main-title,
+#mainMenuScreen .logo-title {
+  font-size: var(--font-screen-title) !important;
+  font-weight: 800 !important;
+}
+
+#mainMenuScreen .main-menu-button,
+#mainMenuScreen .menu-button-label,
+#mainMenuScreen .menu-button-text {
+  font-size: var(--font-button) !important;
+  font-weight: 800 !important;
+}
+
+#mainMenuScreen .selected-mode-label,
+#mainMenuScreen .profile-mini-text,
+#mainMenuScreen .record-label,
+#mainMenuScreen .selected-mode,
+#mainMenuScreen .high-score-line,
+#mainMenuScreen .menu-mode-line,
+#mainMenuScreen .menu-score-line,
+#mainMenuScreen .message {
+  font-size: var(--font-ui-small) !important;
+  font-weight: 600 !important;
+}
+
+/* Secondary screens follow the same scale without shrinking settings again. */
+#controlsScreen .screen-header h2,
+#playerProfileTitle,
+#dailyTasksModalTitle,
+.music-picker-title {
+  font-size: clamp(28px, 3vw, 44px) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+}
+
+#controlsScreen .control-row,
+.profile-stat-card,
+.daily-task-card,
+.music-picker-option {
+  font-size: var(--font-ui-main) !important;
+  font-weight: 600 !important;
+}
+
+.profile-section h3,
+.music-picker-section-title,
+.daily-task-category-title {
+  font-size: var(--font-card-title) !important;
+  font-weight: 700 !important;
+}
+
+.player-level-text,
+.player-xp-text,
+.profile-label,
+.profile-progress-note,
+.daily-task-progress,
+.daily-tasks-side-button-tooltip {
+  font-size: var(--font-ui-small) !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+/* Small interface copy stays crisp; glow belongs to frames and icons. */
+#modesScreen .mode-title,
+#modesScreen .mode-description,
+#modesScreen .mode-status,
+#settingsScreen .settings-label,
+#settingsScreen .settings-slider-label,
+#settingsScreen .settings-sub-label,
+#settingsScreen .settings-value,
+#gameOverlay[data-state="game-over"] .game-over-list,
+#gameScreen .stat-label,
+#gameScreen .hud-label,
+#gameScreen .stat > .value,
+#mainMenuScreen .selected-mode,
+#mainMenuScreen .high-score-line,
+.profile-progress-note,
+.daily-task-progress {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Unified interface palette for every game mode. */
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  .main-menu-card,
+  .player-profile-button,
+  .player-profile-panel,
+  .daily-tasks-side-button:not(.has-claimable-tasks),
+  .daily-tasks-panel,
+  .music-picker-panel,
+  #gameOverlay .overlay-card
+) {
+  border-color: rgba(var(--mode-rgb), 0.5) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--mode-rgb), 0.18), rgba(2, 9, 22, 0.97) 48%),
+    rgba(2, 9, 22, 0.95) !important;
+  box-shadow:
+    0 0 26px rgba(var(--mode-rgb), 0.18),
+    inset 0 0 24px rgba(var(--mode-rgb), 0.075) !important;
+  scrollbar-color: rgba(var(--mode-rgb), 0.52) rgba(2, 9, 22, 0.58);
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  #mainMenuScreen .menu-button:not(.exit):not(.exit-action),
+  .screen-action,
+  #settingsScreen .setting-row,
+  #settingsScreen .settings-row,
+  #settingsScreen .language-option,
+  .settings-choice-button,
+  .music-track-option,
+  .topbar-button,
+  .pause-button,
+  #gameOverlay .overlay-action-button,
+  .profile-close-action,
+  .small-profile-button,
+  .name-edit-actions button,
+  .profile-action,
+  .daily-task-button,
+  #settingsScreen .music-picker-button,
+  .music-picker-close
+) {
+  border-color: rgba(var(--mode-rgb), 0.5) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--mode-rgb), 0.16), rgba(2, 12, 25, 0.94)) !important;
+  color: var(--mode-text) !important;
+  box-shadow:
+    0 0 15px rgba(var(--mode-rgb), 0.12),
+    inset 0 0 18px rgba(var(--mode-rgb), 0.075) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  #mainMenuScreen .menu-button:not(.exit):not(.exit-action):hover:not(:disabled),
+  #mainMenuScreen .menu-button:not(.exit):not(.exit-action):focus-visible,
+  .screen-action:hover:not(:disabled),
+  .screen-action:focus-visible,
+  #settingsScreen .setting-row:hover,
+  #settingsScreen .setting-row:focus-visible,
+  #settingsScreen .settings-row:hover,
+  #settingsScreen .settings-row:focus-visible,
+  #settingsScreen .language-option:hover,
+  #settingsScreen .language-option:focus-visible,
+  .settings-choice-button:hover,
+  .settings-choice-button:focus-visible,
+  .music-track-option:hover,
+  .music-track-option:focus-visible,
+  .topbar-button:hover,
+  .topbar-button:focus-visible,
+  .pause-button:hover,
+  .pause-button:focus-visible,
+  #gameOverlay .overlay-action-button:hover,
+  #gameOverlay .overlay-action-button:focus-visible,
+  .profile-close-action:hover,
+  .profile-close-action:focus-visible,
+  .small-profile-button:hover,
+  .small-profile-button:focus-visible,
+  .name-edit-actions button:hover,
+  .name-edit-actions button:focus-visible,
+  .profile-action:hover,
+  .profile-action:focus-visible,
+  .daily-task-button:hover:not(:disabled),
+  .daily-task-button:focus-visible,
+  #settingsScreen .music-picker-button:hover,
+  #settingsScreen .music-picker-button:focus-visible,
+  .music-picker-close:hover,
+  .music-picker-close:focus-visible
+) {
+  border-color: rgba(var(--mode-rgb), 0.92) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--mode-rgb), 0.34), rgba(2, 13, 28, 0.97)) !important;
+  box-shadow:
+    0 0 24px rgba(var(--mode-rgb), 0.3),
+    inset 0 0 20px rgba(var(--mode-rgb), 0.13) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #gameScreen :is(
+  .game-topbar,
+  .side-panel,
+  .board-wrap,
+  .game-board-wrapper,
+  .stat,
+  .stat-card,
+  .next-box,
+  .next-panel
+) {
+  border-color: rgba(var(--mode-rgb), 0.48) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--mode-rgb), 0.15), rgba(2, 10, 24, 0.95)) !important;
+  box-shadow:
+    0 0 22px rgba(var(--mode-rgb), 0.15),
+    inset 0 0 20px rgba(var(--mode-rgb), 0.065) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #gameScreen :is(
+  #gameCanvas,
+  #holdCanvas,
+  #nextCanvas,
+  .next-preview
+) {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(var(--mode-rgb), 0.085), transparent 54%),
+    rgba(2, 10, 22, 0.92) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  .profile-summary,
+  .player-name-view,
+  .profile-section,
+  .profile-stat-card,
+  .daily-task-card,
+  .daily-tasks-modal-header,
+  .music-picker-section,
+  #playerNameInput,
+  #gameOverlay[data-state="game-over"] .game-over-section
+) {
+  border-color: rgba(var(--mode-rgb), 0.28) !important;
+  background: rgba(var(--mode-rgb), 0.1) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  .player-level-text,
+  .profile-label,
+  .player-name-field > span,
+  .profile-level-row strong,
+  .profile-section h3,
+  .daily-task-progress,
+  .music-picker-title,
+  .music-picker-section-title,
+  .music-picker-value,
+  #settingsScreen .music-picker-button .button-arrow,
+  .music-track-check
+) {
+  color: var(--mode-primary) !important;
+  text-shadow: 0 0 8px rgba(var(--mode-rgb), 0.24) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  .settings-toggle:not(.is-off),
+  .language-option.active,
+  .language-option.is-selected,
+  .music-track-option.active,
+  .music-track-option.is-selected
+) {
+  border-color: rgba(var(--mode-rgb), 0.88) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--mode-rgb), 0.3), rgba(2, 13, 27, 0.96)) !important;
+  color: var(--mode-primary) !important;
+  box-shadow:
+    0 0 20px rgba(var(--mode-rgb), 0.25),
+    inset 0 0 18px rgba(var(--mode-rgb), 0.11) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #playerNameInput:focus {
+  border-color: var(--mode-primary) !important;
+  box-shadow: 0 0 15px rgba(var(--mode-rgb), 0.24) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) :is(
+  .music-picker-overlay,
+  .player-profile-overlay,
+  .daily-tasks-overlay
+) {
+  background: rgba(1, 7, 17, 0.74) !important;
+}
+
+/* Exit remains the single red main-menu action in every theme. */
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #mainMenuScreen :is(.menu-button.exit, .menu-button.exit-action) {
+  border-color: rgba(255, 77, 95, 0.72) !important;
+  background:
+    linear-gradient(180deg, rgba(70, 10, 25, 0.76), rgba(12, 4, 12, 0.95)) !important;
+  color: #ff6475 !important;
+  box-shadow:
+    0 0 16px rgba(255, 77, 95, 0.17),
+    inset 0 0 18px rgba(255, 77, 95, 0.055) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #mainMenuScreen :is(.menu-button.exit, .menu-button.exit-action):is(:hover, :focus-visible) {
+  border-color: rgba(255, 100, 117, 0.98) !important;
+  box-shadow:
+    0 0 24px rgba(255, 77, 95, 0.34),
+    inset 0 0 20px rgba(255, 77, 95, 0.1) !important;
+}
+
+/* Keep the main menu on the artwork without a mode-colored backing panel. */
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #mainMenuScreen .main-menu-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #mainMenuScreen .menu-button:not(.exit):not(.exit-action) {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 45, 0.80),
+    rgba(2, 8, 23, 0.94)
+  ) !important;
+}
+
+body:is(
+  .theme-classic,
+  .theme-relax,
+  .theme-speed,
+  .theme-survival,
+  .theme-challenge,
+  .theme-time,
+  .theme-hardcore
+) #mainMenuScreen .menu-button:not(.exit):not(.exit-action):is(:hover, :focus-visible) {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 45, 0.80),
+    rgba(2, 8, 23, 0.94)
+  ) !important;
+}
+
+/* Relax Mode keeps its calm green glass buttons in the main menu. */
+body.theme-relax #mainMenuScreen .menu-button:not(.exit):not(.exit-action) {
+  border-color: rgba(45, 212, 191, 0.58) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 70, 62, 0.72),
+    rgba(2, 24, 29, 0.96)
+  ) !important;
+  color: #dffcf5 !important;
+  box-shadow:
+    0 0 17px rgba(16, 185, 129, 0.16),
+    inset 0 0 18px rgba(45, 212, 191, 0.08) !important;
+}
+
+body.theme-relax #mainMenuScreen .menu-button:not(.exit):not(.exit-action):is(:hover, :focus-visible) {
+  border-color: rgba(94, 234, 212, 0.94) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 112, 92, 0.62),
+    rgba(2, 35, 37, 0.98)
+  ) !important;
+  box-shadow:
+    0 0 24px rgba(45, 212, 191, 0.30),
+    inset 0 0 20px rgba(45, 212, 191, 0.13) !important;
+}

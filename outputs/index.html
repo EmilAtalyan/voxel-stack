@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxel Stack</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style-clean.css?v=20260719-relax-menu-green1">
+</head>
+<body>
+  <div id="gameApp">
+    <div class="game-viewport">
+      <div class="global-background" aria-hidden="true">
+        <div class="global-background-image"></div>
+        <div class="global-background-overlay"></div>
+        <div class="global-background-grid"></div>
+        <div class="global-background-particles"></div>
+      </div>
+      <div class="global-frame" aria-hidden="true"></div>
+      <div class="global-frame-corners" aria-hidden="true"></div>
+
+      <main class="app screen-layer">
+    <section id="mainMenuScreen" class="screen menu-screen">
+      <button id="playerProfileButton" class="player-profile-button" type="button" aria-haspopup="dialog" aria-controls="playerProfileOverlay">
+        <span class="player-avatar" aria-hidden="true">
+          <img src="assets/images/icons/player.png" alt="">
+        </span>
+        <span class="player-profile-content">
+          <strong id="playerDisplayName">PLAYER</strong>
+          <span class="player-level-text"><span data-profile-text="level">УРОВЕНЬ</span> <span id="playerLevelValue">1</span></span>
+          <span class="player-xp-line"><span id="playerXpProgressBar"></span></span>
+          <span class="player-xp-text" id="playerXpMiniText">0 / 100 XP</span>
+        </span>
+      </button>
+      <button id="dailyTasksButton" class="daily-tasks-side-button" type="button" aria-haspopup="dialog" aria-controls="dailyTasksOverlay" aria-label="Задания на сегодня">
+        <span id="dailyTasksButtonBadge" class="daily-tasks-side-button-badge">0/6</span>
+        <span class="daily-tasks-side-button-icon" aria-hidden="true">
+          <span class="daily-tasks-clipboard-icon"></span>
+        </span>
+        <span id="dailyTasksButtonText" class="daily-tasks-side-button-text">Задания</span>
+        <span id="dailyTasksButtonTooltip" class="daily-tasks-side-button-tooltip" role="tooltip">Открыть ежедневные задания</span>
+      </button>
+      <div id="menuStarsLayer" class="stars-layer" aria-hidden="true"></div>
+      <div class="menu-scene">
+
+        <div class="menu-card screen-card main-menu-card">
+          <div class="menu-title-wrap">
+            <img
+              src="assets/images/menu/logo-voxel-stack.png"
+              alt="Voxel Stack"
+              class="menu-logo"
+              draggable="false"
+              onload="this.nextElementSibling.style.display='none'; this.nextElementSibling.setAttribute('aria-hidden', 'true');"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'; this.nextElementSibling.removeAttribute('aria-hidden');"
+            >
+            <h1 class="game-logo menu-logo-fallback" aria-label="Voxel Stack" aria-hidden="true" style="display: none;">
+              <span class="logo-line logo-cyan">Voxel</span>
+              <span class="logo-line logo-light">Stack</span>
+            </h1>
+          </div>
+
+          <div class="menu-meta">
+            <p id="selectedModeLabel" class="selected-mode">Выбранный режим: <span id="selectedModeValue">Классический режим</span></p>
+            <p class="high-score-line">Рекорд: <span class="menu-high-score-readout">0</span></p>
+          </div>
+
+          <div class="menu-divider" aria-hidden="true"><span></span></div>
+          <p id="menuMessage" class="message" aria-live="polite"></p>
+
+          <div class="menu-buttons">
+            <button id="startGameButton" class="menu-action menu-button primary" type="button">
+              <span class="menu-icon icon-play" aria-hidden="true">
+                <img src="assets/images/menu/icon-play.png" alt="" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+                <span class="menu-icon-fallback">&#9654;</span>
+              </span>
+              <span class="menu-button-label menu-button-text">Начать игру</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+            <button id="continueGameButton" class="menu-action menu-button" type="button">
+              <span class="menu-icon icon-continue" aria-hidden="true">
+                <img src="assets/images/menu/icon-continue.png" alt="" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+                <span class="menu-icon-fallback">&#9632;</span>
+              </span>
+              <span class="menu-button-label menu-button-text">Продолжить игру</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+            <button id="modesButton" class="menu-action menu-button" type="button">
+              <span class="menu-icon icon-modes" aria-hidden="true">
+                <img src="assets/images/menu/icon-modes.png" alt="" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+                <span class="menu-icon-fallback">&#9638;</span>
+              </span>
+              <span class="menu-button-label menu-button-text">Режимы</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+            <button id="settingsButton" class="menu-action menu-button" type="button">
+              <span class="menu-icon icon-settings" aria-hidden="true">
+                <img src="assets/images/menu/icon-settings.png" alt="" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+                <span class="menu-icon-fallback">&#9881;</span>
+              </span>
+              <span class="menu-button-label menu-button-text">Настройки</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+            <button id="exitButton" class="menu-action menu-button exit-action exit" type="button">
+              <span class="menu-icon icon-exit" aria-hidden="true">
+                <img src="assets/images/menu/icon-exit.png" alt="" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
+                <span class="menu-icon-fallback">&#8617;</span>
+              </span>
+              <span class="menu-button-label menu-button-text">Выход</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modesScreen" class="screen hidden">
+      <div class="panel screen-card wide-panel modes-card">
+        <div class="screen-header neon-screen-header">
+          <div>
+            <div class="screen-logo" aria-hidden="true"><span>Voxel</span><span>Stack</span></div>
+            <h2>Mode Select</h2>
+          </div>
+        </div>
+
+        <div class="mode-list">
+          <button class="mode-card active is-selected" id="classicModeButton" type="button" data-mode="classic" data-available="true" aria-pressed="true">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/classic.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Classic Mode</span>
+              <span class="mode-description">Classic falling-block gameplay. Clear lines, earn points, increase your level and try to beat your high score.</span>
+            </span>
+            <span class="mode-status active-status">Active</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <button class="mode-card mode-relax" id="relaxModeButton" type="button" data-mode="relax" data-available="true" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/relax.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Relax Mode</span>
+              <span class="mode-description">A calm and slower mode for comfortable play. Pieces fall more slowly, levels increase gently, and the player has more time to think.</span>
+            </span>
+            <span class="mode-status available-status">Available</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <button class="mode-card locked mode-speed" type="button" data-mode="speed" data-available="false" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/speed.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Speed Mode</span>
+              <span class="mode-description">A faster mode where pieces fall quickly and the difficulty increases sooner. Good for players who want a fast challenge.</span>
+            </span>
+            <span class="mode-status locked-status">Coming soon</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <button class="mode-card locked mode-survival" type="button" data-mode="survival" data-available="false" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/survival.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Survival Mode</span>
+              <span class="mode-description">A harder mode where garbage lines can appear from the bottom. The player must survive as long as possible.</span>
+            </span>
+            <span class="mode-status locked-status">Coming soon</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <button class="mode-card locked mode-challenge" type="button" data-mode="challenge" data-available="false" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/challenge.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Challenge Mode</span>
+              <span class="mode-description">A mode with specific goals, such as clearing a number of lines, reaching a target score, making combos or surviving for a set time.</span>
+            </span>
+            <span class="mode-status locked-status">Coming soon</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <button class="mode-card locked mode-time" type="button" data-mode="time" data-available="false" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/time.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Time Attack</span>
+              <span class="mode-description">A timed mode where the player has 3 or 5 minutes to score as many points as possible.</span>
+            </span>
+            <span class="mode-status locked-status">Coming soon</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
+          <button class="mode-card locked mode-hardcore" type="button" data-mode="hardcore" data-available="false" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/hardcore.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Hardcore Mode</span>
+              <span class="mode-description">A difficult mode for experienced players. Faster speed, fewer assists, and more pressure.</span>
+            </span>
+            <span class="mode-status locked-status">Coming soon</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+
+        <button id="modesBackButton" class="small-button menu-action menu-button settings-back-button screen-action" type="button">
+          <span class="menu-button-label menu-button-text">Back</span>
+          <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen hidden">
+      <div class="panel menu-card screen-card settings-card">
+        <div class="screen-header neon-screen-header">
+          <div>
+            <div class="screen-logo" aria-hidden="true"><span>Voxel</span><span>Stack</span></div>
+            <h2>Settings</h2>
+          </div>
+        </div>
+
+        <div class="settings-list">
+          <div class="settings-category">
+            <h3 id="settingsCategorySound" class="settings-category-title">Sound</h3>
+            <label class="range-row setting-row settings-slider-row" for="masterVolume">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-master-volume.png" alt="">
+              </span>
+              <div class="settings-slider-content">
+                <span id="masterVolumeLabel" class="settings-slider-label">Master Volume</span>
+                <div class="range-control">
+                  <input id="masterVolume" type="range" min="0" max="100" value="100">
+                  <strong id="masterVolumeValue">100%</strong>
+                </div>
+              </div>
+            </label>
+            <button class="toggle-row setting-row settings-row" id="musicToggle" type="button">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-music.png" alt="">
+              </span>
+              <span class="settings-label">Music</span>
+              <strong id="musicValue" class="settings-value">ON</strong>
+            </button>
+            <label id="musicVolumeRow" class="range-row setting-row settings-slider-row" for="musicVolume">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-music.png" alt="">
+              </span>
+              <div class="settings-slider-content">
+                <span id="musicVolumeLabel" class="settings-slider-label">Music Volume</span>
+                <div class="range-control">
+                  <input id="musicVolume" type="range" min="0" max="100" value="50">
+                  <strong id="musicVolumeValue">50%</strong>
+                </div>
+              </div>
+            </label>
+            <div class="setting-row settings-row music-select-row">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/icons/music-select-icon.png" alt="">
+              </span>
+              <div class="settings-info">
+                <span id="musicPickerSettingsLabel" class="settings-label">Choose Music</span>
+                <span id="musicPickerSettingsHint" class="settings-sub-label">Menu music and gameplay music</span>
+              </div>
+              <button id="musicPickerButton" class="settings-choice-button music-picker-button" type="button">
+                <span id="musicPickerButtonText" class="music-picker-value">Open</span>
+                <span class="settings-choice-arrow button-arrow" aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+            <button class="toggle-row setting-row settings-row" id="soundToggle" type="button">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-sfx.png" alt="">
+              </span>
+              <span class="settings-label">Sound Effects</span>
+              <strong id="soundValue" class="settings-value">ON</strong>
+            </button>
+            <label id="effectsVolumeRow" class="range-row setting-row settings-slider-row" for="effectsVolume">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-sfx.png" alt="">
+              </span>
+              <div class="settings-slider-content">
+                <span id="effectsVolumeLabel" class="settings-slider-label">Effects Volume</span>
+                <div class="range-control">
+                  <input id="effectsVolume" type="range" min="0" max="100" value="59">
+                  <strong id="effectsVolumeValue">59%</strong>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="settings-category">
+            <h3 id="settingsCategoryGame" class="settings-category-title">Game</h3>
+            <button class="toggle-row setting-row settings-row" id="ghostToggle" type="button">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-ghost-piece.png" alt="">
+              </span>
+              <span class="settings-label">Ghost Piece</span>
+              <strong id="ghostValue" class="settings-value">ON</strong>
+            </button>
+            <button class="toggle-row setting-row settings-row" id="gridToggle" type="button">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-grid.png" alt="">
+              </span>
+              <span class="settings-label">Show Grid</span>
+              <strong id="gridValue" class="settings-value">ON</strong>
+            </button>
+          </div>
+
+          <div class="settings-category">
+            <h3 id="settingsCategoryLanguages" class="settings-category-title">Languages</h3>
+            <div id="languageOptions" class="language-options" role="group" aria-label="Language">
+              <button class="language-option setting-row settings-row" type="button" data-language="ru">
+                <span class="settings-icon" aria-hidden="true">
+                  <img src="assets/images/settings/icon-language.png" alt="">
+                </span>
+                <span class="settings-label">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</span>
+                <strong class="language-check settings-check" aria-hidden="true">&#10003;</strong>
+              </button>
+              <button class="language-option setting-row settings-row" type="button" data-language="en">
+                <span class="settings-icon" aria-hidden="true">
+                  <img src="assets/images/settings/icon-language.png" alt="">
+                </span>
+                <span class="settings-label">English</span>
+                <strong class="language-check settings-check" aria-hidden="true">&#10003;</strong>
+              </button>
+              <button class="language-option setting-row settings-row" type="button" data-language="fr">
+                <span class="settings-icon" aria-hidden="true">
+                  <img src="assets/images/settings/icon-language.png" alt="">
+                </span>
+                <span class="settings-label">Fran&ccedil;ais</span>
+                <strong class="language-check settings-check" aria-hidden="true">&#10003;</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-category">
+            <h3 id="settingsCategoryControls" class="settings-category-title">Controls</h3>
+            <button id="controlsButton" class="screen-action settings-row settings-controls-button" type="button">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-controls.png" alt="">
+              </span>
+              <span class="settings-label">Controls</span>
+            </button>
+          </div>
+
+        </div>
+
+        <button id="settingsBackButton" class="small-button menu-action menu-button settings-back-button screen-action" type="button">
+          <span class="menu-button-label menu-button-text">Back</span>
+          <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="controlsScreen" class="screen hidden">
+      <div class="panel menu-card screen-card controls-card">
+        <div class="screen-header neon-screen-header">
+          <div>
+            <div class="screen-logo" aria-hidden="true"><span>Voxel</span><span>Stack</span></div>
+            <h2>Controls</h2>
+          </div>
+        </div>
+
+        <ul class="controls-list">
+          <li><kbd>&larr;</kbd><span>Move Left</span></li>
+          <li><kbd>&rarr;</kbd><span>Move Right</span></li>
+          <li><kbd>&darr;</kbd><span>Soft Drop</span></li>
+          <li><kbd>&uarr;</kbd><span>Rotate</span></li>
+          <li><kbd>Space</kbd><span>Hard Drop</span></li>
+          <li><kbd>C</kbd><span>Hold</span></li>
+          <li><kbd>P</kbd><span>Pause</span></li>
+          <li><kbd>Esc</kbd><span>Pause / Back</span></li>
+        </ul>
+
+        <section class="how-to-play">
+          <h3 id="howToPlayTitle">How to Play</h3>
+          <p id="howToPlayText">Clear horizontal lines. More cleared lines increase the level, and higher levels make pieces fall faster.</p>
+        </section>
+
+        <button id="controlsBackButton" class="small-button menu-action menu-button settings-back-button screen-action" type="button">
+          <span class="menu-button-label menu-button-text">Back</span>
+          <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden" aria-label="Voxel Stack">
+      <div class="game-topbar">
+        <div class="topbar-mode">
+          <span class="hud-icon topbar-mode-icon" aria-hidden="true">
+            <img src="assets/images/hud/icon-cube.png" alt="">
+          </span>
+          <div class="mode-info-text">
+            <span class="eyebrow mode-label"><span class="eyebrow-text">Selected Mode</span></span>
+            <span id="gameModeLabel" class="mode-name">Classic Mode</span>
+          </div>
+        </div>
+        <div class="topbar-title-wrap">
+          <h1><span class="logo-accent">Voxel</span> Stack</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="pauseButton" class="small-button topbar-button hud-button pause-button" type="button">
+            <span class="topbar-button-icon" aria-hidden="true">
+              <img src="assets/images/hud/icon-lines.png" alt="">
+            </span>
+            <span class="topbar-button-label">Pause</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="left-column">
+          <aside class="side-panel hold-panel">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-cube.png" alt=""></span>
+              <span class="label-text">Hold</span>
+            </span>
+            <canvas id="holdCanvas" width="150" height="150" aria-label="Hold piece"></canvas>
+            <p class="keys">Press C to hold once per falling piece.</p>
+            <div id="relaxSaveIndicator" class="relax-save-indicator relax-lives-mini-card hidden" aria-live="polite">
+              <span class="relax-save-label relax-lives-title">Жизни</span>
+              <span id="relaxLivesHearts" class="relax-save-dots relax-lives-hearts" aria-hidden="true"></span>
+              <strong id="relaxLivesCount" class="relax-lives-count">3 / 3</strong>
+            </div>
+          </aside>
+
+          <aside class="side-panel bonus-panel" aria-live="polite">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-bonus.png" alt=""></span>
+              <span class="label-text">Bonuses</span>
+            </span>
+            <div id="bonusList" class="bonus-list">
+              <div class="bonus-empty">Нет бонусов</div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="board-wrap playfield-wrapper">
+          <canvas id="gameCanvas" width="300" height="600" aria-label="Game board"></canvas>
+        </div>
+
+        <aside class="side-panel info-panel right-column stats-panel">
+          <div class="stat">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-score.png" alt=""></span>
+              <span class="label-text">Score</span>
+            </span>
+            <span id="score" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-lines.png" alt=""></span>
+              <span class="label-text">Lines</span>
+            </span>
+            <span id="lines" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-level.png" alt=""></span>
+              <span class="label-text">Level</span>
+            </span>
+            <span id="level" class="value">1</span>
+          </div>
+          <div class="stat">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-trophy.png" alt=""></span>
+              <span class="label-text">High Score</span>
+            </span>
+            <span id="highScore" class="value">0</span>
+          </div>
+
+          <div class="next-box">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-cube.png" alt=""></span>
+              <span class="label-text">Next</span>
+            </span>
+            <canvas id="nextCanvas" width="150" height="270" aria-label="Next pieces"></canvas>
+          </div>
+
+          <button id="restartButton" class="screen-action primary icon-restart hidden" type="button" aria-hidden="true">Restart</button>
+        </aside>
+      </div>
+
+      <div id="gameOverlay" class="game-overlay hidden" aria-live="polite">
+        <div class="overlay-card">
+          <h2 id="overlayTitle">Пауза</h2>
+          <div id="overlayDetails" class="overlay-details"></div>
+          <div id="overlayActions" class="overlay-actions"></div>
+        </div>
+      </div>
+    </section>
+      </main>
+
+      <div id="playerProfileOverlay" class="player-profile-overlay hidden" aria-hidden="true">
+        <section class="player-profile-panel" role="dialog" aria-modal="true" aria-labelledby="playerProfileTitle">
+          <button id="closePlayerProfileX" class="profile-close-x" type="button" aria-label="Закрыть">&times;</button>
+          <h2 id="playerProfileTitle">ПРОФИЛЬ ИГРОКА</h2>
+
+          <div class="profile-summary">
+            <div class="profile-avatar-large" aria-hidden="true">
+              <img src="assets/images/icons/player.png" alt="">
+            </div>
+            <div class="profile-identity">
+              <div class="player-name-block">
+                <div class="player-name-view" id="playerNameView">
+                  <div class="player-name-copy">
+                    <span id="playerNameLabel" class="profile-label">Имя игрока</span>
+                    <strong id="profilePlayerNameText">PLAYER</strong>
+                  </div>
+                  <button id="editPlayerNameButton" class="small-profile-button" type="button">Изменить</button>
+                </div>
+
+                <div class="player-name-edit hidden" id="playerNameEdit">
+                  <label class="player-name-field" for="playerNameInput">
+                    <span id="newPlayerNameLabel">Новое имя</span>
+                    <input id="playerNameInput" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Введите имя">
+                  </label>
+                  <div class="name-edit-actions">
+                    <button id="savePlayerNameButton" type="button">Сохранить имя</button>
+                    <button id="cancelPlayerNameButton" type="button">Отмена</button>
+                  </div>
+                </div>
+              </div>
+              <div class="profile-level-row">
+                <strong><span data-profile-text="level">Уровень</span> <span id="profileLevelValue">1</span></strong>
+                <span id="profileXpValue">0 / 100 XP</span>
+              </div>
+              <div class="profile-xp-track"><span id="profileXpProgressBar"></span></div>
+              <div id="profileXpNeededText" class="profile-progress-note">Осталось 100 XP</div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3 id="profileStatisticsTitle">СТАТИСТИКА</h3>
+            <div class="profile-stats-grid">
+              <div class="profile-stat-card"><span id="profileGamesLabel">Сыграно игр</span><strong id="profileGamesPlayed">0</strong></div>
+              <div class="profile-stat-card"><span id="profileBestScoreLabel">Лучший счёт</span><strong id="profileBestScore">0</strong></div>
+              <div class="profile-stat-card"><span id="profileTotalScoreLabel">Всего очков</span><strong id="profileTotalScore">0</strong></div>
+              <div class="profile-stat-card"><span id="profileTotalLinesLabel">Всего линий</span><strong id="profileTotalLines">0</strong></div>
+              <div class="profile-stat-card"><span id="profileBestComboLabel">Лучшее комбо</span><strong id="profileBestCombo">x0</strong></div>
+              <div class="profile-stat-card"><span id="profileMaxLevelLabel">Макс. уровень</span><strong id="profileMaxGameLevel">1</strong></div>
+              <div class="profile-stat-card"><span id="profilePiecesLabel">Фигур поставлено</span><strong id="profilePiecesPlaced">0</strong></div>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button id="closePlayerProfileButton" class="menu-action menu-button settings-back-button profile-close-action" type="button">
+              <span class="menu-button-label menu-button-text">Закрыть</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div id="dailyTasksOverlay" class="daily-tasks-overlay hidden" aria-hidden="true">
+        <section class="daily-tasks-panel" role="dialog" aria-modal="true" aria-labelledby="dailyTasksModalTitle">
+          <button id="closeDailyTasksX" class="profile-close-x daily-tasks-close-x" type="button" aria-label="Закрыть">&times;</button>
+          <header class="daily-tasks-modal-header">
+            <span class="daily-tasks-modal-icon" aria-hidden="true"><span class="daily-tasks-clipboard-icon"></span></span>
+            <div>
+              <h2 id="dailyTasksModalTitle">ЗАДАНИЯ НА СЕГОДНЯ</h2>
+              <p id="dailyTasksModalSubtitle">Выполняй задания и получай опыт!</p>
+            </div>
+            <strong id="dailyTasksModalSummary">0 / 6</strong>
+          </header>
+          <div id="dailyTasksModalList" class="daily-tasks-modal-list"></div>
+        </section>
+      </div>
+
+      <div id="levelUpToast" class="level-up-toast hidden" role="status" aria-live="polite">
+        <span id="levelUpToastLabel">НОВЫЙ УРОВЕНЬ</span>
+        <strong id="levelUpToastValue">2</strong>
+      </div>
+
+      <div id="taskCompletedToastRegion" class="task-completed-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+      <div id="musicPickerOverlay" class="music-picker-overlay" aria-hidden="true">
+        <div class="music-picker-panel" role="dialog" aria-modal="true" aria-labelledby="musicPickerTitle">
+          <div id="musicPickerTitle" class="music-picker-title">Choose Music</div>
+          <div class="music-picker-columns">
+            <div class="music-picker-section">
+              <div id="musicPickerMenuTitle" class="music-picker-section-title">Menu Music</div>
+              <div id="menuMusicPickerList" class="music-picker-list"></div>
+            </div>
+            <div class="music-picker-section">
+              <div id="musicPickerGameplayTitle" class="music-picker-section-title">Gameplay Music</div>
+              <div id="gameplayMusicPickerList" class="music-picker-list"></div>
+            </div>
+          </div>
+          <div id="musicPickerHint" class="music-picker-hint">
+            You can change the selection before pressing Save.
+          </div>
+          <div class="music-picker-actions">
+            <button id="musicPickerCancelButton" class="music-picker-close music-picker-cancel" type="button">Cancel</button>
+            <button id="musicPickerSaveButton" class="music-picker-close music-picker-save" type="button">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script-runtime.js?v=20260719-all-mode-themes1"></script>
+</body>
+</html>
