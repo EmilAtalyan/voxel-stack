@@ -4,6 +4,568 @@
   box-sizing: border-box;
 }
 
+/* Online duel: compact, symmetric match presentation. */
+body.online-match-active #gameScreen {
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  gap: 10px;
+  padding: 8px 10px 10px;
+}
+
+body.online-match-active #gameScreen .game-topbar {
+  display: none !important;
+}
+
+body.online-match-active #gameScreen .online-match-banner {
+  width: min(1500px, 96vw);
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.9), rgba(4, 10, 22, 0.86));
+  border: 1px solid rgba(70, 220, 255, 0.34);
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.1), inset 0 0 18px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+}
+
+body.online-match-active .online-topbar-left {
+  justify-self: start;
+}
+
+.online-topbar-center {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: #dffbff;
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.online-topbar-center > span {
+  color: #7df7ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.online-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.online-exit-match-button {
+  min-width: 76px;
+  min-height: 34px;
+  padding: 5px 12px;
+  color: #eaffff;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 8px;
+  background: rgba(8, 47, 66, 0.78);
+  box-shadow: inset 0 0 10px rgba(103, 232, 249, 0.06), 0 0 10px rgba(34, 211, 238, 0.1);
+  font-size: 11px;
+}
+
+.online-exit-match-button:hover,
+.online-exit-match-button:focus-visible {
+  border-color: rgba(103, 232, 249, 0.72);
+  background: rgba(10, 66, 86, 0.88);
+}
+
+body.online-match-active #gameScreen .game-layout {
+  width: min(1500px, 96vw);
+  grid-template-columns:
+    190px
+    var(--duel-board-width, 300px)
+    64px
+    var(--duel-board-width, 300px)
+    190px;
+  gap: 14px;
+  align-items: start;
+  justify-content: center;
+}
+
+body.online-match-active #gameScreen .left-column,
+body.online-match-active #gameScreen .online-opponent-tools {
+  width: 190px;
+  gap: 12px;
+}
+
+body.online-match-active #gameScreen .left-column .side-panel,
+body.online-match-active #gameScreen .online-preview-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(70, 220, 255, 0.34);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.9), rgba(4, 10, 22, 0.86));
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.09), inset 0 0 16px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(8px);
+}
+
+body.online-match-active #gameScreen .online-opponent-tools .online-preview-card {
+  border-color: rgba(70, 220, 255, 0.34);
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.9), rgba(4, 10, 22, 0.86));
+}
+
+body.online-match-active #gameScreen .hold-panel,
+body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:first-child {
+  height: 145px;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel,
+body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:nth-child(2) {
+  height: 220px;
+}
+
+body.online-match-active #gameScreen .bonus-panel,
+body.online-match-active #gameScreen .online-opponent-bonus-card {
+  min-height: 110px;
+  max-height: 110px;
+}
+
+body.online-match-active #gameScreen .bonus-list,
+body.online-match-active #gameScreen .online-opponent-bonus-content {
+  width: 100%;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  margin: 4px 0 0;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px dashed rgba(103, 232, 249, 0.26);
+  border-radius: 8px;
+  background: rgba(2, 10, 22, 0.28);
+  color: #c9d8e8;
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+body.online-match-active #gameScreen .online-opponent-bonus-content strong,
+body.online-match-active #gameScreen .online-opponent-bonus-content .online-opponent-lives {
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+body.online-match-active #gameScreen .left-column .hud-icon {
+  display: none;
+}
+
+body.online-match-active #gameScreen .left-column .label,
+body.online-match-active #gameScreen .online-preview-title {
+  min-height: 18px;
+  padding: 0;
+  color: #f4fdff;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+body.online-match-active #gameScreen #holdCanvas,
+body.online-match-active #gameScreen #onlineOpponentHoldCanvas {
+  width: 100px !important;
+  height: 100px !important;
+  max-height: 100px !important;
+  margin: 5px auto 0;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel canvas,
+body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+  width: 124px !important;
+  height: 174px !important;
+  max-height: 174px;
+  margin: 5px auto 0;
+}
+
+body.online-match-active #gameScreen .online-preview-card small {
+  display: none;
+}
+
+body.online-match-active #gameScreen .online-player-header {
+  width: 100%;
+  height: 56px;
+  min-height: 56px;
+  box-sizing: border-box;
+  grid-template-columns: minmax(84px, 1fr) repeat(3, auto);
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px 10px 0 0;
+  background: rgba(4, 14, 28, 0.9);
+  font-size: 11px;
+}
+
+body.online-match-active #gameScreen .online-player-header small {
+  font-size: 8px;
+}
+
+body.online-match-active #gameScreen .online-player-header strong,
+body.online-match-active #gameScreen .online-player-header span > b:last-child {
+  font-size: 13px;
+}
+
+body.online-match-active #gameScreen .board-wrap,
+body.online-match-active #gameScreen .online-opponent-panel,
+body.online-match-active #gameScreen .online-opponent-board-wrap {
+  width: var(--duel-board-width, 300px);
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow: visible;
+}
+
+body.online-match-active #gameScreen .online-opponent-board-wrap {
+  position: relative;
+  border: 0 !important;
+}
+
+body.online-match-active #gameScreen #gameCanvas,
+body.online-match-active #gameScreen #onlineOpponentCanvas {
+  width: var(--duel-board-width, 300px) !important;
+  height: var(--duel-board-height, 600px) !important;
+  box-sizing: border-box;
+  display: block;
+  margin: 0 !important;
+  border: 1px solid rgba(103, 232, 249, 0.5);
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.12);
+  aspect-ratio: 1 / 2;
+}
+
+body.online-match-active #gameScreen .board-wrap::before,
+body.online-match-active #gameScreen .board-wrap::after,
+body.online-match-active #gameScreen .online-opponent-board-wrap::before,
+body.online-match-active #gameScreen .online-opponent-board-wrap::after,
+body.online-match-active #gameScreen .online-opponent-panel::before,
+body.online-match-active #gameScreen .online-opponent-panel::after {
+  display: none !important;
+}
+
+body.online-match-active #gameScreen .online-vs {
+  width: 64px;
+  align-self: center;
+  font-size: clamp(34px, 3.2vw, 48px);
+  text-align: center;
+}
+
+@media (max-width: 1400px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .game-layout {
+    grid-template-columns:
+      170px
+      var(--duel-board-width, 260px)
+      54px
+      var(--duel-board-width, 260px)
+      170px;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: 170px;
+  }
+
+  body.online-match-active #gameScreen .hold-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:first-child {
+    height: 130px;
+  }
+
+  body.online-match-active #gameScreen .online-local-next-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:nth-child(2) {
+    height: 195px;
+  }
+
+  body.online-match-active #gameScreen #holdCanvas,
+  body.online-match-active #gameScreen #onlineOpponentHoldCanvas {
+    width: 86px !important;
+    height: 86px !important;
+  }
+
+  body.online-match-active #gameScreen .online-local-next-panel canvas,
+  body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+    width: 110px !important;
+    height: 154px !important;
+  }
+
+  body.online-match-active #gameScreen .online-vs {
+    width: 54px;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .bonus-panel,
+  body.online-match-active #gameScreen .online-opponent-bonus-card {
+    display: none !important;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  body.online-match-active #gameScreen .online-match-banner {
+    min-height: 48px;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 7px 10px;
+  }
+
+  body.online-match-active .online-topbar-center {
+    display: none;
+  }
+
+  body.online-match-active #gameScreen .game-layout {
+    width: min(390px, 96vw);
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: min(300px, 92vw);
+  }
+}
+
+/* Final online-duel composition: one grid, one set of dimensions. */
+body.online-match-active #gameScreen {
+  align-content: start;
+  grid-template-rows: 54px auto !important;
+  gap: 10px;
+  padding: 8px 10px 10px;
+}
+
+body.online-match-active #gameScreen .game-layout {
+  width: min(1500px, 96vw);
+  align-self: start;
+  grid-template-columns: 200px var(--duel-board-width, 310px) 70px var(--duel-board-width, 310px) 200px;
+  align-items: start;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto;
+  transform: none;
+}
+
+body.online-match-active #gameScreen .left-column,
+body.online-match-active #gameScreen .online-opponent-tools {
+  width: 200px;
+  display: grid;
+  grid-template-rows: 130px 270px 120px;
+  align-content: start;
+  gap: 12px;
+}
+
+body.online-match-active #gameScreen .left-column > .side-panel,
+body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card {
+  width: 200px;
+  height: 100% !important;
+  min-height: 0;
+  max-height: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid rgba(70, 220, 255, 0.34);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.92), rgba(4, 10, 22, 0.88));
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.09), inset 0 0 16px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+body.online-match-active #gameScreen .left-column .label,
+body.online-match-active #gameScreen .online-preview-title {
+  min-height: 18px;
+  color: #edfaff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-shadow: none;
+}
+
+body.online-match-active #gameScreen #holdCanvas,
+body.online-match-active #gameScreen #onlineOpponentHoldCanvas {
+  width: 100px !important;
+  height: 90px !important;
+  max-height: 90px !important;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel canvas,
+body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+  width: 150px !important;
+  height: 210px !important;
+  max-height: 210px;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+}
+
+body.online-match-active #gameScreen .bonus-list,
+body.online-match-active #gameScreen .online-opponent-bonus-content {
+  width: 100%;
+  height: 72px;
+  min-height: 72px;
+  align-self: center;
+  margin: 0;
+  color: #c9d8e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.online-match-active #gameScreen .online-player-header {
+  height: 56px;
+  min-height: 56px;
+  grid-template-columns: minmax(92px, 1fr) repeat(3, minmax(36px, auto));
+  gap: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+body.online-match-active #gameScreen .online-player-header > span:first-child strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.online-match-active #gameScreen .online-player-header small {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+body.online-match-active #gameScreen .online-player-header span > b:last-child {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body.online-match-active #gameScreen .online-vs {
+  width: 70px;
+  align-self: center;
+  color: rgba(239, 252, 255, 0.94);
+  font-size: clamp(34px, 3vw, 46px);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.28);
+}
+
+@media (max-width: 1400px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .game-layout {
+    grid-template-columns: 180px var(--duel-board-width, 230px) 54px var(--duel-board-width, 230px) 180px;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: 180px;
+  }
+
+  body.online-match-active #gameScreen .left-column > .side-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card {
+    width: 180px;
+  }
+
+  body.online-match-active #gameScreen .online-vs {
+    width: 54px;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    grid-template-rows: 124px 254px;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .bonus-panel,
+  body.online-match-active #gameScreen .online-opponent-bonus-card {
+    display: none !important;
+  }
+
+  body.online-match-active #gameScreen .online-local-next-panel canvas,
+  body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+    width: 140px !important;
+    height: 196px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.online-match-active #gameScreen {
+    grid-template-rows: auto auto !important;
+  }
+
+  body.online-match-active #gameScreen .game-layout {
+    width: min(390px, 96vw);
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: min(300px, 92vw);
+    grid-template-rows: 130px 270px 120px;
+  }
+
+  body.online-match-active #gameScreen .left-column > .side-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card {
+    width: 100%;
+  }
+}
+
+/* Relax lives remain visible when the desktop side columns collapse. */
+.mobile-relax-save-indicator {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  #gameScreen .topbar-actions {
+    gap: 8px;
+  }
+
+  body.theme-relax:not(.online-match-active) #gameScreen .mobile-relax-save-indicator:not(.hidden) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 5px 9px;
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    border-radius: 12px;
+    background: rgba(4, 28, 25, 0.9);
+    color: #d1fae5;
+  }
+
+  #gameScreen .mobile-relax-save-indicator .relax-lives-hearts {
+    display: inline-flex;
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  #gameScreen .mobile-relax-save-indicator .relax-lives-count {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  #gameScreen .topbar-button-label {
+    display: none;
+  }
+
+  #gameScreen .topbar-button {
+    min-width: 46px;
+    grid-template-columns: 32px;
+    padding-inline: 7px;
+  }
+}
+
 :root {
   color-scheme: dark;
   --bg: #020617;
@@ -1351,6 +1913,7 @@ kbd {
 
   .screen {
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .game-viewport {
@@ -1509,7 +2072,7 @@ body.theme-speed {
   --mode-glow: rgba(96, 165, 250, 0.28);
 }
 
-body.theme-survival {
+body.theme-tower {
   --game-background-image: url("assets/images/backgrounds/survival-mode-bg.png");
   --mode-primary: #fb923c;
   --mode-secondary: #f97316;
@@ -1736,7 +2299,7 @@ body.theme-relax #gameScreen .board-wrap {
   --card-mode-rgb: 0, 207, 255;
 }
 
-#modesScreen .mode-card[data-mode="survival"] {
+#modesScreen .mode-card[data-mode="tower"] {
   --card-mode-color: #fb923c;
   --card-mode-rgb: 251, 146, 60;
 }
@@ -5576,7 +6139,7 @@ body.theme-speed {
   --mode-icon-hue: 10deg;
 }
 
-body.theme-survival {
+body.theme-tower {
   --mode-primary: #fb923c;
   --mode-secondary: #f97316;
   --mode-accent: #ea580c;
@@ -5623,7 +6186,7 @@ body.theme-hardcore {
 body.theme-classic,
 body.theme-relax,
 body.theme-speed,
-body.theme-survival,
+body.theme-tower,
 body.theme-challenge,
 body.theme-time,
 body.theme-hardcore {
@@ -6402,7 +6965,7 @@ body.mode-preview-active #modesScreen::after,
   --mode-glow: rgba(37, 207, 255, 0.24);
 }
 
-#modesScreen .mode-card[data-mode="survival"] {
+#modesScreen .mode-card[data-mode="tower"] {
   --mode-color: #f5a623;
   --mode-color-soft: rgba(245, 166, 35, 0.22);
   --mode-border: rgba(245, 166, 35, 0.55);
@@ -6510,16 +7073,16 @@ body.mode-preview-active #modesScreen::after,
 
 /* Unified readable typography. These rules change text only, never panel geometry. */
 :root {
-  --font-screen-title: clamp(42px, 4.8vw, 68px);
-  --font-panel-title: clamp(18px, 1.4vw, 24px);
-  --font-card-title: clamp(17px, 1.25vw, 22px);
-  --font-ui-main: clamp(15px, 1.05vw, 18px);
-  --font-ui-small: clamp(13px, 0.9vw, 16px);
-  --font-ui-tiny: clamp(11px, 0.8vw, 13px);
-  --font-button: clamp(18px, 1.35vw, 24px);
+  --font-screen-title: 48px;
+  --font-panel-title: 22px;
+  --font-card-title: 16px;
+  --font-ui-main: 15px;
+  --font-ui-small: 13px;
+  --font-ui-tiny: 11px;
+  --font-button: 16px;
   --font-number: clamp(20px, 1.7vw, 30px);
-  --font-settings: clamp(17px, 1.2vw, 21px);
-  --font-settings-small: clamp(14px, 1vw, 17px);
+  --font-settings: var(--font-ui-main);
+  --font-settings-small: var(--font-ui-small);
 }
 
 /* Mode Select: compact copy that fits the existing fixed card layout. */
@@ -6800,7 +7363,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -6827,7 +7390,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -6863,7 +7426,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -6915,7 +7478,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -6941,7 +7504,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -6960,7 +7523,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -6983,7 +7546,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7008,7 +7571,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7032,7 +7595,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7045,7 +7608,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7062,7 +7625,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7080,7 +7643,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7096,7 +7659,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7111,7 +7674,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7127,7 +7690,7 @@ body:is(
   .theme-classic,
   .theme-relax,
   .theme-speed,
-  .theme-survival,
+  .theme-tower,
   .theme-challenge,
   .theme-time,
   .theme-hardcore
@@ -7163,4 +7726,1524 @@ body.theme-relax #mainMenuScreen .menu-button:not(.exit):not(.exit-action):is(:h
   box-shadow:
     0 0 24px rgba(45, 212, 191, 0.30),
     inset 0 0 20px rgba(45, 212, 191, 0.13) !important;
+}
+
+/* Online duel */
+.online-menu-icon {
+  color: var(--theme-accent, #67e8f9);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.online-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 64px);
+}
+
+.online-shell {
+  position: relative;
+  isolation: isolate;
+  width: min(780px, 92vw);
+  max-height: min(820px, calc(100% - 24px));
+  display: grid;
+  gap: 20px;
+  margin: auto;
+  padding: clamp(30px, 3vw, 46px);
+  overflow: auto;
+  border: 1px solid rgba(65, 220, 255, 0.42);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(8, 20, 38, 0.94), rgba(4, 10, 24, 0.88)),
+    rgba(8, 18, 32, 0.72);
+  box-shadow:
+    0 0 34px rgba(0, 210, 255, 0.18),
+    inset 0 0 28px rgba(0, 210, 255, 0.05);
+  backdrop-filter: blur(16px);
+}
+
+.online-shell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 220, 255, 0.11), transparent 32%),
+    radial-gradient(circle at 88% 18%, rgba(130, 80, 255, 0.09), transparent 30%);
+}
+
+.online-header,
+.online-lobby-actions,
+.online-result-actions,
+.online-room-code-block,
+.online-join-row > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.online-header {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.online-title-wrap {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.online-duel-icon {
+  width: clamp(58px, 5vw, 68px);
+  height: clamp(58px, 5vw, 68px);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(100, 240, 255, 0.5);
+  border-radius: 16px;
+  color: #9af8ff;
+  background: radial-gradient(circle, rgba(0, 220, 255, 0.2), rgba(0, 60, 100, 0.06) 70%);
+  box-shadow: 0 0 18px rgba(0, 220, 255, 0.3), inset 0 0 16px rgba(255, 255, 255, 0.06);
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.online-header h2 {
+  margin: 0;
+  color: #f8fdff;
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(103, 232, 249, 0.24);
+}
+
+.online-title-copy p {
+  margin: 7px 0 0;
+  color: rgba(190, 245, 255, 0.76);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.online-connection-badge {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  border-radius: 999px;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.74);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.online-connection-badge[data-state="online"] {
+  color: #a7f3d0;
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(0, 80, 65, 0.2);
+  box-shadow: 0 0 14px rgba(0, 255, 170, 0.1);
+}
+
+.online-connection-badge[data-state="offline"] {
+  color: #fda4af;
+  border-color: rgba(251, 54, 93, 0.52);
+  background: rgba(90, 12, 28, 0.28);
+}
+
+.online-message {
+  min-height: 20px;
+  margin: 0;
+  color: #a7f3d0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.online-message.is-error {
+  color: #fda4af;
+}
+
+.online-entry-view,
+.online-lobby-view {
+  display: grid;
+  gap: 18px;
+}
+
+.online-entry-view {
+  width: min(640px, 100%);
+  justify-self: center;
+  gap: 0;
+}
+
+.online-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: rgba(190, 245, 255, 0.62);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.online-divider::before,
+.online-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(80, 220, 255, 0.35), transparent);
+}
+
+.online-join-row {
+  display: grid;
+  gap: 10px;
+}
+
+.online-join-row > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 12px;
+}
+
+.online-join-row label,
+.online-mode-panel h3,
+.online-players-panel h3 {
+  margin: 0;
+  color: #dffaff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.online-join-row input,
+.online-join-row button,
+.online-mode-panel select,
+.online-primary-button,
+.online-secondary-button,
+.online-room-code-block button {
+  min-height: 56px;
+  border-radius: 12px;
+  font: inherit;
+}
+
+.online-join-row input,
+.online-mode-panel select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  color: #fff;
+  background: rgba(4, 16, 33, 0.88);
+  outline: none;
+}
+
+.online-join-row input {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 900;
+}
+
+.online-join-row input:focus {
+  border-color: rgba(110, 245, 255, 0.9);
+  box-shadow: 0 0 16px rgba(0, 220, 255, 0.2);
+}
+
+.online-primary-button,
+.online-secondary-button,
+.online-join-row button,
+.online-room-code-block button {
+  padding: 0 20px;
+  border: 1px solid rgba(103, 232, 249, 0.58);
+  color: #f8fdff;
+  background: rgba(8, 67, 90, 0.46);
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.online-entry-view > .online-primary-button {
+  width: 100%;
+  min-height: 60px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0, 185, 235, 0.28), rgba(0, 90, 155, 0.2));
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.16), inset 0 0 18px rgba(255, 255, 255, 0.04);
+  font-size: clamp(18px, 1.3vw, 21px);
+}
+
+.online-primary-button:hover:not(:disabled),
+.online-secondary-button:hover:not(:disabled),
+.online-join-row button:hover,
+.online-room-code-block button:hover {
+  border-color: #67e8f9;
+  background: rgba(8, 92, 118, 0.58);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+}
+
+.online-primary-button:disabled,
+.online-secondary-button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.online-secondary-button {
+  background: rgba(5, 16, 32, 0.72);
+}
+
+.online-lobby-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.online-players-panel,
+.online-mode-panel {
+  min-height: 180px;
+  padding: 18px;
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  border-radius: 8px;
+  background: rgba(4, 13, 28, 0.62);
+}
+
+.online-players-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.online-player-row {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 6px;
+  background: rgba(15, 35, 57, 0.48);
+}
+
+.online-player-row span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.online-player-row span.is-host {
+  color: #fde68a;
+}
+
+.online-player-row.is-bot {
+  border-color: rgba(192, 132, 252, 0.46);
+  background: linear-gradient(110deg, rgba(124, 58, 237, 0.16), rgba(249, 115, 22, 0.12));
+}
+
+.online-player-row span.is-bot {
+  color: #fdba74;
+  font-weight: 800;
+}
+
+.online-bot-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.online-bot-add-button,
+.online-bot-remove-button,
+.online-bot-reset-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  border-radius: 6px;
+  color: #f5e9ff;
+  background: linear-gradient(110deg, rgba(124, 58, 237, 0.28), rgba(234, 88, 12, 0.22));
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.online-bot-add-button:hover,
+.online-bot-remove-button:hover,
+.online-bot-reset-button:hover {
+  border-color: #c084fc;
+  background: linear-gradient(110deg, rgba(124, 58, 237, 0.4), rgba(234, 88, 12, 0.32));
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.18);
+}
+
+.online-bot-profile-card {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  border-radius: 7px;
+  color: #f8fafc;
+  background: linear-gradient(145deg, rgba(76, 29, 149, 0.24), rgba(124, 45, 18, 0.18));
+  box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.06), 0 0 16px rgba(249, 115, 22, 0.08);
+}
+
+.online-bot-profile-card header,
+.online-bot-profile-card header > div {
+  display: flex;
+  align-items: center;
+}
+
+.online-bot-profile-card header {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.online-bot-profile-card header > div {
+  min-width: 0;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.online-bot-profile-card header strong {
+  color: #e9d5ff;
+  font-size: 14px;
+}
+
+.online-bot-profile-card header span,
+.online-bot-profile-card small,
+.online-bot-recent-matches span {
+  color: #cbd5e1;
+  font-size: 10px;
+}
+
+.online-bot-profile-card header b {
+  color: #fdba74;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.online-bot-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.online-bot-stats span {
+  display: grid;
+  gap: 2px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.online-bot-stats b {
+  color: #fff;
+  font-size: 12px;
+}
+
+.online-bot-xp-line {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+}
+
+.online-bot-xp-line i {
+  width: 0;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a855f7, #fb923c);
+  box-shadow: 0 0 8px rgba(192, 132, 252, 0.5);
+  transition: width 240ms ease;
+}
+
+.online-bot-profile-card p {
+  margin: 0;
+  color: #fdba74;
+  font-size: 10px;
+}
+
+.online-bot-recent-matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.online-bot-recent-matches span {
+  padding: 4px 6px;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.online-bot-reset-button {
+  min-height: 32px;
+  justify-self: start;
+  color: #fecaca;
+  border-color: rgba(251, 113, 133, 0.34);
+  background: rgba(76, 5, 25, 0.26);
+}
+
+.online-mode-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.online-mode-panel p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.online-guest-mode {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: 7px;
+  color: #67e8f9;
+  background: rgba(4, 16, 33, 0.72);
+}
+
+.online-room-code-block {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-block: 1px solid rgba(103, 232, 249, 0.2);
+}
+
+.online-room-code-block span {
+  color: #94a3b8;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.online-room-code-block strong {
+  color: #fff;
+  font-size: 28px;
+  letter-spacing: 5px;
+}
+
+.online-room-code-block button {
+  min-height: 36px;
+  padding-inline: 12px;
+  font-size: 12px;
+}
+
+.online-lobby-actions,
+.online-result-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.online-waiting {
+  color: #dffaff;
+  font-weight: 800;
+}
+
+.online-back-button {
+  justify-self: center;
+  width: min(260px, 100%);
+  min-height: 52px;
+  margin-top: 8px;
+  border-radius: 12px;
+}
+
+.online-match-banner {
+  width: min(1540px, 96vw);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 auto 4px;
+  padding: 4px 14px;
+  border: 1px solid rgba(70, 220, 255, 0.28);
+  border-radius: 8px;
+  color: #dffaff;
+  background: rgba(3, 12, 26, 0.74);
+  box-shadow: 0 0 14px rgba(0, 210, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.online-topbar-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.online-match-mode-icon {
+  display: none;
+}
+
+.online-match-title-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.online-match-title-copy b {
+  display: none;
+}
+
+.online-match-title-copy small {
+  color: rgba(190, 245, 255, 0.78);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.online-match-title-copy strong {
+  color: #fff;
+  letter-spacing: 1.5px;
+}
+
+#onlineMatchStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #a8ffd8;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#onlineMatchStatus::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #42ff9b;
+  box-shadow: 0 0 9px rgba(66, 255, 155, 0.72);
+}
+
+.online-player-header {
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: minmax(82px, 1fr) repeat(3, auto);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  border-radius: 7px 7px 0 0;
+  color: #effcff;
+  background: rgba(3, 15, 31, 0.88);
+  font-size: 10px;
+}
+
+.online-player-header > span {
+  display: grid;
+  gap: 2px;
+}
+
+.online-player-header small {
+  color: #7dd3fc;
+  font-size: 8px;
+  text-transform: uppercase;
+}
+
+.online-player-header > span:first-child b {
+  color: #67e8f9;
+}
+
+.online-opponent-panel,
+.online-opponent-board-wrap,
+.online-match-active .board-wrap {
+  position: relative;
+}
+
+.online-opponent-panel {
+  align-self: start;
+  width: var(--duel-board-width, 300px);
+  opacity: 0.94;
+}
+
+.online-opponent-board-wrap,
+.online-match-active .playfield-wrapper {
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  border-radius: 0 0 7px 7px;
+  overflow: hidden;
+  background: #07111b;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.14);
+}
+
+.online-opponent-panel canvas,
+.online-match-active #gameCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.online-board-overlay {
+  position: absolute;
+  inset: 40px 0 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  gap: 7px;
+  padding: 20px;
+  color: #fff;
+  background: rgba(3, 8, 20, 0.78);
+  text-align: center;
+  backdrop-filter: blur(3px);
+}
+
+.online-opponent-board-wrap .online-board-overlay {
+  inset: 0;
+}
+
+.online-board-overlay strong {
+  color: #fb7185;
+  font-size: clamp(22px, 3vw, 34px);
+}
+
+.online-board-overlay span {
+  color: #cbd5e1;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+body.online-match-active #gameScreen {
+  overflow: auto;
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+  align-content: start;
+  gap: 4px;
+  padding: 7px 10px 10px;
+}
+
+body.online-match-active #gameScreen .game-topbar {
+  position: relative;
+  width: min(1540px, 96vw);
+  min-height: 54px;
+  grid-template-columns: 1fr auto 1fr;
+  padding: 6px 14px;
+  border: 1px solid rgba(70, 220, 255, 0.34);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(8, 20, 38, 0.88), rgba(4, 10, 22, 0.8)) !important;
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.1), inset 0 0 16px rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(10px) !important;
+  transform: none;
+}
+
+body.online-match-active #gameScreen .topbar-title-wrap {
+  display: block;
+}
+
+body.online-match-active #gameScreen .game-topbar h1 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: 0.12em;
+}
+
+body.online-match-active #gameScreen .topbar-mode {
+  grid-column: 1;
+  display: flex;
+  justify-items: initial;
+  gap: 8px;
+}
+
+body.online-match-active #gameScreen .topbar-mode-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+}
+
+body.online-match-active #gameScreen .mode-label {
+  display: block;
+  font-size: 7px;
+}
+
+body.online-match-active #gameScreen .mode-info-text {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+body.online-match-active #gameScreen .mode-info-text::before {
+  content: none;
+}
+
+body.online-match-active #gameScreen #gameModeLabel {
+  color: rgba(220, 250, 255, 0.84);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+}
+
+body.online-match-active #gameScreen .topbar-actions {
+  grid-column: 3;
+  justify-self: end;
+}
+
+body.online-match-active #gameScreen .topbar-button {
+  min-width: 80px;
+  min-height: 38px;
+  padding: 4px 12px;
+  border-radius: 11px;
+  font-size: 12px;
+}
+
+body.online-match-active #gameScreen .topbar-button-icon {
+  display: none;
+}
+
+body.online-match-active #gameScreen .game-layout {
+  width: min(1540px, 98vw);
+  grid-template-columns:
+    minmax(130px, 180px)
+    var(--duel-board-width, 300px)
+    minmax(44px, 64px)
+    var(--duel-board-width, 300px)
+    minmax(130px, 180px);
+  align-items: start;
+  justify-content: center;
+  gap: clamp(8px, 1vw, 16px);
+  margin: 0 auto;
+}
+
+body.online-match-active #gameScreen .right-column {
+  display: none;
+}
+
+body.online-match-active #gameScreen .left-column,
+body.online-match-active #gameScreen .online-opponent-tools {
+  width: 100%;
+  display: flex;
+  align-self: start;
+  flex-direction: column;
+  gap: 9px;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel {
+  display: grid;
+}
+
+.online-local-next-panel,
+.online-opponent-tools {
+  display: none;
+}
+
+body.online-match-active #gameScreen .left-column .side-panel,
+body.online-match-active #gameScreen .online-preview-card {
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid rgba(103, 232, 249, 0.3);
+  border-radius: 8px;
+  background: rgba(4, 16, 33, 0.76);
+  box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.04);
+}
+
+body.online-match-active #gameScreen .online-opponent-tools .online-preview-card {
+  border-color: rgba(192, 132, 252, 0.34);
+  background: rgba(22, 10, 43, 0.74);
+}
+
+body.online-match-active #gameScreen .left-column .hud-icon {
+  width: 24px;
+  height: 24px;
+}
+
+body.online-match-active #gameScreen .left-column .label,
+.online-preview-title {
+  color: #dffaff;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+body.online-match-active #gameScreen .hold-panel canvas,
+body.online-match-active #gameScreen .online-local-next-panel canvas,
+.online-preview-card canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 7px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 6px;
+}
+
+body.online-match-active #gameScreen .hold-panel canvas,
+.online-preview-card canvas[height="100"] {
+  width: 86px !important;
+  height: 86px !important;
+  justify-self: center;
+}
+
+body.online-match-active #gameScreen #holdCanvas {
+  width: 86px !important;
+  height: 86px !important;
+  max-height: 86px !important;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel canvas,
+.online-preview-card canvas[height="210"] {
+  width: min(105px, 100%) !important;
+  height: auto !important;
+  max-height: 147px;
+  justify-self: center;
+}
+
+body.online-match-active #gameScreen .hold-panel .keys,
+.online-preview-card small {
+  margin: 6px 0 0;
+  color: #8da3b8;
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+body.online-match-active #gameScreen .hold-panel .keys {
+  display: none;
+}
+
+body.online-match-active #gameScreen .relax-save-indicator {
+  margin-top: 7px;
+  padding: 7px 9px;
+}
+
+body.online-match-active #gameScreen .relax-lives-title {
+  margin-bottom: 4px;
+  font-size: 10px;
+}
+
+body.online-match-active #gameScreen .relax-lives-hearts {
+  margin-bottom: 4px;
+}
+
+.online-preview-card {
+  display: grid;
+}
+
+.online-opponent-bonus-card {
+  gap: 7px;
+}
+
+.online-opponent-bonus-card strong,
+.online-opponent-lives {
+  color: #c4b5fd;
+  font-size: 10px;
+}
+
+body.online-match-active #gameScreen .bonus-panel {
+  max-height: 104px;
+  overflow: hidden;
+}
+
+body.online-match-active #gameScreen .board-wrap {
+  width: var(--duel-board-width, 300px);
+  display: block !important;
+  padding: 0 !important;
+  border: none;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+  overflow: visible;
+}
+
+body.online-match-active #gameScreen #gameCanvas,
+body.online-match-active #onlineOpponentCanvas {
+  width: var(--duel-board-width, 300px) !important;
+  height: var(--duel-board-height, 600px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block;
+  aspect-ratio: 1 / 2;
+}
+
+body.online-match-active #gameScreen #gameCanvas,
+body.online-match-active .online-opponent-board-wrap {
+  border: 1px solid rgba(103, 232, 249, 0.5);
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.13);
+}
+
+body.online-match-active #onlineOpponentCanvas {
+  border-radius: 0 0 6px 6px;
+}
+
+.online-vs {
+  align-self: center;
+  justify-self: center;
+  color: #eaffff;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.38);
+}
+
+body.online-match-active #gameScreen .board-wrap::before,
+body.online-match-active #gameScreen .board-wrap::after {
+  display: none;
+}
+
+.online-result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(1, 7, 18, 0.82);
+  backdrop-filter: blur(7px);
+}
+
+.online-result-card {
+  width: min(680px, 94vw);
+  max-height: 90vh;
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 36px);
+  overflow: auto;
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  border-radius: 8px;
+  background: rgba(3, 13, 29, 0.96);
+  box-shadow: 0 0 34px rgba(34, 211, 238, 0.16);
+}
+
+.online-result-card h2,
+.online-winner-text,
+.online-result-hint {
+  margin: 0;
+  text-align: center;
+}
+
+.online-result-card h2 {
+  color: #f8fdff;
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.online-winner-text {
+  color: #67e8f9;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.online-results-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.online-result-player {
+  padding: 16px;
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  border-radius: 7px;
+  background: rgba(10, 27, 48, 0.6);
+}
+
+.online-result-player h3 {
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.online-result-player dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 12px;
+  margin: 0;
+}
+
+.online-result-player dt {
+  color: #94a3b8;
+}
+
+.online-result-player dd {
+  margin: 0;
+  color: #fff;
+  font-weight: 800;
+}
+
+.online-result-hint {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.online-bot-learning {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  border-radius: 7px;
+  background: linear-gradient(110deg, rgba(124, 58, 237, 0.16), rgba(249, 115, 22, 0.12));
+}
+
+.online-bot-learning h3,
+.online-bot-learning p {
+  margin: 0;
+}
+
+.online-bot-learning h3 {
+  color: #e9d5ff;
+  font-size: 13px;
+}
+
+.online-bot-learning p {
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.online-bot-learning p:first-of-type {
+  color: #fdba74;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .online-lobby-grid,
+  .online-results-list {
+    grid-template-columns: 1fr;
+  }
+
+  .online-shell {
+    width: 94vw;
+    max-height: calc(100% - 16px);
+    padding: 22px;
+  }
+
+  .online-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .online-title-wrap {
+    gap: 12px;
+  }
+
+  .online-header h2 {
+    font-size: 34px;
+  }
+
+  .online-connection-badge {
+    max-width: 132px;
+    text-align: center;
+  }
+
+  .online-join-row > div {
+    grid-template-columns: 1fr;
+  }
+
+  body.online-match-active #gameScreen .game-layout {
+    width: min(390px, 96vw);
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .game-topbar {
+    width: 96vw;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .online-match-banner {
+    width: 96vw;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-inline: 10px;
+  }
+
+  #onlineMatchStatus {
+    display: none;
+  }
+
+  .online-match-title-copy b {
+    font-size: 14px;
+  }
+
+  .online-match-title-copy small {
+    font-size: 10px;
+  }
+
+  body.online-match-active #gameScreen .game-topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  body.online-match-active #gameScreen .topbar-mode {
+    grid-column: 1;
+    justify-self: end;
+    margin-right: 64px;
+  }
+
+  body.online-match-active #gameScreen .topbar-actions {
+    grid-column: 2;
+  }
+
+  .online-vs {
+    margin-block: 2px;
+  }
+
+  .online-player-header {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+}
+
+/* Keep the duel geometry authoritative after legacy responsive rules. */
+body.online-match-active #gameScreen {
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  gap: 10px;
+  padding: 8px 10px 10px;
+}
+
+body.online-match-active #gameScreen .game-topbar {
+  display: none !important;
+}
+
+body.online-match-active #gameScreen .game-layout {
+  width: min(1500px, 96vw);
+  grid-template-columns: 190px var(--duel-board-width, 300px) 64px var(--duel-board-width, 300px) 190px;
+  gap: 14px;
+  align-items: start;
+  justify-content: center;
+}
+
+body.online-match-active #gameScreen .left-column,
+body.online-match-active #gameScreen .online-opponent-tools {
+  width: 190px;
+  gap: 12px;
+}
+
+body.online-match-active #gameScreen .left-column .side-panel,
+body.online-match-active #gameScreen .online-preview-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(70, 220, 255, 0.34);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.9), rgba(4, 10, 22, 0.86));
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.09), inset 0 0 16px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(8px);
+}
+
+body.online-match-active #gameScreen .online-opponent-tools .online-preview-card {
+  border-color: rgba(70, 220, 255, 0.34);
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.9), rgba(4, 10, 22, 0.86));
+}
+
+body.online-match-active #gameScreen .hold-panel,
+body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:first-child {
+  height: 145px;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel,
+body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:nth-child(2) {
+  height: 220px;
+}
+
+body.online-match-active #gameScreen .bonus-panel,
+body.online-match-active #gameScreen .online-opponent-bonus-card {
+  min-height: 110px;
+  max-height: 110px;
+}
+
+body.online-match-active #gameScreen #holdCanvas,
+body.online-match-active #gameScreen #onlineOpponentHoldCanvas {
+  width: 100px !important;
+  height: 100px !important;
+  max-height: 100px !important;
+  margin: 5px auto 0;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel canvas,
+body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+  width: 124px !important;
+  height: 174px !important;
+  max-height: 174px;
+  margin: 5px auto 0;
+}
+
+body.online-match-active #gameScreen .board-wrap,
+body.online-match-active #gameScreen .online-opponent-panel,
+body.online-match-active #gameScreen .online-opponent-board-wrap {
+  width: var(--duel-board-width, 300px);
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow: visible;
+}
+
+body.online-match-active #gameScreen .online-opponent-board-wrap {
+  border: 0 !important;
+}
+
+body.online-match-active #gameScreen #gameCanvas,
+body.online-match-active #gameScreen #onlineOpponentCanvas {
+  width: var(--duel-board-width, 300px) !important;
+  height: var(--duel-board-height, 600px) !important;
+  box-sizing: border-box;
+  display: block;
+  margin: 0 !important;
+  border: 1px solid rgba(103, 232, 249, 0.5);
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.12);
+  aspect-ratio: 1 / 2;
+}
+
+body.online-match-active #gameScreen .online-vs {
+  width: 64px;
+  align-self: center;
+  font-size: clamp(34px, 3.2vw, 48px);
+  text-align: center;
+}
+
+@media (max-width: 1400px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .game-layout {
+    grid-template-columns: 170px var(--duel-board-width, 260px) 54px var(--duel-board-width, 260px) 170px;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: 170px;
+  }
+
+  body.online-match-active #gameScreen .hold-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:first-child {
+    height: 130px;
+  }
+
+  body.online-match-active #gameScreen .online-local-next-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card:nth-child(2) {
+    height: 195px;
+  }
+
+  body.online-match-active #gameScreen #holdCanvas,
+  body.online-match-active #gameScreen #onlineOpponentHoldCanvas {
+    width: 86px !important;
+    height: 86px !important;
+  }
+
+  body.online-match-active #gameScreen .online-local-next-panel canvas,
+  body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+    width: 110px !important;
+    height: 154px !important;
+  }
+
+  body.online-match-active #gameScreen .online-vs {
+    width: 54px;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .bonus-panel,
+  body.online-match-active #gameScreen .online-opponent-bonus-card {
+    display: none !important;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  body.online-match-active #gameScreen .game-layout {
+    width: min(390px, 96vw);
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: min(300px, 92vw);
+  }
+}
+
+/* Authoritative polished duel geometry. */
+body.online-match-active #gameScreen {
+  align-content: start;
+  grid-template-rows: 54px auto !important;
+  gap: 10px;
+  padding: 8px 10px 10px;
+}
+
+body.online-match-active #gameScreen .game-layout {
+  width: min(1500px, 96vw);
+  align-self: start;
+  grid-template-columns: 200px var(--duel-board-width, 310px) 70px var(--duel-board-width, 310px) 200px;
+  align-items: start;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto;
+  transform: none;
+}
+
+body.online-match-active #gameScreen .left-column,
+body.online-match-active #gameScreen .online-opponent-tools {
+  width: 200px;
+  display: grid;
+  grid-template-rows: 130px 270px 120px;
+  align-content: start;
+  gap: 12px;
+}
+
+body.online-match-active #gameScreen .left-column > .side-panel,
+body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card {
+  width: 200px;
+  height: 100% !important;
+  min-height: 0;
+  max-height: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid rgba(70, 220, 255, 0.34);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.92), rgba(4, 10, 22, 0.88));
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.09), inset 0 0 16px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+body.online-match-active #gameScreen .left-column .label,
+body.online-match-active #gameScreen .online-preview-title {
+  min-height: 18px;
+  color: #edfaff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-shadow: none;
+}
+
+body.online-match-active #gameScreen #holdCanvas,
+body.online-match-active #gameScreen #onlineOpponentHoldCanvas {
+  width: 100px !important;
+  height: 90px !important;
+  max-height: 90px !important;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+}
+
+body.online-match-active #gameScreen .online-local-next-panel canvas,
+body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+  width: 150px !important;
+  height: 210px !important;
+  max-height: 210px;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+}
+
+body.online-match-active #gameScreen .bonus-list,
+body.online-match-active #gameScreen .online-opponent-bonus-content {
+  width: 100%;
+  height: 72px;
+  min-height: 72px;
+  align-self: center;
+  margin: 0;
+  color: #c9d8e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.online-match-active #gameScreen .online-player-header {
+  height: 56px;
+  min-height: 56px;
+  grid-template-columns: minmax(92px, 1fr) repeat(3, minmax(36px, auto));
+  gap: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+body.online-match-active #gameScreen .online-player-header > span:first-child strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.online-match-active #gameScreen .online-player-header small {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+body.online-match-active #gameScreen .online-player-header span > b:last-child {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body.online-match-active #gameScreen .online-vs {
+  width: 70px;
+  align-self: center;
+  color: rgba(239, 252, 255, 0.94);
+  font-size: clamp(34px, 3vw, 46px);
+  text-align: center;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.28);
+}
+
+@media (max-width: 1400px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .game-layout {
+    grid-template-columns: 180px var(--duel-board-width, 230px) 54px var(--duel-board-width, 230px) 180px;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: 180px;
+  }
+
+  body.online-match-active #gameScreen .left-column > .side-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card {
+    width: 180px;
+  }
+
+  body.online-match-active #gameScreen .online-vs {
+    width: 54px;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 761px) {
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    grid-template-rows: 124px 254px;
+    gap: 10px;
+  }
+
+  body.online-match-active #gameScreen .bonus-panel,
+  body.online-match-active #gameScreen .online-opponent-bonus-card {
+    display: none !important;
+  }
+
+  body.online-match-active #gameScreen .online-local-next-panel canvas,
+  body.online-match-active #gameScreen #onlineOpponentNextCanvas {
+    width: 140px !important;
+    height: 196px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.online-match-active #gameScreen {
+    grid-template-rows: auto auto !important;
+  }
+
+  body.online-match-active #gameScreen .game-layout {
+    width: min(390px, 96vw);
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body.online-match-active #gameScreen .left-column,
+  body.online-match-active #gameScreen .online-opponent-tools {
+    width: min(300px, 92vw);
+    grid-template-rows: 130px 270px 120px;
+  }
+
+  body.online-match-active #gameScreen .left-column > .side-panel,
+  body.online-match-active #gameScreen .online-opponent-tools > .online-preview-card {
+    width: 100%;
+  }
 }

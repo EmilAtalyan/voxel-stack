@@ -1,0 +1,129 @@
+body.theme-tower #gameScreen .board-wrap { position: relative; }
+
+.tower-level-header {
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 8px;
+  padding: 7px 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(250, 204, 21, .45);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(120, 75, 10, .25), rgba(5, 12, 24, .78));
+  box-shadow: 0 0 14px rgba(250, 204, 21, .10), inset 0 0 12px rgba(255, 255, 255, .025);
+  color: #fff7ad;
+}
+.tower-level-header.hidden { display: none; }
+.tower-level-label { color: rgba(255, 247, 173, .78); font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+.tower-level-value { color: #facc15; font-size: 16px; font-weight: 800; text-shadow: none; }
+.tower-progress-text {
+  min-width: 48px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(250, 204, 21, .28);
+  color: #fff7ad;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: none;
+}
+
+.tower-level-overlay {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: radial-gradient(circle at center, rgba(250, 204, 21, .08), rgba(0, 0, 0, .72)), rgba(3, 8, 18, .72);
+  pointer-events: none;
+  opacity: 1;
+}
+.tower-level-overlay.hidden { display: none; }
+.tower-level-overlay.fade-out { animation: towerOverlayFadeOut .35s ease forwards; }
+.tower-level-overlay.is-complete { pointer-events: auto; background: rgba(3, 8, 18, .84); }
+.tower-level-overlay-content { width: min(270px, 90%); text-align: center; color: #fff; }
+.tower-level-big {
+  display: block;
+  color: #facc15;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(250, 204, 21, .30), 0 0 22px rgba(245, 158, 11, .12);
+}
+.tower-level-subtitle { display: block; margin-top: 10px; color: rgba(255, 247, 173, .88); font-size: 15px; font-weight: 700; }
+.tower-complete-reward {
+  margin-top: 20px;
+  padding: 12px;
+  border-top: 1px solid rgba(250, 204, 21, .24);
+  border-bottom: 1px solid rgba(250, 204, 21, .24);
+  color: #fff7ad;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tower-complete-reward small {
+  display: block;
+  margin-top: 14px;
+  color: rgba(255, 247, 173, .66);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.tower-complete-reward.hidden { display: none; }
+.tower-resume-panel button {
+  min-height: 46px;
+  border: 1px solid rgba(250, 204, 21, .50);
+  border-radius: 8px;
+  color: #fff7ad;
+  background: linear-gradient(180deg, rgba(120, 75, 10, .32), rgba(5, 12, 24, .92));
+  box-shadow: 0 0 12px rgba(250, 204, 21, .09), inset 0 0 10px rgba(255, 255, 255, .02);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.tower-resume-panel button:hover,
+.tower-resume-panel button:focus-visible {
+  border-color: #fde68a;
+  box-shadow: 0 0 16px rgba(250, 204, 21, .18);
+}
+
+.tower-resume-overlay {
+  position: fixed;
+  z-index: 180;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 6, 16, .76);
+}
+.tower-resume-overlay.hidden { display: none; }
+.tower-resume-panel {
+  width: min(430px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: 30px;
+  box-sizing: border-box;
+  border: 1px solid rgba(250, 204, 21, .48);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(63, 43, 8, .92), rgba(3, 9, 22, .98));
+  box-shadow: 0 0 18px rgba(250, 204, 21, .12), inset 0 0 14px rgba(255, 255, 255, .025);
+  text-align: center;
+}
+.tower-resume-panel h2 { margin: 0; color: #facc15; font-size: 30px; text-shadow: 0 0 8px rgba(250, 204, 21, .22); }
+.tower-resume-panel p { margin: 4px 0 10px; color: #fff7ad; }
+
+@keyframes towerOverlayFadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+@media (max-height: 780px) and (min-width: 900px) {
+  .tower-level-header { min-height: 34px; margin-bottom: 4px; padding-block: 4px; }
+  .tower-level-overlay { height: min(600px, calc(100vh - 142px)); }
+}

@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Voxel Stack</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style-clean.css?v=20260719-relax-menu-green1">
+  <link rel="stylesheet" href="style-clean.css?v=20260905-tower1">
+  <link rel="stylesheet" href="duel-details.css?v=20260905-tower1">
+  <link rel="stylesheet" href="online-lobby.css?v=20260905-glass1">
+  <link rel="stylesheet" href="ui-cleanup.css?v=20260906-bonus2">
+  <link rel="stylesheet" href="tower-mode.css?v=20260906-levels2">
+  <link rel="stylesheet" href="coins-button.css?v=20260912-rewards1">
+  <link rel="stylesheet" href="coin-rewards.css?v=20260912-rewards1">
+  <link rel="stylesheet" href="shop.css?v=20260912-mode-skins1">
+  <link rel="stylesheet" href="profile-frames.css?v=20260914-system7">
+  <link rel="stylesheet" href="main-menu-polish.css?v=20260914-top-left1">
 </head>
 <body>
   <div id="gameApp">
@@ -21,17 +30,43 @@
 
       <main class="app screen-layer">
     <section id="mainMenuScreen" class="screen menu-screen">
-      <button id="playerProfileButton" class="player-profile-button" type="button" aria-haspopup="dialog" aria-controls="playerProfileOverlay">
-        <span class="player-avatar" aria-hidden="true">
-          <img src="assets/images/icons/player.png" alt="">
-        </span>
-        <span class="player-profile-content">
-          <strong id="playerDisplayName">PLAYER</strong>
-          <span class="player-level-text"><span data-profile-text="level">УРОВЕНЬ</span> <span id="playerLevelValue">1</span></span>
-          <span class="player-xp-line"><span id="playerXpProgressBar"></span></span>
-          <span class="player-xp-text" id="playerXpMiniText">0 / 100 XP</span>
-        </span>
-      </button>
+      <div class="top-left-mode-area">
+        <div id="selectedModeLabel" class="selected-mode-card" aria-live="polite">
+          <span class="selected-mode-icon-shell" aria-hidden="true">
+            <img id="selectedModeIcon" src="assets/images/icons/modes/classic.png" alt="" draggable="false">
+          </span>
+          <span class="selected-mode-card-copy">
+            <small id="selectedModeEyebrow">Выбранный режим</small>
+            <strong id="selectedModeValue">Классический режим</strong>
+            <span class="selected-mode-record"><span id="selectedModeRecordLabel">Рекорд</span>: <b class="menu-high-score-readout">0</b></span>
+            <span id="selectedModeDescription" class="selected-mode-description">Стандартная игра • рекорды • скорость</span>
+          </span>
+        </div>
+      </div>
+      <div class="top-right-player-area">
+        <div id="coinsRewardWidget" class="coins-reward-widget">
+          <button id="coinsRewardButton" class="coins-reward-button reward-ready" type="button" aria-label="Получить бесплатные монеты" aria-haspopup="dialog" aria-controls="coinRewardModal">
+            <span class="coins-reward-left">
+              <span class="coins-icon" aria-hidden="true"></span>
+              <span id="coinsValue" class="coins-value">0</span>
+            </span>
+            <span class="coins-reward-divider" aria-hidden="true"></span>
+            <span id="coinsRewardAction" class="coins-reward-action" aria-hidden="true">+100</span>
+          </button>
+        </div>
+        <button id="playerProfileButton" class="player-profile-button" type="button" aria-haspopup="dialog" aria-controls="playerProfileOverlay">
+          <span class="player-avatar profile-avatar-frame-wrap profile-avatar-frame-wrap-small" aria-hidden="true">
+            <img class="profile-avatar-image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20fill%3D%22%2316cbea%22%20stroke%3D%22%236cf0ff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M36%2010h28v8h8v27h-8v10H36V45h-8V18h8zM35%2062h30v7h12l10%2013v10H13V82l10-13h12z%22%2F%3E%3C%2Fsvg%3E" alt="">
+            <img class="profile-frame-image" data-profile-frame-image src="assets/images/profile-frames/frame-level-1.png" alt="" draggable="false">
+          </span>
+          <span class="player-profile-content">
+            <strong id="playerDisplayName">PLAYER</strong>
+            <span class="player-level-text"><span data-profile-text="level">УРОВЕНЬ</span> <span id="playerLevelValue">1</span></span>
+            <span class="player-xp-line"><span id="playerXpProgressBar"></span></span>
+            <span class="player-xp-text" id="playerXpMiniText">0 / 100 XP</span>
+          </span>
+        </button>
+      </div>
       <button id="dailyTasksButton" class="daily-tasks-side-button" type="button" aria-haspopup="dialog" aria-controls="dailyTasksOverlay" aria-label="Задания на сегодня">
         <span id="dailyTasksButtonBadge" class="daily-tasks-side-button-badge">0/6</span>
         <span class="daily-tasks-side-button-icon" aria-hidden="true">
@@ -41,6 +76,12 @@
         <span id="dailyTasksButtonTooltip" class="daily-tasks-side-button-tooltip" role="tooltip">Открыть ежедневные задания</span>
       </button>
       <div id="menuStarsLayer" class="stars-layer" aria-hidden="true"></div>
+      <div class="floating-cubes-layer" aria-hidden="true">
+        <img class="floating-cube floating-cube-one" src="assets/images/hud/icon-cube.png" alt="" draggable="false">
+        <img class="floating-cube floating-cube-two" src="assets/images/hud/icon-cube.png" alt="" draggable="false">
+        <img class="floating-cube floating-cube-three" src="assets/images/hud/icon-cube.png" alt="" draggable="false">
+        <img class="floating-cube floating-cube-four" src="assets/images/hud/icon-cube.png" alt="" draggable="false">
+      </div>
       <div class="menu-scene">
 
         <div class="menu-card screen-card main-menu-card">
@@ -57,11 +98,6 @@
               <span class="logo-line logo-cyan">Voxel</span>
               <span class="logo-line logo-light">Stack</span>
             </h1>
-          </div>
-
-          <div class="menu-meta">
-            <p id="selectedModeLabel" class="selected-mode">Выбранный режим: <span id="selectedModeValue">Классический режим</span></p>
-            <p class="high-score-line">Рекорд: <span class="menu-high-score-readout">0</span></p>
           </div>
 
           <div class="menu-divider" aria-hidden="true"><span></span></div>
@@ -92,6 +128,17 @@
               <span class="menu-button-label menu-button-text">Режимы</span>
               <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
             </button>
+            <button id="onlineButton" class="menu-action menu-button online-menu-button" type="button">
+              <span class="menu-icon online-menu-icon" aria-hidden="true"><img src="assets/images/icons/modes/online-duel.png" alt=""></span>
+              <span class="menu-button-label menu-button-text">Онлайн-дуэль</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+            <button id="shopButton" class="menu-action menu-button shop-menu-button" type="button" aria-haspopup="dialog" aria-controls="shopOverlay">
+              <span class="menu-icon shop-menu-icon" aria-hidden="true"><span class="menu-icon-fallback">&#128722;</span></span>
+              <span class="menu-button-label menu-button-text">Магазин</span>
+              <span class="shop-badge">СКИНЫ</span>
+              <span class="menu-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
             <button id="settingsButton" class="menu-action menu-button" type="button">
               <span class="menu-icon icon-settings" aria-hidden="true">
                 <img src="assets/images/menu/icon-settings.png" alt="" onerror="this.hidden=true; this.nextElementSibling.style.display='block';">
@@ -110,6 +157,94 @@
             </button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="onlineScreen" class="screen online-screen hidden" aria-label="Онлайн-дуэль">
+      <div class="online-shell">
+        <header class="online-header">
+          <div class="online-title-wrap">
+            <div class="online-duel-icon" aria-hidden="true"><img src="assets/images/icons/modes/online-duel.png" alt=""></div>
+            <div class="online-title-copy">
+              <h2>Онлайн-дуэль</h2>
+              <p>Создай комнату и пригласи друга</p>
+            </div>
+          </div>
+          <span id="onlineConnectionBadge" class="online-connection-badge">Подключение...</span>
+        </header>
+
+        <p id="onlineMessage" class="online-message" role="status" aria-live="polite"></p>
+
+        <div id="onlineEntryView" class="online-entry-view online-duel-start-panel">
+          <p class="online-entry-hint">Передайте код другу и дождитесь подключения.</p>
+          <button id="createOnlineRoomButton" class="online-primary-button" type="button">Создать комнату</button>
+          <div class="online-divider" aria-hidden="true"><span>или подключись по коду</span></div>
+          <div class="online-join-row">
+            <label for="onlineRoomCodeInput">Код комнаты</label>
+            <div>
+              <input id="onlineRoomCodeInput" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="A7K2">
+              <button id="joinOnlineRoomButton" type="button">Подключиться</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="onlineLobbyView" class="online-lobby-view online-duel-room-panel hidden">
+          <div class="online-room-code-block">
+            <span>Код комнаты</span>
+            <strong id="onlineRoomCode">----</strong>
+            <button id="copyOnlineRoomCodeButton" type="button">Копировать</button>
+          </div>
+
+          <div class="online-lobby-grid">
+            <section class="online-players-panel">
+              <h3>Игроки</h3>
+              <div id="onlinePlayersList" class="online-players-list"></div>
+              <div id="onlineBotControls" class="online-bot-controls hidden">
+                <button id="addOnlineBotButton" class="online-bot-add-button" type="button">Добавить Voxel Bot</button>
+                <button id="removeOnlineBotButton" class="online-bot-remove-button hidden" type="button">Убрать бота</button>
+              </div>
+              <article id="onlineBotProfileCard" class="online-bot-profile-card hidden" aria-live="polite">
+                <header>
+                  <div>
+                    <strong id="onlineBotNickname">VOXEL BOT</strong>
+                    <span id="onlineBotRank">Новичок</span>
+                  </div>
+                  <b id="onlineBotLevel">Уровень 1</b>
+                </header>
+                <div class="online-bot-stats">
+                  <span>Навык <b id="onlineBotSkill">23%</b></span>
+                  <span>Победы <b id="onlineBotWins">0</b></span>
+                  <span>Поражения <b id="onlineBotLosses">0</b></span>
+                </div>
+                <div class="online-bot-xp-line"><i id="onlineBotXpBar"></i></div>
+                <small id="onlineBotXpText">XP: 0 / 500</small>
+                <p>Бот учится после каждого матча</p>
+                <div id="onlineBotRecentMatches" class="online-bot-recent-matches"></div>
+                <button id="resetOnlineBotButton" class="online-bot-reset-button" type="button">Сбросить обучение бота</button>
+              </article>
+            </section>
+            <section id="onlineModePanel" class="online-mode-panel">
+              <h3>Режим матча</h3>
+              <label id="onlineModeControl" for="onlineModeSelect">
+                <select id="onlineModeSelect">
+                  <option value="classic">Классический режим</option>
+                  <option value="relax">Режим отдыха</option>
+                  <option value="tower">Режим Башня</option>
+                </select>
+              </label>
+              <strong id="onlineGuestMode" class="online-guest-mode hidden">Классический режим</strong>
+              <p id="onlineHostHint">Выберите режим и дождитесь второго игрока.</p>
+            </section>
+          </div>
+
+          <div class="online-lobby-actions">
+            <button id="startOnlineMatchButton" class="online-primary-button" type="button">Начать игру</button>
+            <span id="onlineGuestWaiting" class="online-waiting hidden">Ожидание запуска от хоста...</span>
+            <button id="leaveOnlineRoomButton" class="online-secondary-button" type="button">Выйти из комнаты</button>
+          </div>
+        </div>
+
+        <button id="onlineBackButton" class="online-secondary-button online-back-button" type="button">Назад</button>
       </div>
     </section>
 
@@ -147,6 +282,18 @@
             <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
           </button>
 
+          <button class="mode-card mode-tower" type="button" data-mode="tower" data-available="true" aria-pressed="false">
+            <span class="mode-icon-box" aria-hidden="true">
+              <img class="mode-icon" src="assets/images/icons/modes/survival.png" alt="">
+            </span>
+            <span class="mode-content">
+              <span class="mode-title">Tower Mode</span>
+              <span class="mode-description">Clear the starting tower and reclaim the board.</span>
+            </span>
+            <span class="mode-status available-status">Available</span>
+            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
+          </button>
+
           <button class="mode-card locked mode-speed" type="button" data-mode="speed" data-available="false" aria-pressed="false">
             <span class="mode-icon-box" aria-hidden="true">
               <img class="mode-icon" src="assets/images/icons/modes/speed.png" alt="">
@@ -154,18 +301,6 @@
             <span class="mode-content">
               <span class="mode-title">Speed Mode</span>
               <span class="mode-description">A faster mode where pieces fall quickly and the difficulty increases sooner. Good for players who want a fast challenge.</span>
-            </span>
-            <span class="mode-status locked-status">Coming soon</span>
-            <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
-          </button>
-
-          <button class="mode-card locked mode-survival" type="button" data-mode="survival" data-available="false" aria-pressed="false">
-            <span class="mode-icon-box" aria-hidden="true">
-              <img class="mode-icon" src="assets/images/icons/modes/survival.png" alt="">
-            </span>
-            <span class="mode-content">
-              <span class="mode-title">Survival Mode</span>
-              <span class="mode-description">A harder mode where garbage lines can appear from the bottom. The player must survive as long as possible.</span>
             </span>
             <span class="mode-status locked-status">Coming soon</span>
             <span class="mode-arrow" aria-hidden="true">&rsaquo;</span>
@@ -278,6 +413,13 @@
               <span class="settings-label">Sound Effects</span>
               <strong id="soundValue" class="settings-value">ON</strong>
             </button>
+            <button class="toggle-row setting-row settings-row" id="opponentSoundsToggle" type="button">
+              <span class="settings-icon" aria-hidden="true">
+                <img src="assets/images/settings/icon-sfx.png" alt="">
+              </span>
+              <span class="settings-label">Opponent Sounds</span>
+              <strong id="opponentSoundsValue" class="settings-value">ON</strong>
+            </button>
             <label id="effectsVolumeRow" class="range-row setting-row settings-slider-row" for="effectsVolume">
               <span class="settings-icon" aria-hidden="true">
                 <img src="assets/images/settings/icon-sfx.png" alt="">
@@ -313,6 +455,11 @@
           <div class="settings-category">
             <h3 id="settingsCategoryLanguages" class="settings-category-title">Languages</h3>
             <div id="languageOptions" class="language-options" role="group" aria-label="Language">
+              <button class="language-option setting-row settings-row" type="button" data-language="uk">
+                <span class="settings-icon" aria-hidden="true"><img src="assets/images/settings/icon-language.png" alt=""></span>
+                <span class="settings-label">Українська</span>
+                <strong class="language-check settings-check" aria-hidden="true">&#10003;</strong>
+              </button>
               <button class="language-option setting-row settings-row" type="button" data-language="ru">
                 <span class="settings-icon" aria-hidden="true">
                   <img src="assets/images/settings/icon-language.png" alt="">
@@ -389,6 +536,21 @@
     </section>
 
     <section id="gameScreen" class="screen game-screen hidden" aria-label="Voxel Stack">
+      <div id="onlineMatchBanner" class="online-match-banner hidden" aria-live="polite">
+        <div class="online-topbar-left">
+          <span class="online-match-title-copy">
+            <small>Комната <strong id="onlineMatchRoomCode">----</strong></small>
+          </span>
+        </div>
+        <div class="online-topbar-center">
+          <strong>Онлайн-дуэль</strong>
+          <span id="onlineMatchModeLabel">Классический режим</span>
+        </div>
+        <div class="online-topbar-right">
+          <span id="onlineMatchStatus">Матч идёт</span>
+          <button id="onlineExitMatchButton" class="small-button online-exit-match-button" type="button">Выйти</button>
+        </div>
+      </div>
       <div class="game-topbar">
         <div class="topbar-mode">
           <span class="hud-icon topbar-mode-icon" aria-hidden="true">
@@ -403,6 +565,10 @@
           <h1><span class="logo-accent">Voxel</span> Stack</h1>
         </div>
         <div class="topbar-actions">
+          <div id="mobileRelaxSaveIndicator" class="mobile-relax-save-indicator hidden" aria-live="polite" aria-label="Жизни">
+            <span id="mobileRelaxLivesHearts" class="relax-save-dots relax-lives-hearts" aria-hidden="true"></span>
+            <strong id="mobileRelaxLivesCount" class="relax-lives-count">3 / 3</strong>
+          </div>
           <button id="pauseButton" class="small-button topbar-button hud-button pause-button" type="button">
             <span class="topbar-button-icon" aria-hidden="true">
               <img src="assets/images/hud/icon-lines.png" alt="">
@@ -428,6 +594,18 @@
             </div>
           </aside>
 
+          <aside class="side-panel online-local-next-panel">
+            <span class="label hud-label">
+              <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-cube.png" alt=""></span>
+              <span class="label-text">Следующие</span>
+            </span>
+            <canvas id="onlineLocalNextCanvas" width="150" height="210" aria-label="Следующие фигуры игрока"></canvas>
+          </aside>
+
+          <aside class="side-panel online-lives-card" aria-live="polite">
+            <span class="label online-lives-title">Жизни</span>
+            <div class="online-lives-content"><span id="playerRelaxLivesHearts"></span><strong id="playerRelaxLivesCount">3 / 3</strong></div>
+          </aside>
           <aside class="side-panel bonus-panel" aria-live="polite">
             <span class="label hud-label">
               <span class="hud-icon" aria-hidden="true"><img src="assets/images/hud/icon-bonus.png" alt=""></span>
@@ -440,8 +618,70 @@
         </div>
 
         <div class="board-wrap playfield-wrapper">
+          <div id="towerLevelHeader" class="tower-level-header hidden" aria-live="polite">
+            <span class="tower-level-label">БАШНЯ</span>
+            <strong id="towerLevelValue" class="tower-level-value">УРОВЕНЬ 1</strong>
+            <span id="towerProgressText" class="tower-progress-text">0 / 3</span>
+          </div>
+          <div id="onlineLocalPlayerHeader" class="online-player-header hidden">
+            <span><b>ТЫ</b> <strong id="onlineLocalNickname">PLAYER</strong></span>
+            <span><small>Счёт</small> <b id="onlineLocalScore">0</b></span>
+            <span><small>Линии</small> <b id="onlineLocalLines">0</b></span>
+            <span><small>Уровень</small> <b id="onlineLocalLevel">1</b></span>
+          </div>
           <canvas id="gameCanvas" width="300" height="600" aria-label="Game board"></canvas>
+          <div id="towerLevelOverlay" class="tower-level-overlay hidden" aria-live="polite">
+            <div class="tower-level-overlay-content">
+              <strong id="towerOverlayTitle" class="tower-level-big">УРОВЕНЬ 1</strong>
+              <span id="towerOverlaySubtitle" class="tower-level-subtitle">Башня формируется...</span>
+              <div id="towerCompleteReward" class="tower-complete-reward hidden"></div>
+            </div>
+          </div>
+          <div id="onlineLocalGameOver" class="online-board-overlay hidden">
+            <strong>GAME OVER</strong>
+            <span id="onlineLocalGameOverText">Смотрим за соперником</span>
+          </div>
         </div>
+
+        <div id="onlineVs" class="online-vs hidden" aria-hidden="true">VS</div>
+
+        <aside id="onlineOpponentPanel" class="online-opponent-panel hidden">
+          <div class="online-player-header">
+            <span><b id="onlineOpponentType">ДРУГ</b> <strong id="onlineOpponentNickname">Игрок</strong></span>
+            <span><small>Счёт</small> <b id="onlineOpponentScore">0</b></span>
+            <span><small>Линии</small> <b id="onlineOpponentLines">0</b></span>
+            <span><small>Уровень</small> <b id="onlineOpponentLevel">1</b></span>
+          </div>
+          <div class="online-opponent-board-wrap">
+            <canvas id="onlineOpponentCanvas" width="300" height="600" aria-label="Поле второго игрока"></canvas>
+            <div id="onlineOpponentGameOver" class="online-board-overlay hidden">
+              <strong id="onlineOpponentGameOverText">СОПЕРНИК ПРОИГРАЛ</strong>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="online-opponent-tools" aria-label="Информация соперника">
+          <section class="online-preview-card">
+            <span class="online-preview-title">Запас</span>
+            <canvas id="onlineOpponentHoldCanvas" width="150" height="150" aria-label="Запас соперника"></canvas>
+            <small>Запас соперника</small>
+          </section>
+          <section class="online-preview-card">
+            <span class="online-preview-title">Следующие</span>
+            <canvas id="onlineOpponentNextCanvas" width="150" height="210" aria-label="Следующие фигуры соперника"></canvas>
+          </section>
+          <section class="online-preview-card online-lives-card" aria-live="polite">
+            <span class="label online-lives-title">Жизни</span>
+            <div class="online-lives-content"><span id="opponentRelaxLivesHearts"></span><strong id="opponentRelaxLivesCount">3 / 3</strong></div>
+          </section>
+          <section class="online-preview-card online-opponent-bonus-card">
+            <span id="onlineOpponentBonusTitle" class="online-preview-title">Бонусы</span>
+            <div class="online-opponent-bonus-content">
+              <strong id="onlineOpponentBonusText">Нет бонусов</strong>
+              <span id="onlineOpponentLives" class="online-opponent-lives hidden"></span>
+            </div>
+          </section>
+        </aside>
 
         <aside class="side-panel info-panel right-column stats-panel">
           <div class="stat">
@@ -492,8 +732,66 @@
           <div id="overlayActions" class="overlay-actions"></div>
         </div>
       </div>
+
+      <div id="onlineResultOverlay" class="online-result-overlay hidden" aria-hidden="true">
+        <section class="online-result-card" role="dialog" aria-modal="true" aria-labelledby="onlineResultTitle">
+          <h2 id="onlineResultTitle">ДУЭЛЬ ОКОНЧЕНА</h2>
+          <p id="onlineWinnerText" class="online-winner-text"></p>
+          <div id="onlineResultsList" class="online-results-list"></div>
+          <section id="onlineBotLearning" class="online-bot-learning hidden">
+            <h3>ОБУЧЕНИЕ БОТА</h3>
+            <p id="onlineBotLearningXp"></p>
+            <p id="onlineBotLearningLevel"></p>
+            <p id="onlineBotLearningSkills"></p>
+          </section>
+          <div class="online-result-actions">
+            <button id="onlineRestartMatchButton" class="online-primary-button" type="button">Начать снова</button>
+            <button id="onlineReturnLobbyButton" class="online-secondary-button" type="button">Выйти в комнату</button>
+          </div>
+          <p id="onlineResultHint" class="online-result-hint"></p>
+        </section>
+      </div>
     </section>
       </main>
+
+      <div id="shopOverlay" class="shop-overlay hidden" aria-hidden="true">
+        <section class="shop-panel" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+          <button id="closeShopX" class="profile-close-x" type="button" aria-label="Закрыть магазин">&times;</button>
+          <header class="shop-header">
+            <div>
+              <span class="shop-kicker">КОЛЛЕКЦИЯ VOXEL</span>
+              <h2 id="shopTitle">МАГАЗИН</h2>
+            </div>
+            <div class="shop-balance" aria-label="Баланс монет"><span class="coins-icon" aria-hidden="true"></span><strong id="shopCoinsValue">0</strong></div>
+          </header>
+          <p id="shopMessage" class="shop-message" role="status" aria-live="polite">Покупай предметы за монеты, заработанные в игре.</p>
+          <section class="mode-skin-manager" aria-labelledby="modeSkinManagerTitle">
+            <div class="mode-skin-manager-heading">
+              <div>
+                <span class="shop-kicker">НАСТРОЙКА ПО РЕЖИМАМ</span>
+                <h3 id="modeSkinManagerTitle">Блоки для режима</h3>
+              </div>
+              <strong id="modeSkinCurrentValue">По умолчанию</strong>
+            </div>
+            <div id="shopModeSelector" class="shop-mode-selector" role="group" aria-label="Выбор игрового режима"></div>
+            <div id="shopOwnedSkinsList" class="shop-owned-skins-list"></div>
+          </section>
+          <h3 class="shop-catalog-title">Товары магазина</h3>
+          <div id="shopItemsList" class="shop-items-list"></div>
+          <button id="closeShopButton" class="shop-secondary-button" type="button">Закрыть</button>
+        </section>
+      </div>
+
+      <div id="coinRewardModal" class="coin-reward-modal" aria-hidden="true">
+        <section class="coin-reward-card" role="dialog" aria-modal="true" aria-labelledby="coinRewardTitle">
+          <button id="coinRewardCloseButton" class="coin-reward-close" type="button" aria-label="Закрыть">&times;</button>
+          <span class="coin-reward-kicker">БЕСПЛАТНАЯ ЦЕПОЧКА</span>
+          <h2 id="coinRewardTitle">МОНЕТЫ ПО ВРЕМЕНИ</h2>
+          <p>Получайте награды и открывайте следующий шаг цепочки.</p>
+          <div id="coinRewardSteps" class="coin-reward-steps"></div>
+          <button id="coinRewardClaimButton" class="coin-reward-claim-button" type="button">Получить</button>
+        </section>
+      </div>
 
       <div id="playerProfileOverlay" class="player-profile-overlay hidden" aria-hidden="true">
         <section class="player-profile-panel" role="dialog" aria-modal="true" aria-labelledby="playerProfileTitle">
@@ -501,8 +799,9 @@
           <h2 id="playerProfileTitle">ПРОФИЛЬ ИГРОКА</h2>
 
           <div class="profile-summary">
-            <div class="profile-avatar-large" aria-hidden="true">
-              <img src="assets/images/icons/player.png" alt="">
+            <div class="profile-avatar-large profile-avatar-frame-wrap profile-avatar-frame-wrap-large" aria-hidden="true">
+              <img class="profile-avatar-image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20fill%3D%22%2316cbea%22%20stroke%3D%22%236cf0ff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M36%2010h28v8h8v27h-8v10H36V45h-8V18h8zM35%2062h30v7h12l10%2013v10H13V82l10-13h12z%22%2F%3E%3C%2Fsvg%3E" alt="">
+              <img id="profileFrameImage" class="profile-frame-image" data-profile-frame-image src="assets/images/profile-frames/frame-level-1.png" alt="" draggable="false">
             </div>
             <div class="profile-identity">
               <div class="player-name-block">
@@ -529,6 +828,7 @@
                 <strong><span data-profile-text="level">Уровень</span> <span id="profileLevelValue">1</span></strong>
                 <span id="profileXpValue">0 / 100 XP</span>
               </div>
+              <div class="profile-rank-row"><span>Ранг</span><strong id="profileRankValue">Новичок</strong></div>
               <div class="profile-xp-track"><span id="profileXpProgressBar"></span></div>
               <div id="profileXpNeededText" class="profile-progress-note">Осталось 100 XP</div>
             </div>
@@ -545,6 +845,29 @@
               <div class="profile-stat-card"><span id="profileMaxLevelLabel">Макс. уровень</span><strong id="profileMaxGameLevel">1</strong></div>
               <div class="profile-stat-card"><span id="profilePiecesLabel">Фигур поставлено</span><strong id="profilePiecesPlaced">0</strong></div>
             </div>
+          </div>
+
+          <div class="profile-section achievements-section">
+            <div class="profile-section-heading">
+              <h3>ДОСТИЖЕНИЯ</h3>
+              <strong id="profileAchievementsSummary">0 / 6</strong>
+            </div>
+            <div id="profileAchievementsList" class="profile-achievements-list"></div>
+          </div>
+
+          <div class="profile-section profile-frames-section">
+            <div class="profile-section-heading">
+              <h3>РАМКИ</h3>
+              <strong id="profileFramesSummary">1 / 11</strong>
+            </div>
+            <p class="profile-frames-hint">Новые рамки навсегда открываются с ростом уровня.</p>
+            <div id="profileFramesList" class="profile-frames-list"></div>
+          </div>
+
+          <div class="profile-section collection-section">
+            <h3>КОЛЛЕКЦИЯ</h3>
+            <p class="collection-hint">Полученные предметы профиля и оформления</p>
+            <div id="profileCollectionList" class="profile-collection-list"></div>
           </div>
 
           <div class="profile-actions">
@@ -577,6 +900,12 @@
       </div>
 
       <div id="taskCompletedToastRegion" class="task-completed-toast-region" aria-live="polite" aria-atomic="true"></div>
+      <div id="achievementToastRegion" class="achievement-toast-region" aria-live="polite" aria-atomic="true"></div>
+      <div id="profileFrameToastRegion" class="profile-frame-toast-region" aria-live="polite" aria-atomic="true"></div>
+      <div id="coinRewardToast" class="coin-reward-toast" role="status" aria-live="polite" aria-atomic="true">
+        <span>НАГРАДА ПОЛУЧЕНА!</span>
+        <strong id="coinRewardToastAmount">+100 монет</strong>
+      </div>
 
       <div id="musicPickerOverlay" class="music-picker-overlay" aria-hidden="true">
         <div class="music-picker-panel" role="dialog" aria-modal="true" aria-labelledby="musicPickerTitle">
@@ -600,9 +929,20 @@
           </div>
         </div>
       </div>
+
+      <div id="towerResumeOverlay" class="tower-resume-overlay hidden" aria-hidden="true">
+        <section class="tower-resume-panel" role="dialog" aria-modal="true" aria-labelledby="towerResumeTitle">
+          <h2 id="towerResumeTitle">РЕЖИМ БАШНЯ</h2>
+          <p id="towerResumeProgress">Пройдено уровней: 0</p>
+          <button id="towerContinueButton" type="button">Продолжить</button>
+          <button id="towerRestartProgressButton" type="button">Начать сначала</button>
+          <button id="towerResumeBackButton" type="button">Назад</button>
+        </section>
+      </div>
     </div>
   </div>
 
-  <script src="script-runtime.js?v=20260719-all-mode-themes1"></script>
+  <script src="script-runtime.js?v=20260914-menu-message1"></script>
+  <script src="online-mode.js?v=20260911-tower1"></script>
 </body>
 </html>

@@ -1,0 +1,148 @@
+/* Empty bonus states share the outer card; no nested frame. */
+body.theme-tower {
+  --mode-primary: #facc15;
+  --mode-secondary: #f59e0b;
+  --mode-accent: #fde68a;
+  --mode-rgb: 250, 204, 21;
+  --mode-border: rgba(250, 204, 21, .48);
+  --mode-glow: rgba(250, 204, 21, .24);
+}
+#modesScreen .mode-card[data-mode="tower"] {
+  --mode-rgb: 250, 204, 21;
+  --mode-color: #facc15;
+  --mode-accent: #fde68a;
+}
+/* The statistics column is a layout wrapper, not another glass card. */
+body.theme-relax:not(.online-match-active) #gameScreen .info-panel.right-column.stats-panel {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.online-match-active #gameScreen #bonusList:has(.bonus-empty) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+body.theme-relax #gameScreen :is(#gameCanvas, #onlineOpponentCanvas) {
+  border-color: rgba(45, 212, 191, .45) !important;
+  box-shadow: 0 0 8px rgba(45, 212, 191, .10) !important;
+}
+body.theme-relax #gameScreen :is(.side-panel, .stat, .next-panel, .relax-lives-mini-card, .online-preview-card, .board-wrap, .online-opponent-panel, .online-opponent-board-wrap) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: 0 0 8px rgba(45, 212, 191, .10) !important;
+}
+body.theme-relax #gameScreen :is(.side-panel, .stat, .next-panel, .relax-lives-mini-card)::before,
+body.theme-relax #gameScreen :is(.side-panel, .stat, .next-panel, .relax-lives-mini-card)::after {
+  display: none !important;
+}
+.online-lives-card { display: none !important; }
+body.online-match-active.theme-relax #gameScreen .online-lives-card {
+  display: grid !important;
+  grid-row: 2;
+}
+body.online-match-active.theme-relax #gameScreen #relaxSaveIndicator { display: none !important; }
+body.online-match-active.theme-relax #gameScreen .left-column,
+body.online-match-active.theme-relax #gameScreen .online-opponent-tools {
+  grid-template-rows: 130px 92px 230px 100px !important;
+}
+body.online-match-active.theme-relax #gameScreen .online-local-next-panel,
+body.online-match-active.theme-relax #gameScreen .online-opponent-tools > .online-preview-card:nth-child(2) { grid-row: 3; }
+body.online-match-active.theme-relax #gameScreen .bonus-panel,
+body.online-match-active.theme-relax #gameScreen .online-opponent-bonus-card { grid-row: 4; }
+body.online-match-active.theme-relax #gameScreen .online-local-next-panel canvas,
+body.online-match-active.theme-relax #gameScreen #onlineOpponentNextCanvas { width: 135px !important; height: 189px !important; }
+.online-lives-content { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.online-lives-content > span { display: flex; gap: 6px; }
+body.online-match-active.theme-relax #gameScreen :is(.side-panel, .online-preview-card, .board-wrap, .online-opponent-panel, .online-opponent-board-wrap, .online-player-header, .online-match-banner) {
+  border-color: rgba(45, 212, 191, .45) !important;
+  background: rgba(4, 24, 22, .88) !important;
+  box-shadow: 0 0 8px rgba(45, 212, 191, .10) !important;
+  backdrop-filter: none !important;
+}
+body.online-match-active.theme-relax #gameScreen :is(.label, .online-preview-title, .online-player-header, .online-player-header small, .online-player-header b, .online-vs, .online-topbar-center, .online-topbar-center > span, .online-connection) {
+  color: #99f6e4 !important;
+  text-shadow: none !important;
+}
+body.online-match-active.theme-relax #gameScreen :is(.small-button, .online-topbar-button) {
+  background: rgba(15, 118, 110, .3) !important;
+  border-color: #2dd4bf !important;
+  color: #99f6e4 !important;
+  box-shadow: 0 0 8px rgba(45, 212, 191, .12) !important;
+}
+body.online-match-active.theme-relax #gameScreen :is(.small-button, .online-topbar-button):hover {
+  background: rgba(15, 118, 110, .5) !important;
+}
+body.online-match-active.theme-relax #gameScreen :is(.board-wrap, .online-opponent-panel, .online-opponent-board-wrap)::after,
+body.online-match-active.theme-relax #gameScreen :is(.board-wrap, .online-opponent-panel, .online-opponent-board-wrap)::before { display: none !important; }
+#mainMenuScreen #onlineButton .online-menu-icon {
+  position: relative;
+  width: clamp(38px, 3.4vw, 46px);
+  height: clamp(38px, 3.4vw, 46px);
+  padding: 0 !important;
+  display: grid;
+  place-items: center;
+}
+body.online-match-active #gameScreen #bonusList,
+body.online-match-active #gameScreen #bonusList .bonus-empty,
+body.online-match-active #gameScreen .online-opponent-bonus-content {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.online-match-active #gameScreen #bonusList .bonus-empty,
+body.online-match-active #gameScreen .online-opponent-bonus-content {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+  color: rgba(230, 245, 255, 0.78);
+  font: 600 14px/1.3 "Segoe UI", sans-serif;
+  text-shadow: none;
+}
+
+#onlineButton .online-menu-icon,
+#onlineScreen .online-duel-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#onlineButton .online-menu-icon img,
+#onlineScreen .online-duel-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 0 5px rgba(0, 220, 255, 0.35));
+}
+
+/* Compensate for transparent margins in this square source image. */
+#mainMenuScreen #onlineButton .online-menu-icon img {
+  width: 125%;
+  height: 125%;
+  max-width: none;
+  max-height: none;
+  justify-self: center;
+  align-self: center;
+  position: absolute;
+  left: -12.5%;
+  top: -10.5%;
+}

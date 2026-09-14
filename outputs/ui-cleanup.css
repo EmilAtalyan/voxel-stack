@@ -1,0 +1,608 @@
+/* Final visual-effects pass. Layout, dimensions, and interaction remain unchanged. */
+:root {
+  --clean-card-shadow: 0 0 16px rgba(var(--mode-rgb, 34, 211, 238), .10),
+    inset 0 0 14px rgba(255, 255, 255, .025);
+  --clean-hover-shadow: 0 0 18px rgba(var(--mode-rgb, 34, 211, 238), .18),
+    inset 0 0 14px rgba(255, 255, 255, .035);
+}
+
+.clean-text { text-shadow: none !important; filter: none !important; }
+.clean-icon { filter: none !important; }
+.clean-card-shadow { box-shadow: var(--clean-card-shadow) !important; }
+.soft-glow { box-shadow: var(--clean-hover-shadow) !important; }
+
+/* Ordinary interface copy stays sharp. */
+:is(
+  button,
+  .menu-button-label,
+  .menu-button-text,
+  .selected-mode,
+  .high-score-line,
+  .message,
+  .settings-category-title,
+  .settings-label,
+  .settings-slider-label,
+  .settings-sub-label,
+  .settings-value,
+  .settings-choice-button,
+  .mode-title,
+  .mode-description,
+  .mode-status,
+  .music-track-name,
+  .music-picker-section-title,
+  .music-picker-hint,
+  .profile-label,
+  .profile-stat-card,
+  .player-level-text,
+  .player-xp-text,
+  .daily-task-card,
+  .daily-task-progress,
+  .online-player-name,
+  .online-message,
+  .online-title-copy p,
+  .online-entry-hint,
+  .online-result-hint,
+  #gameScreen .label,
+  #gameScreen .stat-label,
+  #gameScreen .stat-value,
+  #gameScreen .stat > .value,
+  #gameScreen .hud-label,
+  #gameScreen .hud-value,
+  #gameScreen .keys,
+  #gameScreen .bonus-empty,
+  #gameScreen .bonus-message,
+  #gameScreen .relax-lives-title,
+  #gameScreen .relax-lives-count,
+  #gameOverlay .overlay-details,
+  #gameOverlay .game-over-mode,
+  #gameOverlay .game-over-section,
+  #gameOverlay .game-over-list
+) {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Large identity text keeps only a restrained halo. */
+:is(
+  #mainMenuScreen .menu-logo,
+  #mainMenuScreen .main-title,
+  .screen-header h2,
+  #gameScreen .game-topbar h1,
+  #gameOverlay #overlayTitle,
+  .player-profile-panel h2,
+  .daily-tasks-modal-header h2,
+  .music-picker-title,
+  #onlineScreen .online-header h2,
+  .online-result-card h2
+) {
+  text-shadow: 0 0 8px rgba(var(--mode-rgb, 34, 211, 238), .28),
+    0 0 18px rgba(var(--mode-rgb, 34, 211, 238), .10) !important;
+}
+
+/* Icons remain vivid without creating large blurred spots. */
+:is(
+  .menu-icon img,
+  .menu-button-icon img,
+  .settings-icon img,
+  .mode-icon-box img,
+  .online-duel-icon img,
+  .player-avatar img,
+  .profile-avatar-large img,
+  .daily-tasks-modal-icon img,
+  #gameScreen .hud-icon img,
+  #gameScreen .topbar-button-icon img,
+  #gameScreen .panel-icon img,
+  #gameScreen .stat-icon img,
+  #gameOverlay .pause-button-icon img
+) {
+  filter: drop-shadow(0 0 5px rgba(var(--mode-rgb, 34, 211, 238), .26)) !important;
+}
+
+/* Main cards use one clean, shallow shadow and a moderate glass blur. */
+:is(
+  .player-profile-button,
+  .player-profile-panel,
+  .daily-tasks-side-button:not(.has-claimable-tasks),
+  .daily-tasks-panel,
+  .music-picker-panel,
+  #settingsScreen .settings-card,
+  #controlsScreen .controls-card,
+  #gameScreen .game-topbar,
+  #gameScreen .side-panel,
+  #gameScreen .stat,
+  #gameScreen .stat-card,
+  #gameScreen .next-box,
+  #gameScreen .next-panel,
+  #gameScreen .online-preview-card,
+  #gameScreen .online-opponent-panel,
+  #gameOverlay .overlay-card,
+  .online-result-card,
+  #onlineScreen .online-shell
+) {
+  box-shadow: var(--clean-card-shadow) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Buttons and selectable rows glow at the border, not as a large patch. */
+:is(
+  .menu-button,
+  .screen-action,
+  #settingsScreen .setting-row,
+  #settingsScreen .settings-row,
+  #settingsScreen .language-option,
+  .settings-choice-button,
+  .music-track-option,
+  .topbar-button,
+  .pause-button,
+  #gameOverlay .overlay-action-button,
+  .small-profile-button,
+  .name-edit-actions button,
+  .profile-action,
+  .daily-task-button,
+  #onlineScreen button,
+  .online-result-card button
+) {
+  text-shadow: none !important;
+  filter: none !important;
+  box-shadow: 0 0 12px rgba(var(--mode-rgb, 34, 211, 238), .08),
+    inset 0 0 10px rgba(255, 255, 255, .02) !important;
+}
+
+:is(
+  .menu-button,
+  .screen-action,
+  #settingsScreen .setting-row,
+  #settingsScreen .settings-row,
+  #settingsScreen .language-option,
+  .settings-choice-button,
+  .music-track-option,
+  .topbar-button,
+  .pause-button,
+  #gameOverlay .overlay-action-button,
+  .small-profile-button,
+  .name-edit-actions button,
+  .profile-action,
+  .daily-task-button,
+  #onlineScreen button,
+  .online-result-card button
+):is(:hover, :focus-visible):not(:disabled) {
+  box-shadow: var(--clean-hover-shadow) !important;
+}
+
+/* Music picker: clean labels, checks, tracks, and action buttons. */
+.music-picker-title {
+  text-shadow: 0 0 8px rgba(var(--mode-rgb, 250, 204, 21), .22) !important;
+}
+:is(.music-track-option, .music-picker-close) {
+  text-shadow: none !important;
+  filter: none !important;
+}
+.music-track-option {
+  box-shadow: 0 0 12px rgba(var(--mode-rgb, 250, 204, 21), .08),
+    inset 0 0 10px rgba(255, 255, 255, .018) !important;
+}
+.music-track-option:is(.active, .is-selected, :hover, :focus-visible) {
+  box-shadow: 0 0 16px rgba(var(--mode-rgb, 250, 204, 21), .16),
+    inset 0 0 12px rgba(255, 255, 255, .028) !important;
+}
+.music-track-check { text-shadow: none !important; filter: none !important; }
+
+/* Mode cards retain their identity colors but lose double glows and text haze. */
+#modesScreen .mode-card {
+  box-shadow: 0 0 14px rgba(var(--card-mode-rgb), .10),
+    inset 0 0 12px rgba(var(--card-mode-rgb), .035) !important;
+  backdrop-filter: blur(7px) !important;
+  -webkit-backdrop-filter: blur(7px) !important;
+}
+#modesScreen .mode-card :is(.mode-title, .mode-description, .mode-status, .mode-arrow) {
+  text-shadow: none !important;
+  filter: none !important;
+}
+#modesScreen .mode-card:is(:hover, :focus-visible, .is-expanded, .active, .is-selected) {
+  box-shadow: 0 0 18px rgba(var(--card-mode-rgb), .20),
+    inset 0 0 14px rgba(var(--card-mode-rgb), .06) !important;
+}
+#modesScreen .mode-card:is(:hover, :focus-visible, .is-expanded) .mode-icon-box img {
+  filter: drop-shadow(0 0 6px rgba(var(--card-mode-rgb), .38)) !important;
+}
+#modesScreen .mode-card::before,
+#modesScreen .mode-card::after { filter: none !important; box-shadow: none !important; }
+
+/* Canvas wrappers end exactly at the board and have no dark tail. */
+:is(
+  #gameScreen .board-wrap,
+  #gameScreen .game-board-wrapper,
+  #gameScreen .online-opponent-board-wrap
+) {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  box-shadow: 0 0 14px rgba(var(--mode-rgb, 34, 211, 238), .09) !important;
+  filter: none !important;
+}
+:is(
+  #gameScreen .board-wrap,
+  #gameScreen .game-board-wrapper,
+  #gameScreen .online-opponent-board-wrap
+)::before,
+:is(
+  #gameScreen .board-wrap,
+  #gameScreen .game-board-wrapper,
+  #gameScreen .online-opponent-board-wrap
+)::after {
+  display: none !important;
+}
+#gameScreen :is(#gameCanvas, #onlineOpponentCanvas) {
+  box-shadow: 0 0 12px rgba(var(--mode-rgb, 34, 211, 238), .09) !important;
+  filter: none !important;
+}
+
+/* Relax is exclusively turquoise; remove any inherited classic-blue haze. */
+body.theme-relax {
+  --mode-glow: rgba(45, 212, 191, .14);
+  --mode-border: rgba(45, 212, 191, .42);
+}
+body.theme-relax :is(
+  .player-profile-button,
+  .player-profile-panel,
+  .daily-tasks-panel,
+  .music-picker-panel,
+  #gameScreen .game-topbar,
+  #gameScreen .side-panel,
+  #gameScreen .stat,
+  #gameScreen .stat-card,
+  #gameScreen .next-panel,
+  #gameScreen .online-preview-card,
+  #gameScreen .online-opponent-panel,
+  #gameOverlay .overlay-card
+) {
+  box-shadow: 0 0 14px rgba(45, 212, 191, .10),
+    inset 0 0 12px rgba(255, 255, 255, .022) !important;
+  filter: none !important;
+}
+body.theme-relax #gameScreen :is(#gameCanvas, #onlineOpponentCanvas) {
+  box-shadow: 0 0 12px rgba(45, 212, 191, .09) !important;
+}
+
+/* Bonus events keep their semantic colors in every mode. */
+#gameScreen .bonus-message {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bonus-color) 45%, transparent) !important;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .025)),
+    rgba(5, 14, 28, .42) !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--bonus-color) 16%, transparent),
+    inset 0 0 10px rgba(255, 255, 255, .025) !important;
+  filter: none !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: bonusEventIn .28s ease-out both;
+}
+
+#gameScreen .bonus-message::before,
+#gameScreen .bonus-message::after {
+  display: none !important;
+  content: none !important;
+}
+
+#gameScreen .bonus-message .bonus-title {
+  color: var(--bonus-color) !important;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: .25px;
+  text-shadow: 0 0 6px color-mix(in srgb, var(--bonus-color) 22%, transparent) !important;
+  filter: none !important;
+}
+
+#gameScreen .bonus-message .combo-number {
+  margin-left: 6px;
+  color: inherit;
+}
+
+#gameScreen .bonus-message .bonus-points {
+  min-height: 13px;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+@keyframes bonusEventIn {
+  from { opacity: 0; transform: translateY(7px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gameScreen .bonus-message { animation: none; }
+}
+
+/* Overlay layers may darken the page, but must not blur it into a muddy patch. */
+:is(.player-profile-overlay, .daily-tasks-overlay, .music-picker-overlay, .game-overlay, .online-result-overlay) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Progression: ranks, achievements and owned collection items. */
+.profile-rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(226, 232, 240, .72);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-rank-row strong,
+.profile-section-heading > strong {
+  color: #fbbf24;
+  font-weight: 900;
+}
+
+.profile-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.profile-section-heading h3 {
+  margin: 0;
+}
+
+.profile-achievements-list,
+.profile-collection-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.achievement-card,
+.collection-card {
+  min-width: 0;
+  min-height: 62px;
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 11px;
+  background: rgba(5, 17, 35, .72);
+}
+
+.achievement-card {
+  grid-template-columns: 36px minmax(0, 1fr);
+}
+
+.achievement-card.unlocked {
+  border-color: rgba(250, 204, 21, .42);
+  background: linear-gradient(135deg, rgba(250, 204, 21, .09), rgba(5, 17, 35, .72));
+}
+
+.achievement-card.locked {
+  opacity: .58;
+}
+
+.achievement-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(250, 204, 21, .1);
+  color: #fde047;
+  font-weight: 1000;
+}
+
+.achievement-copy,
+.collection-card {
+  min-width: 0;
+}
+
+.achievement-copy strong,
+.achievement-copy small,
+.collection-card strong,
+.collection-card span,
+.collection-card small {
+  display: block;
+}
+
+.achievement-copy strong,
+.collection-card strong {
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.achievement-copy small,
+.collection-card span,
+.collection-card small,
+.collection-hint {
+  color: rgba(226, 232, 240, .64);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.collection-hint {
+  margin: -7px 0 12px;
+}
+
+.collection-card {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.achievement-toast-region {
+  position: fixed;
+  top: clamp(14px, 3vw, 30px);
+  left: 50%;
+  z-index: 10000;
+  width: min(390px, calc(100vw - 28px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.achievement-toast {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid rgba(250, 204, 21, .68);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(82, 53, 5, .96), rgba(4, 13, 28, .98));
+  color: #fff;
+  box-shadow: 0 0 20px rgba(250, 204, 21, .2) !important;
+  animation: achievementToastIn .34s ease both, achievementToastOut .34s ease 3.5s both;
+}
+
+.achievement-toast-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(250, 204, 21, .14);
+  color: #fde047;
+  font-size: 20px;
+  font-weight: 1000;
+}
+
+.achievement-toast-copy small,
+.achievement-toast-copy strong {
+  display: block;
+}
+
+.achievement-toast-copy small {
+  color: #facc15;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.achievement-toast-copy strong {
+  margin-top: 3px;
+  font-size: 16px;
+}
+
+@keyframes achievementToastIn {
+  from { opacity: 0; transform: translateY(-14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes achievementToastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-10px) scale(.98); }
+}
+
+/* New game intro uses the existing overlay without delaying the game loop. */
+#gameOverlay[data-state="mode-start"] {
+  pointer-events: none;
+  background: rgba(2, 6, 23, .52);
+}
+
+#gameOverlay[data-state="mode-start"] .overlay-card {
+  width: min(520px, 90vw);
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 28px;
+  border-color: rgba(var(--mode-rgb), .62) !important;
+  background: linear-gradient(180deg, rgba(var(--mode-rgb), .17), rgba(2, 9, 22, .97)) !important;
+}
+
+#gameOverlay[data-state="mode-start"] #overlayTitle {
+  margin: 0;
+  color: var(--mode-text);
+  font-size: clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+
+#gameOverlay[data-state="mode-start"] .mode-start-description {
+  max-width: 420px;
+  margin: 0 auto 12px;
+  color: rgba(241, 245, 249, .78);
+  font-size: clamp(13px, 1.3vw, 17px);
+  line-height: 1.4;
+  text-align: center;
+}
+
+#gameOverlay[data-state="mode-start"] .mode-start-count {
+  margin: 0;
+  text-align: center;
+}
+
+#gameOverlay[data-state="mode-start"] .mode-start-count strong {
+  display: block;
+  color: #fff;
+  font-family: var(--font);
+  font-size: clamp(88px, 11vw, 150px);
+  line-height: .9;
+  text-shadow: 0 0 24px rgba(var(--mode-rgb), .58) !important;
+  animation: countdownNumberPop .28s ease;
+}
+
+/* Game Over achievements and reward counting. */
+#gameOverlay[data-state="game-over"] .game-over-achievement-list {
+  display: grid;
+  gap: 5px;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-achievement-list p {
+  min-height: 34px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  color: #fde047;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-achievement-list strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-achievement-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(250, 204, 21, .12);
+  font-weight: 1000;
+}
+
+#gameOverlay[data-state="game-over"] .game-over-reward-count {
+  font-variant-numeric: tabular-nums;
+  transition: color .2s ease;
+}
+
+@media (max-width: 620px) {
+  .profile-achievements-list,
+  .profile-collection-list {
+    grid-template-columns: 1fr;
+  }
+
+  #gameOverlay[data-state="mode-start"] .overlay-card {
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-toast,
+  #gameOverlay[data-state="mode-start"] .mode-start-count strong {
+    animation: none;
+  }
+}

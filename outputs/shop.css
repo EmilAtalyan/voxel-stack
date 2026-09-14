@@ -1,0 +1,403 @@
+#mainMenuScreen .shop-menu-icon .menu-icon-fallback {
+  display: block;
+  font-size: 30px;
+  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.4));
+}
+
+.shop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 2.5vw, 32px);
+  background: rgba(1, 5, 18, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.shop-overlay.hidden {
+  display: none;
+}
+
+.shop-panel,
+.coins-topup-panel {
+  position: relative;
+  width: min(92vw, 820px);
+  max-height: min(92dvh, 820px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid rgba(250, 204, 21, 0.58);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(24, 20, 13, 0.98), rgba(3, 8, 18, 0.99));
+  color: #f8fafc;
+  box-shadow: 0 0 34px rgba(250, 204, 21, 0.16), inset 0 0 30px rgba(251, 191, 36, 0.05);
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 46px 18px 0;
+}
+
+.shop-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+}
+
+.shop-panel h2,
+.coins-topup-panel h2 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 1000;
+}
+
+.shop-balance {
+  min-width: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 13px;
+  background: rgba(49, 33, 5, 0.55);
+  color: #fef08a;
+  font-size: 20px;
+}
+
+.shop-overlay .coins-icon {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff7ad, #facc15 45%, #b45309 100%);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+}
+
+.shop-message {
+  min-height: 20px;
+  margin: 0 0 16px;
+  color: #cbd5e1;
+}
+
+.shop-message.is-error {
+  color: #fda4af;
+}
+
+.mode-skin-manager {
+  margin: 0 0 22px;
+  padding: 16px;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(8, 23, 38, 0.82), rgba(31, 22, 6, 0.5));
+}
+
+.mode-skin-manager-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.mode-skin-manager-heading h3,
+.shop-catalog-title {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 18px;
+}
+
+#modeSkinCurrentValue {
+  color: #fde68a;
+  text-align: right;
+}
+
+.shop-mode-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.shop-mode-button,
+.mode-skin-option-action {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #cbd5e1;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.shop-mode-button.is-active {
+  border-color: rgba(250, 204, 21, 0.68);
+  background: linear-gradient(180deg, rgba(146, 96, 9, 0.88), rgba(71, 42, 6, 0.92));
+  color: #fff7ad;
+}
+
+.shop-owned-skins-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mode-skin-option {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  background: rgba(3, 9, 20, 0.72);
+}
+
+.mode-skin-option.is-selected {
+  border-color: rgba(74, 222, 128, 0.52);
+  background: rgba(16, 61, 42, 0.35);
+}
+
+.mode-skin-preview {
+  width: 54px;
+  height: 54px;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.mode-skin-default-preview {
+  position: relative;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(145deg, #67e8f9 0 28%, #0e7490 29% 68%, #082f49 69%);
+  box-shadow: inset 7px 7px 12px rgba(255, 255, 255, 0.22), inset -7px -7px 12px rgba(0, 0, 0, 0.38);
+}
+
+.mode-skin-default-preview.is-relax {
+  background: linear-gradient(145deg, #86efac 0 28%, #16a34a 29% 68%, #14532d 69%);
+}
+
+.mode-skin-default-preview.is-tower {
+  background: linear-gradient(145deg, #fef08a 0 25%, #d97706 26% 62%, #1c1917 63%);
+}
+
+.mode-skin-option-copy strong,
+.mode-skin-option-copy small {
+  display: block;
+}
+
+.mode-skin-option-copy strong {
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.mode-skin-option-copy small {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.mode-skin-option-action {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 34px;
+  border-color: rgba(250, 204, 21, 0.42);
+  color: #fef3c7;
+}
+
+.mode-skin-option-action:disabled {
+  border-color: rgba(74, 222, 128, 0.34);
+  background: rgba(20, 83, 45, 0.48);
+  color: #86efac;
+  cursor: default;
+}
+
+.shop-catalog-title {
+  margin-bottom: 10px;
+}
+
+.shop-items-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.shop-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  background: rgba(7, 15, 29, 0.72);
+}
+
+.shop-item.is-selected {
+  border-color: rgba(250, 204, 21, 0.6);
+  background: rgba(58, 40, 7, 0.45);
+}
+
+.shop-item.is-block-skin {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+
+.shop-block-preview {
+  width: 96px;
+  height: 96px;
+  display: block;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 0 12px rgba(255, 220, 80, 0.35));
+}
+
+.shop-item-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fbbf24, #78350f);
+  color: #fff7ad;
+  font-size: 25px;
+  box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.14);
+}
+
+.shop-item-copy {
+  min-width: 0;
+}
+
+.shop-item-copy strong,
+.shop-item-copy small {
+  display: block;
+}
+
+.shop-item-copy strong {
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.shop-item-copy small {
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.shop-item-action,
+.shop-primary-button,
+.shop-secondary-button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-radius: 11px;
+  background: linear-gradient(180deg, #b77908, #713f12);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.shop-item-action:disabled {
+  border-color: rgba(74, 222, 128, 0.42);
+  background: rgba(20, 83, 45, 0.5);
+  color: #86efac;
+  cursor: default;
+}
+
+.shop-secondary-button {
+  width: 100%;
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
+}
+
+.coins-topup-panel {
+  width: min(92vw, 470px);
+  overflow: visible;
+  text-align: center;
+}
+
+.coins-topup-panel p {
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.coins-topup-icon {
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 auto 16px;
+}
+
+.coins-topup-balance {
+  margin: 18px 0;
+  color: #fde68a;
+  font-size: 18px;
+}
+
+.coins-topup-panel .shop-primary-button,
+.coins-topup-panel .shop-secondary-button {
+  width: 100%;
+  margin-top: 9px;
+}
+
+@media (max-width: 760px) {
+  .shop-items-list,
+  .shop-owned-skins-list {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-panel {
+    width: 100%;
+    max-height: 96dvh;
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .shop-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mode-skin-manager-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #modeSkinCurrentValue {
+    text-align: left;
+  }
+
+  .shop-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .shop-item.is-block-skin {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .shop-block-preview {
+    width: 72px;
+    height: 72px;
+  }
+
+  .shop-item-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .shop-item-action {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

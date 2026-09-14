@@ -30,22 +30,23 @@ const OVERLAY_ICON_SOURCES = {
 
 const MUSIC_TRACKS = [
   {
+    id: "voxel-stack",
+    name: "Voxel Stack",
+    src: "assets/audio/music/voxel-stack.mp3",
+    baseVolume: 0.72
+  },
+  {
+    id: "block-stack-pulse",
+    name: "Block Stack Pulse",
+    src: "assets/audio/music/block-stack-pulse.mp3",
+    baseVolume: 0.82,
+    gain: 1.15
+  },
+  {
     id: "menu-background",
     name: "Menu Background",
     src: "assets/audio/music/menu-background.mp3",
     baseVolume: 0.42
-  },
-  {
-    id: "cyberpunk-gameplay",
-    name: "Cyberpunk Gameplay",
-    src: "assets/audio/music/gameplay-music.mp3",
-    baseVolume: 0.72
-  },
-  {
-    id: "berry-groovy",
-    name: "Berry Groovy",
-    src: "assets/audio/music/berry-groovy.mp3",
-    baseVolume: 0.68
   },
   {
     id: "the-mountain",
@@ -55,10 +56,16 @@ const MUSIC_TRACKS = [
   }
 ];
 
-const DEFAULT_MENU_TRACK_ID = "menu-background";
-const DEFAULT_GAMEPLAY_TRACK_ID = "cyberpunk-gameplay";
-const MENU_TRACKS = MUSIC_TRACKS;
-const GAMEPLAY_TRACKS = MUSIC_TRACKS;
+const REMOVED_MUSIC_TRACK_IDS = new Set([
+  "cyberpunk-gameplay",
+  "cyberpunk_gameplay",
+  "berry-groovy",
+  "berry_groovy"
+]);
+const DEFAULT_MENU_TRACK_ID = "voxel-stack";
+const DEFAULT_GAMEPLAY_TRACK_ID = "block-stack-pulse";
+const MENU_TRACKS = MUSIC_TRACKS.filter((track) => track.id !== "block-stack-pulse");
+const GAMEPLAY_TRACKS = MUSIC_TRACKS.filter((track) => track.id !== "voxel-stack");
 
 const SFX_SOURCES = {
   hover: "assets/audio/sfx/ui-hover.mp3",
@@ -76,8 +83,11 @@ const GAME_STATES = {
   modeSelect: "modeSelect",
   settings: "settings",
   controls: "controls",
+  online: "online",
   playing: "playing",
   lineClearing: "lineClearing",
+  towerIntro: "towerIntro",
+  towerComplete: "towerComplete",
   paused: "paused",
   countdown: "countdown",
   gameOver: "gameOver"
@@ -91,6 +101,7 @@ const DEFAULT_SETTINGS = {
   musicVolume: 75,
   lastMusicVolume: 75,
   soundEffects: true,
+  opponentSounds: true,
   effectsVolume: 85,
   lastEffectsVolume: 85,
   ghostPiece: true,
@@ -99,7 +110,44 @@ const DEFAULT_SETTINGS = {
 };
 
 const translations = {
+  uk: {
+    onlineDuel: "Онлайн-дуель", createRoom: "Створити кімнату", joinRoom: "Підключитися", roomCode: "Код кімнати",
+    serverConnected: "Сервер підключено", matchRunning: "Матч триває", duelFinished: "Дуель завершена", you: "ТИ", bot: "БОТ", friend: "ДРУГ",
+    startGame: "Почати гру", continueGame: "Продовжити гру", modes: "Режими", settings: "Налаштування",
+    soundCategory: "Звук", gameCategory: "Гра", languagesCategory: "Мови", controlsCategory: "Керування",
+    aboutGame: "Про гру", exit: "Вийти", selectedMode: "Вибраний режим",
+    classicMode: "Класичний режим", relaxMode: "Режим відпочинку", speedMode: "Швидкісний режим",
+    survivalMode: "Режим виживання", challengeMode: "Режим випробувань", timeAttackMode: "Гра на час", hardcoreMode: "Хардкорний режим",
+    active: "Активний", selected: "Вибрано", available: "Доступно", comingSoon: "Скоро",
+    soundEffects: "Звукові ефекти", opponentSounds: "Звуки суперника", music: "Музика", musicVolume: "Гучність музики",
+    menuMusic: "Музика меню", menuMusicHint: "Головне меню, режими, налаштування", gameplayMusicSetting: "Музика гри",
+    gameplayMusicHint: "Під час активної гри", chooseMusic: "Вибір музики", musicSelection: "Вибір музики",
+    musicSelectionHint: "Музика меню та музика гри", chooseMenuMusic: "Вибір музики меню", chooseGameplayMusic: "Вибір музики гри",
+    musicPickerHint: "Виберіть треки та натисніть «Зберегти».", open: "Відкрити", save: "Зберегти", cancel: "Скасувати",
+    effectsVolume: "Гучність ефектів", masterVolume: "Загальна гучність", ghostPiece: "Тінь фігури", showGrid: "Показати сітку",
+    language: "Мова", controls: "Керування", back: "Назад", close: "Закрити", pause: "Пауза", resume: "Продовжити",
+    restart: "Почати заново", mainMenu: "Головне меню", gameOver: "Гру закінчено", getReady: "Приготуйся", go: "Вперед!",
+    noSavedGame: "Немає збереженої гри.", score: "Рахунок", lines: "Лінії", level: "Рівень", highScore: "Рекорд",
+    next: "Наступні", hold: "Запас", bonuses: "Бонуси", bonusReady: "Немає бонусів", empty: "Порожньо",
+    moveLeft: "Рух ліворуч", moveRight: "Рух праворуч", softDrop: "М'яке падіння", hardDrop: "Миттєве падіння",
+    rotate: "Поворот", pauseBack: "Пауза / Назад", modeSelect: "Вибір режиму", options: "Параметри", keyboard: "Клавіатура",
+    exitHelp: "Щоб вийти, закрийте вкладку браузера.", classicModeSelected: "Вибрано класичний режим.", relaxModeSelected: "Вибрано режим відпочинку.",
+    relaxSaves: "Життя", relaxSaveUsed: "Порятунок використано", relaxSavesUsed: "Використано порятунків",
+    holdHint: "C — зберегти фігуру один раз за падіння", gameplayHint: "Стрілки рухають і обертають. Space скидає. P вмикає паузу.",
+    howToPlayTitle: "Як грати", howToPlayText: "Збирайте горизонтальні лінії. Очищення ліній підвищує рівень і швидкість падіння фігур.",
+    bestCombo: "Найкраще комбо", tetrisCount: "Tetris", perfectClearCount: "Повне очищення", piecesPlaced: "Поставлено фігур",
+    playTime: "Час гри", pausedDetails: "Падіння фігури зупинено.", newHighScore: "Новий рекорд!", on: "УВІМК", off: "ВИМК",
+    modeDescriptionClassic: "Очищайте лінії, набирайте очки, підвищуйте рівень і побийте рекорд.",
+    modeDescriptionRelax: "Спокійна гра: повільніші фігури й більше часу на роздуми.",
+    modeDescriptionSpeed: "Швидке падіння фігур і стрімке зростання складності.",
+    modeDescriptionSurvival: "Виживайте якомога довше, коли знизу з'являються додаткові лінії.",
+    modeDescriptionChallenge: "Виконуйте цілі: очищайте лінії, набирайте очки та створюйте комбо.",
+    modeDescriptionTimeAttack: "Наберіть якомога більше очок за обмежений час.",
+    modeDescriptionHardcore: "Висока швидкість і менше підказок для досвідчених гравців."
+  },
   ru: {
+    onlineDuel: "Онлайн-дуэль", createRoom: "Создать комнату", joinRoom: "Подключиться", roomCode: "Код комнаты",
+    serverConnected: "Сервер подключён", matchRunning: "Матч идёт", duelFinished: "Дуэль окончена", you: "ТЫ", bot: "БОТ", friend: "ДРУГ",
     startGame: "\u041d\u0430\u0447\u0430\u0442\u044c \u0438\u0433\u0440\u0443",
     continueGame: "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u0438\u0433\u0440\u0443",
     modes: "\u0420\u0435\u0436\u0438\u043c\u044b",
@@ -123,6 +171,7 @@ const translations = {
     available: "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d",
     comingSoon: "\u0421\u043a\u043e\u0440\u043e",
     soundEffects: "\u0417\u0432\u0443\u043a\u043e\u0432\u044b\u0435 \u044d\u0444\u0444\u0435\u043a\u0442\u044b",
+    opponentSounds: "\u0417\u0432\u0443\u043a\u0438 \u0441\u043e\u043f\u0435\u0440\u043d\u0438\u043a\u0430",
     music: "\u041c\u0443\u0437\u044b\u043a\u0430",
     musicVolume: "\u0413\u0440\u043e\u043c\u043a\u043e\u0441\u0442\u044c \u043c\u0443\u0437\u044b\u043a\u0438",
     menuMusic: "\u041c\u0443\u0437\u044b\u043a\u0430 \u043c\u0435\u043d\u044e",
@@ -223,6 +272,7 @@ const translations = {
     available: "Available",
     comingSoon: "Coming Soon",
     soundEffects: "Sound Effects",
+    opponentSounds: "Opponent Sounds",
     music: "Music",
     musicVolume: "Music Volume",
     menuMusic: "Menu Music",
@@ -323,6 +373,7 @@ const translations = {
     available: "Disponible",
     comingSoon: "Bientot disponible",
     soundEffects: "Effets sonores",
+    opponentSounds: "Sons de l'adversaire",
     music: "Musique",
     musicVolume: "Volume musique",
     menuMusic: "Musique du menu",
@@ -402,6 +453,7 @@ const translations = {
 };
 
 const LANGUAGE_LABELS = {
+  uk: "Українська",
   ru: "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
   en: "English",
   fr: "Fran\u00e7ais"
@@ -419,12 +471,17 @@ const screens = {
   modeSelect: document.getElementById("modesScreen"),
   settings: document.getElementById("settingsScreen"),
   controls: document.getElementById("controlsScreen"),
+  online: document.getElementById("onlineScreen"),
   game: document.getElementById("gameScreen")
 };
 
 const ui = {
   selectedModeLabel: document.getElementById("selectedModeLabel"),
   selectedModeValue: document.getElementById("selectedModeValue"),
+  selectedModeIcon: document.getElementById("selectedModeIcon"),
+  selectedModeEyebrow: document.getElementById("selectedModeEyebrow"),
+  selectedModeRecordLabel: document.getElementById("selectedModeRecordLabel"),
+  selectedModeDescription: document.getElementById("selectedModeDescription"),
   menuHighScore: document.querySelector("#mainMenuScreen .menu-high-score-readout"),
   menuMessage: document.getElementById("menuMessage"),
   gameModeLabel: document.getElementById("gameModeLabel"),
@@ -432,15 +489,28 @@ const ui = {
   lines: document.getElementById("lines"),
   level: document.getElementById("level"),
   highScore: document.getElementById("highScore"),
+  towerLevelHeader: document.getElementById("towerLevelHeader"),
+  towerLevelValue: document.getElementById("towerLevelValue"),
+  towerProgressText: document.getElementById("towerProgressText"),
+  towerLevelOverlay: document.getElementById("towerLevelOverlay"),
+  towerOverlayTitle: document.getElementById("towerOverlayTitle"),
+  towerOverlaySubtitle: document.getElementById("towerOverlaySubtitle"),
+  towerCompleteReward: document.getElementById("towerCompleteReward"),
+  towerResumeOverlay: document.getElementById("towerResumeOverlay"),
+  towerResumeProgress: document.getElementById("towerResumeProgress"),
   relaxSaveIndicator: document.getElementById("relaxSaveIndicator"),
   relaxLivesHearts: document.getElementById("relaxLivesHearts"),
   relaxLivesCount: document.getElementById("relaxLivesCount"),
+  mobileRelaxSaveIndicator: document.getElementById("mobileRelaxSaveIndicator"),
+  mobileRelaxLivesHearts: document.getElementById("mobileRelaxLivesHearts"),
+  mobileRelaxLivesCount: document.getElementById("mobileRelaxLivesCount"),
   bonusList: document.getElementById("bonusList"),
   overlay: document.getElementById("gameOverlay"),
   overlayTitle: document.getElementById("overlayTitle"),
   overlayDetails: document.getElementById("overlayDetails"),
   overlayActions: document.getElementById("overlayActions"),
   soundValue: document.getElementById("soundValue"),
+  opponentSoundsValue: document.getElementById("opponentSoundsValue"),
   musicValue: document.getElementById("musicValue"),
   musicVolume: document.getElementById("musicVolume"),
   musicVolumeValue: document.getElementById("musicVolumeValue"),
@@ -470,6 +540,7 @@ const buttons = {
   startGame: document.getElementById("startGameButton"),
   continueGame: document.getElementById("continueGameButton"),
   modes: document.getElementById("modesButton"),
+  shop: document.getElementById("shopButton"),
   settings: document.getElementById("settingsButton"),
   exit: document.getElementById("exitButton"),
   modesBack: document.getElementById("modesBackButton"),
@@ -477,6 +548,7 @@ const buttons = {
   relaxMode: document.getElementById("relaxModeButton"),
   settingsBack: document.getElementById("settingsBackButton"),
   soundToggle: document.getElementById("soundToggle"),
+  opponentSoundsToggle: document.getElementById("opponentSoundsToggle"),
   musicToggle: document.getElementById("musicToggle"),
   musicPicker: document.getElementById("musicPickerButton"),
   ghostToggle: document.getElementById("ghostToggle"),
@@ -508,6 +580,104 @@ const BLOCK_PALETTES = {
   J: { main: "#3b82f6", light: "#bfdbfe", dark: "#1d4ed8", glow: "rgba(59, 130, 246, 0.65)" },
   L: { main: "#fb923c", light: "#fed7aa", dark: "#c2410c", glow: "rgba(251, 146, 60, 0.65)" }
 };
+
+const BLOCK_SPRITES = {
+  classic_neon: "assets/images/blocks/classic-neon.png",
+  glass: "assets/images/blocks/glass-block.png",
+  gold: "assets/images/blocks/gold-block.png",
+  tower: "assets/images/blocks/tower-block.png",
+  crystal: "assets/images/blocks/crystal-block.png",
+  fire: "assets/images/blocks/fire-block.png"
+};
+
+const BLOCK_SPRITE_GLOWS = {
+  classic_neon: "rgba(34, 211, 238, 0.48)",
+  glass: "rgba(153, 246, 228, 0.38)",
+  gold: "rgba(250, 204, 21, 0.48)",
+  tower: "rgba(245, 158, 11, 0.42)",
+  crystal: "rgba(129, 140, 248, 0.48)",
+  fire: "rgba(249, 115, 22, 0.5)"
+};
+
+const DEFAULT_MODE_BLOCK_SKINS = {
+  classic: "classic_glass",
+  relax: "relax_green_glass",
+  tower: "tower_gold_glass",
+  speed: "classic_glass",
+  survival: "classic_glass",
+  challenge: "classic_glass",
+  hardcore: "classic_glass"
+};
+
+const BLOCK_SKIN_MODE_LABELS = {
+  classic: "Классический",
+  relax: "Отдых",
+  tower: "Башня"
+};
+
+const BLOCK_SKIN_SPRITE_IDS = {
+  classic_glass: null,
+  relax_green_glass: null,
+  tower_gold_glass: null,
+  block_skin_gold: "gold",
+  block_skin_glass: "glass",
+  block_skin_crystal: "crystal",
+  block_skin_fire: "fire",
+  amber_glass: "glass"
+};
+
+const loadedBlockSprites = Object.create(null);
+const failedBlockSprites = new Set();
+
+function loadBlockSprites() {
+  Object.entries(BLOCK_SPRITES).forEach(([skinId, src]) => {
+    if (loadedBlockSprites[skinId] || failedBlockSprites.has(skinId)) return;
+    const image = new Image();
+    image.onload = () => {
+      loadedBlockSprites[skinId] = image;
+    };
+    image.onerror = () => {
+      failedBlockSprites.add(skinId);
+      console.warn("Block sprite not loaded:", skinId, src);
+    };
+    image.src = src;
+  });
+}
+
+function getSpriteSkinForShopItem(itemId) {
+  if (Object.prototype.hasOwnProperty.call(BLOCK_SKIN_SPRITE_IDS, itemId)) {
+    return BLOCK_SKIN_SPRITE_IDS[itemId];
+  }
+  return SHOP_ITEMS.find(candidate => candidate.id === itemId && candidate.type === "blockSkin")?.value || null;
+}
+
+function getBlockSkinForMode(modeId = selectedMode) {
+  const mode = normalizeMode(modeId);
+  return PlayerProfile.modeBlockSkinSelections?.[mode] || DEFAULT_MODE_BLOCK_SKINS[mode] || "classic_glass";
+}
+
+function getActiveBlockSkin(mode = selectedMode) {
+  return getSpriteSkinForShopItem(getBlockSkinForMode(mode));
+}
+
+function drawSpriteBlock(context, x, y, size, skinId, options = {}) {
+  const image = skinId ? loadedBlockSprites[skinId] : null;
+  if (!image) return false;
+
+  const gap = Math.max(1, size * 0.04);
+  const blockX = x + gap;
+  const blockY = y + gap;
+  const blockSize = size - gap * 2;
+  context.save();
+  if (options.alpha !== undefined) context.globalAlpha = options.alpha;
+  if (options.glow) {
+    context.shadowColor = options.glowColor || "rgba(255, 255, 255, 0.25)";
+    context.shadowBlur = size * 0.18;
+  }
+  context.drawImage(image, blockX, blockY, blockSize, blockSize);
+  context.restore();
+  return true;
+}
 
 const RELAX_GLASS_COLORS = {
   I: { main: "#2dd4bf", light: "#99f6e4", dark: "#0f766e", glow: "rgba(45, 212, 191, 0.65)" },
@@ -583,16 +753,77 @@ const BONUS_MESSAGE_DURATION = 2200;
 const BONUS_MESSAGE_FADE_IN = 140;
 const BONUS_MESSAGE_FADE_OUT = 280;
 const MAX_BONUS_MESSAGES = 3;
+const BONUS_EVENT_TYPES = {
+  lineClear: { label: "LINE CLEAR", color: "#35d6ff", glow: "rgba(53, 214, 255, 0.45)", className: "bonus-line-clear" },
+  doubleLine: { label: "DOUBLE CLEAR", color: "#35d6b0", glow: "rgba(53, 214, 176, 0.45)", className: "bonus-double-line" },
+  tripleLine: { label: "TRIPLE CLEAR", color: "#a86bff", glow: "rgba(168, 107, 255, 0.48)", className: "bonus-triple-line" },
+  tetris: { label: "TETRIS!", color: "#facc15", glow: "rgba(250, 204, 21, 0.55)", className: "bonus-tetris" },
+  comboSmall: { label: "COMBO", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.42)", className: "bonus-combo-small" },
+  comboMedium: { label: "COMBO", color: "#a86bff", glow: "rgba(168, 107, 255, 0.50)", className: "bonus-combo-medium" },
+  comboBig: { label: "MEGA COMBO", color: "#ff4d9d", glow: "rgba(255, 77, 157, 0.55)", className: "bonus-combo-big" },
+  comboLegendary: { label: "LEGEND COMBO", color: "#facc15", glow: "rgba(250, 204, 21, 0.65)", className: "bonus-combo-legendary" },
+  perfectClear: { label: "PERFECT CLEAR", color: "#ffffff", glow: "rgba(255, 255, 255, 0.65)", className: "bonus-perfect-clear" },
+  levelUp: { label: "LEVEL UP", color: "#22c55e", glow: "rgba(34, 197, 94, 0.50)", className: "bonus-level-up" },
+  newRecord: { label: "NEW RECORD", color: "#fb923c", glow: "rgba(251, 146, 60, 0.55)", className: "bonus-new-record" },
+  backToBack: { label: "BACK-TO-BACK!", color: "#c084fc", glow: "rgba(192, 132, 252, 0.50)", className: "bonus-back-to-back" }
+};
 const PIECE_TYPES = Object.keys(TETROMINOES);
+Object.assign(translations.ru, { towerMode: "Режим Башня", modeDescriptionTower: "Очисти стартовую башню и освободи поле.", towerModeSelected: "Режим Башня выбран." });
+Object.assign(translations.uk, { towerMode: "Режим Вежа", modeDescriptionTower: "Очисти стартову вежу та звільни поле.", towerModeSelected: "Режим Вежа вибрано." });
+Object.assign(translations.en, { towerMode: "Tower Mode", modeDescriptionTower: "Clear the starting tower and reclaim the board.", towerModeSelected: "Tower Mode selected." });
+Object.assign(translations.fr, { towerMode: "Mode Tour", modeDescriptionTower: "Dégagez la tour de départ et libérez le terrain.", towerModeSelected: "Mode Tour sélectionné." });
 const GAME_MODES = {
   classic: { id: "classic", available: true, titleKey: "classicMode", themeClass: "theme-classic" },
   relax: { id: "relax", available: true, titleKey: "relaxMode", themeClass: "theme-relax" },
+  tower: { id: "tower", available: true, titleKey: "towerMode", themeClass: "theme-tower" },
   speed: { id: "speed", available: false, titleKey: "speedMode", themeClass: "theme-speed" },
-  survival: { id: "survival", available: false, titleKey: "survivalMode", themeClass: "theme-survival" },
   challenge: { id: "challenge", available: false, titleKey: "challengeMode", themeClass: "theme-challenge" },
   time: { id: "time", available: false, titleKey: "timeAttackMode", themeClass: "theme-time" },
   hardcore: { id: "hardcore", available: false, titleKey: "hardcoreMode", themeClass: "theme-hardcore" }
 };
+
+const MENU_MODE_PRESENTATION = {
+  classic: {
+    icon: "assets/images/icons/modes/classic.png",
+    description: {
+      ru: "Стандартная игра • рекорды • скорость",
+      uk: "Стандартна гра • рекорди • швидкість",
+      en: "Classic play • records • speed",
+      fr: "Jeu classique • records • vitesse"
+    }
+  },
+  relax: {
+    icon: "assets/images/icons/modes/relax.png",
+    description: {
+      ru: "Мягкая скорость • 3 жизни",
+      uk: "М'яка швидкість • 3 життя",
+      en: "Gentle speed • 3 lives",
+      fr: "Vitesse douce • 3 vies"
+    }
+  },
+  tower: {
+    icon: "assets/images/icons/modes/survival.png",
+    description: {
+      ru: "Уровни • башня • прогресс",
+      uk: "Рівні • вежа • прогрес",
+      en: "Levels • tower • progress",
+      fr: "Niveaux • tour • progression"
+    }
+  },
+  hardcore: {
+    icon: "assets/images/icons/modes/hardcore.png",
+    description: {
+      ru: "Высокая скорость • минимум помощи",
+      uk: "Висока швидкість • мінімум допомоги",
+      en: "High speed • minimal assistance",
+      fr: "Haute vitesse • aide minimale"
+    }
+  }
+};
+
+function getMenuModePresentation(modeId = selectedMode) {
+  return MENU_MODE_PRESENTATION[normalizeMode(modeId)] || MENU_MODE_PRESENTATION.classic;
+}
 const ACTIVE_MODES = Object.keys(GAME_MODES).filter((modeId) => GAME_MODES[modeId].available);
 const MODE_THEME_CLASSES = Object.values(GAME_MODES).map((mode) => mode.themeClass);
 const RELAX_MAX_SAVES = 3;
@@ -610,6 +841,8 @@ const LINE_CLEAR_DURATION = LINE_CLEAR_TIMING.highlight +
 
 function normalizeMode(modeName) {
   const aliases = {
+    survival: "tower",
+    survival_mode: "tower",
     "Classic Mode": "classic",
     "Relax Mode": "relax",
     classic: "classic",
@@ -620,17 +853,32 @@ function normalizeMode(modeName) {
 }
 
 function getLineBreakEffectSettings(mode = selectedMode) {
-  if (normalizeMode(mode) === "relax") {
+  const normalizedMode = normalizeMode(mode);
+  if (normalizedMode === "relax") {
     return {
       colors: ["#2dd4bf", "#34d399", "#99f6e4"],
       glow: "rgba(45, 212, 191, 0.65)",
       particleCountPerBlock: 5,
       particleLife: 420,
       particleSpeed: 1.4,
-      flashAlpha: 0.35,
-      shakeIntensity: 2.5,
+      flashAlpha: 0.3,
+      shakeIntensity: 1.8,
       shakeDuration: 130,
       dustColor: "rgba(153, 246, 228, 1)"
+    };
+  }
+
+  if (normalizedMode === "tower") {
+    return {
+      colors: ["#fde68a", "#fbbf24", "#d97706", "#78350f"],
+      glow: "rgba(245, 158, 11, 0.72)",
+      particleCountPerBlock: 7,
+      particleLife: 440,
+      particleSpeed: 1.75,
+      flashAlpha: 0.46,
+      shakeIntensity: 4.8,
+      shakeDuration: 175,
+      dustColor: "rgba(217, 119, 6, 0.9)"
     };
   }
 
@@ -648,18 +896,37 @@ function getLineBreakEffectSettings(mode = selectedMode) {
 }
 
 function getDropTrailSettings(mode = selectedMode) {
-  if (normalizeMode(mode) === "relax") {
+  const normalizedMode = normalizeMode(mode);
+  if (normalizedMode === "relax") {
     return {
       colors: ["rgba(153, 246, 228, 0)", "rgba(153, 246, 228, 0.16)", "rgba(45, 212, 191, 0.22)", "rgba(15, 118, 110, 0)"],
-      alpha: 0.55,
-      duration: 190
+      glow: "rgba(45, 212, 191, 0.34)",
+      alpha: 0.5,
+      duration: 200,
+      widthFactor: 0.4,
+      composite: "screen"
+    };
+  }
+
+
+  if (normalizedMode === "tower") {
+    return {
+      colors: ["rgba(253, 230, 138, 0)", "rgba(251, 191, 36, 0.24)", "rgba(217, 119, 6, 0.38)", "rgba(120, 53, 15, 0)"],
+      glow: "rgba(245, 158, 11, 0.46)",
+      alpha: 0.72,
+      duration: 220,
+      widthFactor: 0.5,
+      composite: "source-over"
     };
   }
 
   return {
     colors: ["rgba(103, 232, 249, 0)", "rgba(103, 232, 249, 0.2)", "rgba(56, 189, 248, 0.28)", "rgba(37, 99, 235, 0)"],
+    glow: "rgba(56, 189, 248, 0.5)",
     alpha: 0.65,
-    duration: 160
+    duration: 160,
+    widthFactor: 0.44,
+    composite: "screen"
   };
 }
 
@@ -692,6 +959,9 @@ function clearModePreviewTheme() {
 
 let gameState = GAME_STATES.mainMenu;
 let selectedMode = normalizeMode(localStorage.getItem(STORAGE_KEYS.selectedMode));
+if (["survival", "survival_mode"].includes(localStorage.getItem(STORAGE_KEYS.selectedMode))) {
+  localStorage.setItem(STORAGE_KEYS.selectedMode, selectedMode);
+}
 let previewMode = null;
 let settings = loadSettings();
 let currentLanguage = loadLanguage();
@@ -749,11 +1019,38 @@ let lastGameTaskRewardXp = 0;
 let lastGameCompletedTasksCount = 0;
 let lastGameTotalTasksCount = 6;
 let lastNewlyCompletedTasks = [];
+let lastGameAchievements = [];
 let lastGameProfileBefore = null;
 let lastGameProfileAfter = null;
 let taskToastTimeoutIds = [];
+let achievementToastTimeoutIds = [];
+let profileFrameToastTimeoutIds = [];
+let gameOverRewardAnimationToken = 0;
+let currentTowerLevel = 1;
+let currentTowerLevelLines = 0;
+let towerLevelTargetLines = 3;
+let towerLevelCompleted = false;
+let towerTransitionInProgress = false;
+let towerTransitionTimeoutId = null;
+let isTowerIntroPlaying = false;
+let towerIntroFinishing = false;
+let towerIntroBlocks = [];
+let towerIntroElapsed = 0;
+let requestedTowerStartLevel = null;
 
 const PROFILE_TEXTS = {
+  uk: {
+    level: "Рівень", profileTitle: "ПРОФІЛЬ ГРАВЦЯ", playerName: "Ім'я гравця", editName: "Змінити", newName: "Нове ім'я",
+    saveName: "Зберегти ім'я", cancel: "Скасувати", statistics: "СТАТИСТИКА", dailyTasks: "ЩОДЕННІ ЗАВДАННЯ", today: "Сьогодні",
+    save: "Зберегти", close: "Закрити", xpLeft: "Залишилось {value} XP", games: "Зіграно ігор", bestScore: "Найкращий рахунок",
+    totalScore: "Усього очок", totalLines: "Усього ліній", bestCombo: "Найкраще комбо", maxLevel: "Макс. рівень", pieces: "Поставлено фігур",
+    reward: "Нагорода", claim: "Отримати", claimed: "Отримано", levelUp: "НОВИЙ РІВЕНЬ", xpGained: "Отримано XP",
+    tasksCompleted: "Виконано завдань", taskCompleted: "ЗАВДАННЯ ВИКОНАНО", dailyTasksButton: "Завдання", dailyTasksTooltip: "Відкрити щоденні завдання",
+    dailyTasksModal: "ЗАВДАННЯ НА СЬОГОДНІ", dailyTasksSubtitle: "Виконуй завдання та отримуй досвід!",
+    easyTasks: "ЛЕГКІ", mediumTasks: "СЕРЕДНІ", hardTasks: "ВАЖКІ", gameMode: "Режим", matchStats: "СТАТИСТИКА", rewards: "НАГОРОДИ",
+    profileProgress: "ПРОГРЕС ПРОФІЛЮ", coinsGained: "Монети за матч", taskReward: "Нагорода за завдання", playerLevel: "Рівень гравця",
+    xpProgress: "Досвід", tetris: "Tetris", largeClears: "Великі очищення"
+  },
   ru: {
     level: "Уровень", profileTitle: "ПРОФИЛЬ ИГРОКА", playerName: "Имя игрока",
     editName: "Изменить", newName: "Новое имя", saveName: "Сохранить имя", cancel: "Отмена",
@@ -885,7 +1182,8 @@ function normalizeProfileBestScores(source) {
   const scores = source && typeof source === "object" ? source : {};
   return {
     classic: profileNumber(scores.classic),
-    relax: profileNumber(scores.relax)
+    relax: profileNumber(scores.relax),
+    tower: profileNumber(scores.tower ?? scores.survival)
   };
 }
 
@@ -903,7 +1201,19 @@ function normalizeModeStats(source) {
 
   return {
     classic: normalizeEntry(stats.classic),
-    relax: normalizeEntry(stats.relax)
+    relax: normalizeEntry(stats.relax),
+    tower: normalizeEntry(stats.tower || stats.survival)
+  };
+}
+
+function normalizeTowerProgress(source) {
+  const progress = source && typeof source === "object" ? source : {};
+  const lastCompletedLevel = Math.max(0, Math.floor(profileNumber(progress.lastCompletedLevel)));
+  return {
+    lastCompletedLevel,
+    maxUnlockedLevel: Math.max(1, lastCompletedLevel + 1, Math.floor(profileNumber(progress.maxUnlockedLevel, 1))),
+    bestLevel: Math.max(1, lastCompletedLevel, Math.floor(profileNumber(progress.bestLevel, 1))),
+    totalCompleted: Math.max(0, Math.floor(profileNumber(progress.totalCompleted)))
   };
 }
 
@@ -967,6 +1277,221 @@ function createDailyTaskSelection(dateKey) {
   });
 }
 
+const PLAYER_RANKS = [
+  { level: 1, title: "Новичок" },
+  { level: 3, title: "Игрок" },
+  { level: 6, title: "Мастер блоков" },
+  { level: 11, title: "Башенный инженер" },
+  { level: 21, title: "Кибер-чемпион" },
+  { level: 35, title: "Легенда Voxel" }
+];
+
+const PROFILE_FRAMES = [
+  { id: "frame_level_1", title: "Базовая", unlockLevel: 1, asset: "assets/images/profile-frames/frame-level-1.png", rarity: "common", description: "Первые шаги" },
+  { id: "frame_level_10", title: "Бронзовая", unlockLevel: 10, asset: "assets/images/profile-frames/frame-level-10.png", rarity: "rare", description: "Новый этап" },
+  { id: "frame_level_20", title: "Серебряная", unlockLevel: 20, asset: "assets/images/profile-frames/frame-level-20.png", rarity: "rare", description: "Холодный металлический стиль" },
+  { id: "frame_level_30", title: "Золотая", unlockLevel: 30, asset: "assets/images/profile-frames/frame-level-30.png", rarity: "epic", description: "Золотой прогресс" },
+  { id: "frame_level_40", title: "Изумрудная", unlockLevel: 40, asset: "assets/images/profile-frames/frame-level-40.png", rarity: "epic", description: "Элитный зелёный стиль" },
+  { id: "frame_level_50", title: "Кристальная", unlockLevel: 50, asset: "assets/images/profile-frames/frame-level-50.png", rarity: "epic", description: "Кристальная мощь" },
+  { id: "frame_level_60", title: "Аметистовая", unlockLevel: 60, asset: "assets/images/profile-frames/frame-level-60.png", rarity: "legendary", description: "Фиолетовая энергия" },
+  { id: "frame_level_70", title: "Огненная", unlockLevel: 70, asset: "assets/images/profile-frames/frame-level-70.png", rarity: "legendary", description: "Огненный стиль" },
+  { id: "frame_level_80", title: "Космическая", unlockLevel: 80, asset: "assets/images/profile-frames/frame-level-80.png", rarity: "legendary", description: "Космический статус" },
+  { id: "frame_level_90", title: "Королевская", unlockLevel: 90, asset: "assets/images/profile-frames/frame-level-90.png", rarity: "mythic", description: "Королевский уровень" },
+  { id: "frame_level_100", title: "Легендарная", unlockLevel: 100, asset: "assets/images/profile-frames/frame-level-100.png", rarity: "mythic", description: "Легенда Voxel Stack" }
+];
+
+const PROFILE_FRAME_RARITY_LABELS = {
+  common: "Обычная",
+  rare: "Редкая",
+  epic: "Эпическая",
+  legendary: "Легендарная",
+  mythic: "Мифическая"
+};
+
+const COIN_REWARD_STEPS = [
+  { step: 1, amount: 100, delayMs: 0 },
+  { step: 2, amount: 200, delayMs: 3 * 60 * 60 * 1000 },
+  { step: 3, amount: 400, delayMs: 5 * 60 * 60 * 1000 },
+  { step: 4, amount: 550, delayMs: 6 * 60 * 60 * 1000 }
+];
+
+const MODE_START_DESCRIPTIONS = {
+  classic: {
+    ru: "Собирай линии, ускоряйся и установи новый рекорд.",
+    uk: "Збирай лінії, прискорюйся та встанови новий рекорд.",
+    en: "Clear lines, speed up and set a new high score.",
+    fr: "Complétez des lignes, accélérez et battez le record."
+  },
+  relax: {
+    ru: "Спокойный темп, три жизни и больше времени на решение.",
+    uk: "Спокійний темп, три життя та більше часу на рішення.",
+    en: "A calm pace, three lives and more time to plan.",
+    fr: "Un rythme calme, trois vies et plus de temps pour réfléchir."
+  },
+  tower: {
+    ru: "Разбери золотую башню и освободи игровое поле.",
+    uk: "Розбери золоту вежу та звільни ігрове поле.",
+    en: "Clear the golden tower and reclaim the board.",
+    fr: "Démontez la tour dorée et libérez le plateau."
+  }
+};
+
+function getModeStartDescription(mode = selectedMode) {
+  const descriptions = MODE_START_DESCRIPTIONS[normalizeMode(mode)] || MODE_START_DESCRIPTIONS.classic;
+  return descriptions[currentLanguage] || descriptions.ru;
+}
+
+const ACHIEVEMENT_DEFINITIONS = [
+  { id: "first_line", icon: "▰", title: "Первая линия", description: "Очистить первую линию", condition: profile => profile.totalLines >= 1 },
+  { id: "combo_x5", icon: "×5", title: "Цепная реакция", description: "Сделать combo x5", condition: profile => profile.bestCombo >= 5 },
+  { id: "first_tetris", icon: "4", title: "Первый Tetris", description: "Очистить четыре линии сразу", condition: profile => profile.totalTetrises >= 1 },
+  { id: "tower_level_5", icon: "▲", title: "Башенный инженер", description: "Пройти 5 уровней Башни", condition: profile => profile.towerProgress.lastCompletedLevel >= 5 },
+  { id: "coins_1000", icon: "●", title: "Золотой запас", description: "Накопить 1000 монет", condition: profile => profile.coins >= 1000 },
+  { id: "beat_record", icon: "★", title: "Новый рекорд", description: "Побить свой лучший результат", condition: (profile, context) => context.beatRecord === true }
+];
+
+const COLLECTION_CATEGORIES = {
+  skins: { title: "Скины", defaults: ["classic"], labels: { classic: "Классические блоки", amber_glass: "Янтарное стекло", block_skin_gold: "Золотые блоки", block_skin_glass: "Стеклянные блоки", block_skin_crystal: "Кристальные блоки", block_skin_fire: "Огненные блоки" } },
+  frames: { title: "Рамки", defaults: ["neon"], labels: { neon: "Неоновая рамка", royal_gold: "Королевское золото" } },
+  avatars: { title: "Аватары", defaults: ["voxel"], labels: { voxel: "Voxel Player", tower_engineer: "Инженер Башни" } },
+  effects: { title: "Эффекты", defaults: ["standard"], labels: { standard: "Стандартные эффекты", tetris_burst: "Tetris-вспышка" } },
+  backgrounds: { title: "Фоны", defaults: ["voxel_city"], labels: { voxel_city: "Voxel City", neon_night: "Неоновая ночь" } }
+};
+
+const SHOP_ITEMS = [
+  { id: "block_skin_gold", category: "skins", type: "blockSkin", value: "gold", title: "Золотые блоки", description: "Красивый золотой стиль блоков.", icon: "◆", cost: 300, price: 300 },
+  { id: "block_skin_glass", category: "skins", type: "blockSkin", value: "glass", title: "Стеклянные блоки", description: "Прозрачные glass-блоки.", icon: "◇", cost: 450, price: 450 },
+  { id: "block_skin_crystal", category: "skins", type: "blockSkin", value: "crystal", title: "Кристальные блоки", description: "Холодные кристальные блоки.", icon: "✧", cost: 600, price: 600 },
+  { id: "block_skin_fire", category: "skins", type: "blockSkin", value: "fire", title: "Огненные блоки", description: "Яркие огненные блоки.", icon: "✦", cost: 800, price: 800 },
+  { id: "royal_gold", category: "frames", title: "Королевское золото", description: "Золотая рамка игрового профиля", icon: "▣", cost: 180 },
+  { id: "tower_engineer", category: "avatars", title: "Инженер Башни", description: "Аватар мастера башенных уровней", icon: "▲", cost: 220 },
+  { id: "tetris_burst", category: "effects", title: "Tetris-вспышка", description: "Яркий эффект для четырёх линий", icon: "✦", cost: 250 },
+  { id: "neon_night", category: "backgrounds", title: "Неоновая ночь", description: "Тёмный фон с неоновым свечением", icon: "●", cost: 300 }
+];
+
+function getPlayerRank(playerLevel) {
+  const safeLevel = Math.max(1, profileNumber(playerLevel, 1));
+  return PLAYER_RANKS.reduce((rank, candidate) => safeLevel >= candidate.level ? candidate : rank, PLAYER_RANKS[0]);
+}
+
+function normalizeAchievements(source) {
+  const saved = source && typeof source === "object" ? source : {};
+  return ACHIEVEMENT_DEFINITIONS.reduce((result, achievement) => {
+    if (saved[achievement.id]) {
+      result[achievement.id] = profileNumber(saved[achievement.id], Date.now());
+    }
+    return result;
+  }, {});
+}
+
+function normalizeCollection(source) {
+  const saved = source && typeof source === "object" ? source : {};
+  return Object.entries(COLLECTION_CATEGORIES).reduce((collection, [category, definition]) => {
+    const values = Array.isArray(saved[category]) ? saved[category] : [];
+    collection[category] = Array.from(new Set([
+      ...definition.defaults,
+      ...values.filter(value => typeof value === "string" && value.trim()).map(value => value.trim().slice(0, 40))
+    ]));
+    return collection;
+  }, {});
+}
+
+function normalizeEquipped(source, collection) {
+  const saved = source && typeof source === "object" ? source : {};
+  return Object.entries(COLLECTION_CATEGORIES).reduce((equipped, [category, definition]) => {
+    const owned = collection[category] || definition.defaults;
+    equipped[category] = owned.includes(saved[category]) ? saved[category] : owned[0];
+    return equipped;
+  }, {});
+}
+
+function normalizeModeBlockSkinSelections(source, collection) {
+  const saved = source && typeof source === "object" ? source : {};
+  return ["classic", "relax", "tower"].reduce((selections, mode) => {
+    const skinId = typeof saved[mode] === "string" ? saved[mode] : "";
+    const isOwned = (collection.skins || []).includes(skinId);
+    if (skinId && (isOwned || skinId === DEFAULT_MODE_BLOCK_SKINS[mode])) {
+      selections[mode] = skinId;
+    }
+    return selections;
+  }, {});
+}
+
+function normalizeUnlockedProfileFrameIds(source, playerLevel = 1) {
+  const levelIds = PROFILE_FRAMES
+    .filter(frame => Math.max(1, profileNumber(playerLevel, 1)) >= frame.unlockLevel)
+    .map(frame => frame.id);
+  return levelIds;
+}
+
+function normalizeSelectedProfileFrameId(frameId, unlockedFrameIds) {
+  const unlocked = new Set(Array.isArray(unlockedFrameIds) ? unlockedFrameIds : ["frame_level_1"]);
+  return PROFILE_FRAMES.some(frame => frame.id === frameId) && unlocked.has(frameId)
+    ? frameId
+    : "frame_level_1";
+}
+
+function getUnlockedProfileFrames(playerLevel = PlayerProfile.level) {
+  const unlockedIds = new Set(normalizeUnlockedProfileFrameIds(PlayerProfile.unlockedProfileFrameIds, playerLevel));
+  return PROFILE_FRAMES.filter(frame => unlockedIds.has(frame.id));
+}
+
+function getSelectedProfileFrame() {
+  return getUnlockedProfileFrames().find(frame => frame.id === PlayerProfile.selectedProfileFrameId) || PROFILE_FRAMES[0];
+}
+
+function selectProfileFrame(frameId) {
+  const frame = PROFILE_FRAMES.find(candidate => candidate.id === frameId);
+  const unlocked = getUnlockedProfileFrames().some(candidate => candidate.id === frameId);
+  if (!frame || !unlocked) return false;
+  PlayerProfile.selectedProfileFrameId = frame.id;
+  PlayerProfile.save();
+  PlayerProfile.updateUI();
+  SfxManager.play?.("select");
+  return true;
+}
+
+function normalizeCoinReward(source) {
+  const saved = source && typeof source === "object" ? source : {};
+  const stepIndex = profileNumber(saved.stepIndex);
+  return {
+    stepIndex: stepIndex < COIN_REWARD_STEPS.length ? stepIndex : 0,
+    nextAvailableAt: profileNumber(saved.nextAvailableAt),
+    lastClaimedAt: profileNumber(saved.lastClaimedAt)
+  };
+}
+
+function getCurrentCoinReward(profile = PlayerProfile) {
+  return COIN_REWARD_STEPS[profile.coinReward?.stepIndex || 0] || COIN_REWARD_STEPS[0];
+}
+
+function isCoinRewardAvailable(profile = PlayerProfile, now = Date.now()) {
+  return !profile.coinReward?.nextAvailableAt || now >= profile.coinReward.nextAvailableAt;
+}
+
+function getCoinRewardTimeLeft(profile = PlayerProfile, now = Date.now()) {
+  return Math.max(0, (profile.coinReward?.nextAvailableAt || 0) - now);
+}
+
+function formatCoinRewardTimer(milliseconds) {
+  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  if (hours > 0) return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function getShopItemIdForSpriteSkin(skinId) {
+  return SHOP_ITEMS.find(item => item.type === "blockSkin" && item.value === skinId)?.id || null;
+}
+
+function getAchievementUnlocks(profile, context = {}) {
+  return ACHIEVEMENT_DEFINITIONS.filter(achievement => {
+    return !profile.achievements[achievement.id] && achievement.condition(profile, context);
+  });
+}
+
 const PlayerProfile = {
   name: "PLAYER",
   level: 1,
@@ -978,12 +1503,22 @@ const PlayerProfile = {
   bestCombo: 0,
   maxGameLevel: 1,
   totalPiecesPlaced: 0,
+  totalTetrises: 0,
   coins: 0,
-  bestScores: { classic: 0, relax: 0 },
+  coinReward: normalizeCoinReward(),
+  achievements: {},
+  collection: normalizeCollection(),
+  equipped: normalizeEquipped({}, normalizeCollection()),
+  modeBlockSkinSelections: {},
+  unlockedProfileFrameIds: ["frame_level_1"],
+  selectedProfileFrameId: "frame_level_1",
+  bestScores: { classic: 0, relax: 0, tower: 0 },
   modeStats: {
     classic: { games: 0, bestScore: 0, totalScore: 0, totalLines: 0 },
-    relax: { games: 0, bestScore: 0, totalScore: 0, totalLines: 0 }
+    relax: { games: 0, bestScore: 0, totalScore: 0, totalLines: 0 },
+    tower: { games: 0, bestScore: 0, totalScore: 0, totalLines: 0 }
   },
+  towerProgress: { lastCompletedLevel: 0, maxUnlockedLevel: 1, bestLevel: 1, totalCompleted: 0 },
   dailyTasksDate: "",
   dailyTasks: [],
   dailyProgress: createEmptyDailyProgress(),
@@ -1006,9 +1541,34 @@ const PlayerProfile = {
         this.bestCombo = profileNumber(saved.bestCombo);
         this.maxGameLevel = Math.max(1, profileNumber(saved.maxGameLevel, 1));
         this.totalPiecesPlaced = profileNumber(saved.totalPiecesPlaced);
+        this.totalTetrises = profileNumber(saved.totalTetrises);
         this.coins = profileNumber(saved.coins);
+        this.coinReward = normalizeCoinReward(saved.coinReward);
+        this.achievements = normalizeAchievements(saved.achievements);
+        this.collection = normalizeCollection(saved.collection || saved.ownedCollection);
+        if (this.collection.skins.includes("amber_glass") && !this.collection.skins.includes("block_skin_glass")) {
+          this.collection.skins.push("block_skin_glass");
+        }
+        const savedEquipped = { ...(saved.equipped || {}) };
+        if (savedEquipped.skins === "amber_glass") savedEquipped.skins = "block_skin_glass";
+        if (!savedEquipped.skins && saved.selectedCosmetics?.blockSkin) {
+          savedEquipped.skins = getShopItemIdForSpriteSkin(saved.selectedCosmetics.blockSkin) || savedEquipped.skins;
+        }
+        this.equipped = normalizeEquipped(savedEquipped, this.collection);
+        const selectionSource = { ...(saved.modeBlockSkinSelections || {}) };
+        if (!saved.modeBlockSkinSelections && savedEquipped.skins && savedEquipped.skins !== "classic") {
+          selectionSource.classic = savedEquipped.skins;
+        }
+        this.modeBlockSkinSelections = normalizeModeBlockSkinSelections(selectionSource, this.collection);
+        this.unlockedProfileFrameIds = Array.isArray(saved.unlockedProfileFrameIds)
+          ? saved.unlockedProfileFrameIds
+          : ["frame_level_1"];
+        this.selectedProfileFrameId = typeof saved.selectedProfileFrameId === "string"
+          ? saved.selectedProfileFrameId
+          : (typeof saved.selectedProfileFrame === "string" ? saved.selectedProfileFrame : "frame_level_1");
         this.bestScores = normalizeProfileBestScores(saved.bestScores);
         this.modeStats = normalizeModeStats(saved.modeStats);
+        this.towerProgress = normalizeTowerProgress(saved.towerProgress);
         this.dailyTasksDate = typeof saved.dailyTasksDate === "string" ? saved.dailyTasksDate : "";
         this.dailyTasks = Array.isArray(saved.dailyTasks) ? saved.dailyTasks.map((task) => {
           const definition = getDailyTaskDefinition(String(task.id || ""));
@@ -1032,7 +1592,10 @@ const PlayerProfile = {
     this.bestScores.relax = Math.max(this.bestScores.relax, modeBestScores.relax);
     this.bestScore = Math.max(this.bestScore, this.bestScores.classic, this.bestScores.relax, highScore);
     this.normalizeXp();
+    this.unlockedProfileFrameIds = normalizeUnlockedProfileFrameIds(this.unlockedProfileFrameIds, this.level);
+    this.selectedProfileFrameId = normalizeSelectedProfileFrameId(this.selectedProfileFrameId, this.unlockedProfileFrameIds);
     this.ensureDailyTasks();
+    this.evaluateAchievements();
     this.save();
     this.updateUI();
   },
@@ -1056,9 +1619,19 @@ const PlayerProfile = {
       bestCombo: this.bestCombo,
       maxGameLevel: this.maxGameLevel,
       totalPiecesPlaced: this.totalPiecesPlaced,
+      totalTetrises: this.totalTetrises,
       coins: this.coins,
+      coinReward: this.coinReward,
+      achievements: this.achievements,
+      collection: this.collection,
+      equipped: this.equipped,
+      modeBlockSkinSelections: this.modeBlockSkinSelections,
+      unlockedProfileFrameIds: this.unlockedProfileFrameIds,
+      selectedProfileFrameId: this.selectedProfileFrameId,
+      selectedCosmetics: { blockSkin: getActiveBlockSkin("classic") },
       bestScores: this.bestScores,
       modeStats: this.modeStats,
+      towerProgress: this.towerProgress,
       dailyTasksDate: this.dailyTasksDate,
       dailyTasks: this.dailyTasks,
       dailyProgress: this.dailyProgress
@@ -1084,6 +1657,8 @@ const PlayerProfile = {
   },
 
   addXp(amount) {
+    const previousLevel = this.level;
+    const previouslyUnlocked = new Set(this.unlockedProfileFrameIds);
     this.xp += profileNumber(amount);
     let levelChanged = false;
     while (this.xp >= this.xpToNextLevel) {
@@ -1091,11 +1666,21 @@ const PlayerProfile = {
       this.level += 1;
       levelChanged = true;
     }
+    const newlyUnlockedFrames = PROFILE_FRAMES.filter(frame => (
+      frame.unlockLevel > previousLevel &&
+      frame.unlockLevel <= this.level &&
+      !previouslyUnlocked.has(frame.id)
+    ));
+    this.unlockedProfileFrameIds = normalizeUnlockedProfileFrameIds([
+      ...this.unlockedProfileFrameIds,
+      ...newlyUnlockedFrames.map(frame => frame.id)
+    ], this.level);
     this.save();
     this.updateUI();
     if (levelChanged) {
       showLevelUpMessage(this.level);
     }
+    showProfileFrameUnlockToasts(newlyUnlockedFrames);
   },
 
   addGameResult(result) {
@@ -1119,6 +1704,7 @@ const PlayerProfile = {
     this.bestCombo = Math.max(this.bestCombo, resultCombo);
     this.maxGameLevel = Math.max(this.maxGameLevel, resultLevel);
     this.totalPiecesPlaced += resultPieces;
+    this.totalTetrises += resultTetrises;
     const modeStats = this.modeStats[resultMode];
     modeStats.games += 1;
     modeStats.bestScore = Math.max(modeStats.bestScore, resultScore);
@@ -1161,7 +1747,20 @@ const PlayerProfile = {
 
     this.save();
     this.addXp(xpGain);
-    return { xpGain, coinsGain };
+    const unlockedAchievements = this.evaluateAchievements({ beatRecord: resultBeatRecord === 1 });
+    this.save();
+    this.updateUI();
+    showAchievementToasts(unlockedAchievements);
+    return { xpGain, coinsGain, unlockedAchievements };
+  },
+
+  evaluateAchievements(context = {}) {
+    const unlocked = getAchievementUnlocks(this, context);
+    const unlockedAt = Date.now();
+    unlocked.forEach((achievement, index) => {
+      this.achievements[achievement.id] = unlockedAt + index;
+    });
+    return unlocked;
   },
 
   getTaskProgress(task) {
@@ -1182,6 +1781,28 @@ const PlayerProfile = {
     renderDailyTasks();
   },
 
+  buyOrSelectShopItem(itemId) {
+    const item = SHOP_ITEMS.find(candidate => candidate.id === itemId);
+    if (!item) return { status: "missing" };
+    const owned = this.collection[item.category] || [];
+    if (!owned.includes(item.id)) {
+      if (this.coins < item.cost) return { status: "insufficient", item };
+      this.coins -= item.cost;
+      owned.push(item.id);
+      this.collection[item.category] = owned;
+      this.save();
+      this.updateUI();
+      return { status: "purchased", item };
+    }
+    if (item.type === "blockSkin") {
+      return { status: "owned", item };
+    }
+    this.equipped[item.category] = item.id;
+    this.save();
+    this.updateUI();
+    return { status: "selected", item };
+  },
+
   updateUI() {
     this.ensureDailyTasks();
     const needed = this.xpToNextLevel;
@@ -1197,6 +1818,8 @@ const PlayerProfile = {
     };
 
     setValue("playerDisplayName", this.name);
+    setValue("coinsValue", this.coins);
+    setValue("shopCoinsValue", this.coins);
     setValue("profilePlayerNameText", this.name);
     setValue("playerLevelValue", this.level);
     setValue("playerXpMiniText", `${this.xp} / ${needed} XP`);
@@ -1210,6 +1833,7 @@ const PlayerProfile = {
     setValue("profileBestCombo", `x${this.bestCombo}`);
     setValue("profileMaxGameLevel", this.maxGameLevel);
     setValue("profilePiecesPlaced", this.totalPiecesPlaced);
+    setValue("profileRankValue", getPlayerRank(this.level).title);
     setValue("dailyTasksDate", `${getProfileText("today")}: ${this.dailyTasksDate}`);
     const completedTasks = this.dailyTasks.filter((task) => this.getTaskProgress(task) >= task.goal).length;
     const hasClaimableTasks = this.dailyTasks.some((task) => !task.claimed && this.getTaskProgress(task) >= task.goal);
@@ -1219,6 +1843,12 @@ const PlayerProfile = {
     setProgress("playerXpProgressBar");
     setProgress("profileXpProgressBar");
     renderDailyTasks();
+    renderAchievements();
+    renderProfileFrames();
+    updateProfileFrameImages();
+    renderCollection();
+    renderShop();
+    updateCoinRewardButton();
   }
 };
 
@@ -1267,6 +1897,570 @@ function showTaskCompletedToasts(tasks) {
   tasks.forEach((task, index) => {
     const timeoutId = setTimeout(() => showTaskCompletedToast(task), index * 3800 + 450);
     taskToastTimeoutIds.push(timeoutId);
+  });
+}
+
+function clearAchievementToasts() {
+  achievementToastTimeoutIds.forEach(timeoutId => clearTimeout(timeoutId));
+  achievementToastTimeoutIds = [];
+  document.getElementById("achievementToastRegion")?.replaceChildren();
+}
+
+function showAchievementToast(achievement) {
+  const region = document.getElementById("achievementToastRegion");
+  if (!region || !achievement) return;
+  region.replaceChildren();
+  const toast = document.createElement("div");
+  toast.className = "achievement-toast";
+  const icon = document.createElement("span");
+  icon.className = "achievement-toast-icon";
+  icon.textContent = achievement.icon;
+  const copy = document.createElement("span");
+  copy.className = "achievement-toast-copy";
+  const label = document.createElement("small");
+  label.textContent = "ДОСТИЖЕНИЕ ОТКРЫТО";
+  const title = document.createElement("strong");
+  title.textContent = achievement.title;
+  copy.append(label, title);
+  toast.append(icon, copy);
+  region.appendChild(toast);
+  achievementToastTimeoutIds.push(window.setTimeout(() => toast.remove(), 3900));
+}
+
+function showAchievementToasts(achievements) {
+  if (!Array.isArray(achievements) || achievements.length === 0) return;
+  clearAchievementToasts();
+  achievements.forEach((achievement, index) => {
+    achievementToastTimeoutIds.push(window.setTimeout(() => showAchievementToast(achievement), index * 4200 + 300));
+  });
+}
+
+function clearProfileFrameToasts() {
+  profileFrameToastTimeoutIds.forEach(timeoutId => clearTimeout(timeoutId));
+  profileFrameToastTimeoutIds = [];
+  document.getElementById("profileFrameToastRegion")?.replaceChildren();
+}
+
+function showProfileFrameUnlockToast(frame) {
+  const region = document.getElementById("profileFrameToastRegion");
+  if (!region || !frame) return;
+  region.replaceChildren();
+
+  const toast = document.createElement("div");
+  toast.className = `profile-frame-toast rarity-${frame.rarity}`;
+  const preview = document.createElement("span");
+  preview.className = "profile-frame-toast-preview";
+  const image = document.createElement("img");
+  setProfileFrameImage(image, frame);
+  preview.appendChild(image);
+  const copy = document.createElement("span");
+  copy.className = "profile-frame-toast-copy";
+  const label = document.createElement("small");
+  label.textContent = "ОТКРЫТА НОВАЯ РАМКА";
+  const title = document.createElement("strong");
+  title.textContent = frame.title;
+  copy.append(label, title);
+  toast.append(preview, copy);
+  region.appendChild(toast);
+  profileFrameToastTimeoutIds.push(window.setTimeout(() => toast.remove(), 4100));
+}
+
+function showProfileFrameUnlockToasts(frames) {
+  if (!Array.isArray(frames) || frames.length === 0) return;
+  clearProfileFrameToasts();
+  frames.forEach((frame, index) => {
+    profileFrameToastTimeoutIds.push(window.setTimeout(() => showProfileFrameUnlockToast(frame), index * 4400 + 2100));
+  });
+}
+
+function setProfileFrameImage(image, frame) {
+  if (!image) return;
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = PROFILE_FRAMES[0].asset;
+  };
+  if (image.dataset.frameId !== frame.id) image.src = frame.asset;
+  image.dataset.frameId = frame.id;
+  image.alt = frame.title;
+}
+
+function updateProfileFrameImages() {
+  const selectedFrame = getSelectedProfileFrame();
+  document.querySelectorAll("[data-profile-frame-image]").forEach(image => {
+    setProfileFrameImage(image, selectedFrame);
+  });
+}
+
+function renderProfileFrames() {
+  const list = document.getElementById("profileFramesList");
+  const summary = document.getElementById("profileFramesSummary");
+  if (!list) return;
+  list.replaceChildren();
+  const unlockedIds = new Set(getUnlockedProfileFrames().map(frame => frame.id));
+  if (summary) summary.textContent = `${unlockedIds.size} / ${PROFILE_FRAMES.length}`;
+
+  PROFILE_FRAMES.forEach(frame => {
+    const unlocked = unlockedIds.has(frame.id);
+    const selected = getSelectedProfileFrame().id === frame.id;
+    const card = document.createElement("article");
+    card.className = `profile-frame-card rarity-${frame.rarity}${unlocked ? " is-unlocked" : " is-locked"}${selected ? " is-selected" : ""}`;
+
+    const preview = document.createElement("div");
+    preview.className = "profile-frame-card-preview";
+    const avatar = document.createElement("img");
+    avatar.className = "profile-frame-card-avatar";
+    avatar.src = document.querySelector(".profile-avatar-image")?.src || "";
+    avatar.alt = "";
+    const frameImage = document.createElement("img");
+    frameImage.className = "profile-frame-card-image";
+    setProfileFrameImage(frameImage, frame);
+    preview.append(avatar, frameImage);
+
+    const copy = document.createElement("div");
+    copy.className = "profile-frame-card-copy";
+    const title = document.createElement("strong");
+    title.textContent = frame.title;
+    const details = document.createElement("span");
+    details.textContent = `Уровень ${frame.unlockLevel} · ${PROFILE_FRAME_RARITY_LABELS[frame.rarity]}`;
+    const description = document.createElement("span");
+    description.textContent = frame.description || "";
+    copy.append(title, details, description);
+
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "profile-frame-action";
+    if (!unlocked) {
+      action.textContent = `Откроется на уровне ${frame.unlockLevel}`;
+      action.disabled = true;
+    } else if (selected) {
+      action.textContent = "Выбрано";
+      action.disabled = true;
+    } else {
+      action.textContent = "Выбрать";
+      action.addEventListener("click", () => selectProfileFrame(frame.id));
+    }
+
+    if (!unlocked) {
+      const lock = document.createElement("span");
+      lock.className = "profile-frame-lock";
+      lock.textContent = "🔒";
+      lock.setAttribute("aria-hidden", "true");
+      preview.appendChild(lock);
+    }
+    card.append(preview, copy, action);
+    list.appendChild(card);
+  });
+}
+
+function renderAchievements() {
+  const list = document.getElementById("profileAchievementsList");
+  const summary = document.getElementById("profileAchievementsSummary");
+  if (!list) return;
+  list.replaceChildren();
+  const unlockedCount = ACHIEVEMENT_DEFINITIONS.filter(item => PlayerProfile.achievements[item.id]).length;
+  if (summary) summary.textContent = unlockedCount + " / " + ACHIEVEMENT_DEFINITIONS.length;
+
+  ACHIEVEMENT_DEFINITIONS.forEach(achievement => {
+    const unlocked = Boolean(PlayerProfile.achievements[achievement.id]);
+    const card = document.createElement("article");
+    card.className = "achievement-card" + (unlocked ? " unlocked" : " locked");
+    const icon = document.createElement("span");
+    icon.className = "achievement-icon";
+    icon.textContent = unlocked ? achievement.icon : "?";
+    const copy = document.createElement("span");
+    copy.className = "achievement-copy";
+    const title = document.createElement("strong");
+    title.textContent = achievement.title;
+    const description = document.createElement("small");
+    description.textContent = achievement.description;
+    copy.append(title, description);
+    card.append(icon, copy);
+    list.appendChild(card);
+  });
+}
+
+function renderCollection() {
+  const list = document.getElementById("profileCollectionList");
+  if (!list) return;
+  list.replaceChildren();
+  Object.entries(COLLECTION_CATEGORIES).forEach(([category, definition]) => {
+    const card = document.createElement("article");
+    card.className = "collection-card";
+    const title = document.createElement("strong");
+    title.textContent = definition.title;
+    const items = document.createElement("span");
+    const owned = PlayerProfile.collection[category] || [];
+    items.textContent = owned.map(item => {
+      const label = definition.labels[item] || item;
+      if (category === "skins") {
+        const assignedModes = Object.entries(PlayerProfile.modeBlockSkinSelections)
+          .filter(([, skinId]) => skinId === item)
+          .map(([mode]) => BLOCK_SKIN_MODE_LABELS[mode]);
+        return assignedModes.length ? `${label} (${assignedModes.join(", ")})` : label;
+      }
+      return PlayerProfile.equipped[category] === item ? `${label} (выбрано)` : label;
+    }).join(" · ") || "Нет предметов";
+    const count = document.createElement("small");
+    count.textContent = "Получено: " + owned.length;
+    card.append(title, items, count);
+    list.appendChild(card);
+  });
+}
+
+function setShopMessage(message, isError = false) {
+  const element = document.getElementById("shopMessage");
+  if (!element) return;
+  element.textContent = message;
+  element.classList.toggle("is-error", isError);
+}
+
+let activeShopBlockMode = "classic";
+
+function isOwnedBlockSkin(skinId) {
+  return SHOP_ITEMS.some(item => item.id === skinId && item.type === "blockSkin") &&
+    (PlayerProfile.collection.skins || []).includes(skinId);
+}
+
+function setBlockSkinForMode(modeId, skinId) {
+  const mode = normalizeMode(modeId);
+  if (!Object.prototype.hasOwnProperty.call(BLOCK_SKIN_MODE_LABELS, mode) || !isOwnedBlockSkin(skinId)) {
+    return false;
+  }
+  PlayerProfile.modeBlockSkinSelections[mode] = skinId;
+  PlayerProfile.save();
+  PlayerProfile.updateUI();
+  return true;
+}
+
+function resetBlockSkinForMode(modeId) {
+  const mode = normalizeMode(modeId);
+  if (!Object.prototype.hasOwnProperty.call(BLOCK_SKIN_MODE_LABELS, mode)) return false;
+  delete PlayerProfile.modeBlockSkinSelections[mode];
+  PlayerProfile.save();
+  PlayerProfile.updateUI();
+  return true;
+}
+
+function getBlockSkinLabel(skinId) {
+  const defaultLabels = {
+    classic_glass: "Классические стеклянные",
+    relax_green_glass: "Зелёное стекло",
+    tower_gold_glass: "Золотая башня"
+  };
+  return defaultLabels[skinId] || SHOP_ITEMS.find(item => item.id === skinId)?.title || skinId;
+}
+
+function createModeSkinPreview(skinId, title, mode) {
+  const spriteId = getSpriteSkinForShopItem(skinId);
+  if (spriteId && BLOCK_SPRITES[spriteId]) {
+    const image = document.createElement("img");
+    image.className = "mode-skin-preview";
+    image.src = BLOCK_SPRITES[spriteId];
+    image.alt = "";
+    return image;
+  }
+  const preview = document.createElement("span");
+  preview.className = `mode-skin-preview mode-skin-default-preview is-${mode}`;
+  preview.setAttribute("aria-label", title);
+  return preview;
+}
+
+function renderModeSkinManager() {
+  const selector = document.getElementById("shopModeSelector");
+  const skinsList = document.getElementById("shopOwnedSkinsList");
+  const currentValue = document.getElementById("modeSkinCurrentValue");
+  if (!selector || !skinsList || !currentValue) return;
+
+  selector.replaceChildren();
+  Object.entries(BLOCK_SKIN_MODE_LABELS).forEach(([mode, label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "shop-mode-button" + (mode === activeShopBlockMode ? " is-active" : "");
+    button.textContent = label;
+    button.setAttribute("aria-pressed", mode === activeShopBlockMode ? "true" : "false");
+    button.addEventListener("click", () => {
+      activeShopBlockMode = mode;
+      renderModeSkinManager();
+    });
+    selector.appendChild(button);
+  });
+
+  const selectedSkinId = getBlockSkinForMode(activeShopBlockMode);
+  const defaultSkinId = DEFAULT_MODE_BLOCK_SKINS[activeShopBlockMode];
+  currentValue.textContent = getBlockSkinLabel(selectedSkinId);
+  skinsList.replaceChildren();
+
+  const options = [
+    { id: defaultSkinId, title: getBlockSkinLabel(defaultSkinId), description: "Встроенный стиль режима", isDefault: true },
+    ...SHOP_ITEMS.filter(item => item.type === "blockSkin" && isOwnedBlockSkin(item.id))
+  ];
+  options.forEach(option => {
+    const selected = selectedSkinId === option.id;
+    const card = document.createElement("article");
+    card.className = "mode-skin-option" + (selected ? " is-selected" : "");
+    const preview = createModeSkinPreview(option.id, option.title, activeShopBlockMode);
+    const copy = document.createElement("span");
+    copy.className = "mode-skin-option-copy";
+    const title = document.createElement("strong");
+    title.textContent = option.title;
+    const description = document.createElement("small");
+    description.textContent = option.description;
+    copy.append(title, description);
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "mode-skin-option-action";
+    action.disabled = selected;
+    action.textContent = selected ? "Используется" : option.isDefault ? "По умолчанию" : "Выбрать";
+    action.addEventListener("click", () => {
+      const changed = option.isDefault
+        ? resetBlockSkinForMode(activeShopBlockMode)
+        : setBlockSkinForMode(activeShopBlockMode, option.id);
+      if (!changed) return;
+      setShopMessage(`${option.title} выбран для режима «${BLOCK_SKIN_MODE_LABELS[activeShopBlockMode]}».`);
+      SfxManager.play?.("select");
+    });
+    card.append(preview, copy, action);
+    skinsList.appendChild(card);
+  });
+}
+
+function renderShop() {
+  const list = document.getElementById("shopItemsList");
+  if (!list) return;
+  renderModeSkinManager();
+  list.replaceChildren();
+  SHOP_ITEMS.forEach(item => {
+    const owned = (PlayerProfile.collection[item.category] || []).includes(item.id);
+    const selected = item.type === "blockSkin"
+      ? Object.values(PlayerProfile.modeBlockSkinSelections).includes(item.id)
+      : PlayerProfile.equipped[item.category] === item.id;
+    const card = document.createElement("article");
+    card.className = `shop-item${item.type === "blockSkin" ? " is-block-skin" : ""}${selected ? " is-selected" : ""}`;
+    let icon;
+    if (item.type === "blockSkin" && BLOCK_SPRITES[item.value]) {
+      icon = document.createElement("img");
+      icon.className = "shop-block-preview";
+      icon.src = BLOCK_SPRITES[item.value];
+      icon.alt = item.title;
+      icon.addEventListener("error", () => {
+        const fallbackIcon = document.createElement("span");
+        fallbackIcon.className = "shop-item-icon";
+        fallbackIcon.textContent = item.icon;
+        icon.replaceWith(fallbackIcon);
+      }, { once: true });
+    } else {
+      icon = document.createElement("span");
+      icon.className = "shop-item-icon";
+      icon.textContent = item.icon;
+    }
+    const copy = document.createElement("span");
+    copy.className = "shop-item-copy";
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const description = document.createElement("small");
+    description.textContent = item.description;
+    copy.append(title, description);
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "shop-item-action";
+    action.disabled = item.type === "blockSkin" ? owned : selected;
+    action.textContent = item.type === "blockSkin"
+      ? owned ? "Куплено" : `Купить · ${item.cost}`
+      : selected ? "Выбрано" : owned ? "Выбрать" : `Купить · ${item.cost}`;
+    action.addEventListener("click", () => {
+      const result = PlayerProfile.buyOrSelectShopItem(item.id);
+      if (result.status === "insufficient") {
+        setShopMessage(`Недостаточно монет для «${item.title}».`, true);
+        return;
+      }
+      setShopMessage(result.status === "purchased"
+        ? item.type === "blockSkin"
+          ? `Куплено: ${item.title}. Выберите для него режим выше.`
+          : `Куплено: ${item.title}. Теперь предмет можно выбрать.`
+        : `Выбрано: ${item.title}.`);
+      SfxManager.play?.("select");
+    });
+    card.append(icon, copy, action);
+    list.appendChild(card);
+  });
+}
+
+function setDialogVisibility(id, visible) {
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  overlay.classList.toggle("hidden", !visible);
+  overlay.setAttribute("aria-hidden", visible ? "false" : "true");
+}
+
+function isShopOpen() {
+  return !document.getElementById("shopOverlay")?.classList.contains("hidden");
+}
+
+function openShop() {
+  const currentMode = normalizeMode(selectedMode);
+  activeShopBlockMode = BLOCK_SKIN_MODE_LABELS[currentMode] ? currentMode : "classic";
+  PlayerProfile.updateUI();
+  setShopMessage("Покупай предметы за монеты, заработанные в игре.");
+  setDialogVisibility("shopOverlay", true);
+  document.getElementById("closeShopX")?.focus();
+}
+
+function closeShop() {
+  setDialogVisibility("shopOverlay", false);
+  buttons.shop?.focus();
+}
+
+function isCoinRewardModalOpen() {
+  return document.getElementById("coinRewardModal")?.classList.contains("active") === true;
+}
+
+function updateCoinRewardButton() {
+  const button = document.getElementById("coinsRewardButton");
+  const coinsValue = document.getElementById("coinsValue");
+  const action = document.getElementById("coinsRewardAction");
+  if (!button || !coinsValue || !action) return;
+
+  const currentStep = getCurrentCoinReward(PlayerProfile);
+  const available = isCoinRewardAvailable(PlayerProfile);
+  coinsValue.textContent = Number(PlayerProfile.coins || 0).toLocaleString("ru-RU");
+  button.classList.remove("reward-ready", "reward-cooldown");
+  if (available) {
+    button.classList.add("reward-ready");
+    if (!button.classList.contains("reward-claimed")) action.textContent = `+${currentStep.amount}`;
+    button.title = `Получить ${currentStep.amount} монет`;
+    button.setAttribute("aria-label", `Получить ${currentStep.amount} бесплатных монет`);
+  } else {
+    button.classList.add("reward-cooldown");
+    if (!button.classList.contains("reward-claimed")) action.textContent = formatCoinRewardTimer(getCoinRewardTimeLeft(PlayerProfile));
+    button.title = "Награда будет доступна позже";
+    button.setAttribute("aria-label", `Следующая награда через ${formatCoinRewardTimer(getCoinRewardTimeLeft(PlayerProfile))}`);
+  }
+  if (isCoinRewardModalOpen()) renderCoinRewardModal();
+}
+
+function renderCoinRewardModal() {
+  const stepsContainer = document.getElementById("coinRewardSteps");
+  const claimButton = document.getElementById("coinRewardClaimButton");
+  if (!stepsContainer || !claimButton) return;
+
+  const currentIndex = PlayerProfile.coinReward.stepIndex;
+  const available = isCoinRewardAvailable(PlayerProfile);
+  const timeLeft = getCoinRewardTimeLeft(PlayerProfile);
+  stepsContainer.replaceChildren();
+  COIN_REWARD_STEPS.forEach((step, index) => {
+    const row = document.createElement("div");
+    row.className = `coin-reward-step${index === currentIndex ? " active" : ""}${index < currentIndex ? " is-complete" : ""}`;
+    const stepLabel = document.createElement("span");
+    stepLabel.textContent = `Шаг ${step.step}`;
+    const amount = document.createElement("strong");
+    amount.textContent = `● +${step.amount}`;
+    const status = document.createElement("em");
+    status.textContent = index < currentIndex
+      ? "Получено"
+      : index === currentIndex
+        ? available ? "Можно получить" : `Через ${formatCoinRewardTimer(timeLeft)}`
+        : "Откроется позже";
+    row.append(stepLabel, amount, status);
+    stepsContainer.appendChild(row);
+  });
+
+  const currentStep = getCurrentCoinReward(PlayerProfile);
+  claimButton.disabled = !available;
+  claimButton.textContent = available
+    ? `Получить +${currentStep.amount} монет`
+    : `Ждите ${formatCoinRewardTimer(timeLeft)}`;
+}
+
+function openCoinRewardModal() {
+  const modal = document.getElementById("coinRewardModal");
+  if (!modal) return;
+  renderCoinRewardModal();
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  document.getElementById("coinRewardCloseButton")?.focus();
+}
+
+function closeCoinRewardModal() {
+  const modal = document.getElementById("coinRewardModal");
+  if (!modal) return;
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+  document.getElementById("coinsRewardButton")?.focus();
+}
+
+function showCoinRewardClaimedModal(amount) {
+  const toast = document.getElementById("coinRewardToast");
+  const value = document.getElementById("coinRewardToastAmount");
+  if (!toast || !value) return;
+  value.textContent = `+${amount} монет`;
+  toast.classList.add("is-visible");
+  window.clearTimeout(showCoinRewardClaimedModal.timeoutId);
+  showCoinRewardClaimedModal.timeoutId = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
+}
+
+function claimCoinReward() {
+  if (!isCoinRewardAvailable(PlayerProfile)) {
+    openCoinRewardModal();
+    return false;
+  }
+
+  const currentStep = getCurrentCoinReward(PlayerProfile);
+  const now = Date.now();
+  const nextStepIndex = (PlayerProfile.coinReward.stepIndex + 1) % COIN_REWARD_STEPS.length;
+  const nextStep = COIN_REWARD_STEPS[nextStepIndex];
+  PlayerProfile.coins += currentStep.amount;
+  PlayerProfile.coinReward = {
+    stepIndex: nextStepIndex,
+    lastClaimedAt: now,
+    nextAvailableAt: now + nextStep.delayMs
+  };
+  const unlockedAchievements = PlayerProfile.evaluateAchievements();
+  PlayerProfile.save();
+  PlayerProfile.updateUI();
+  showAchievementToasts(unlockedAchievements);
+  showCoinRewardClaimedModal(currentStep.amount);
+
+  const button = document.getElementById("coinsRewardButton");
+  const action = document.getElementById("coinsRewardAction");
+  button?.classList.add("reward-claimed");
+  if (action) action.textContent = "✓";
+  window.clearTimeout(claimCoinReward.claimedTimeoutId);
+  claimCoinReward.claimedTimeoutId = window.setTimeout(() => {
+    button?.classList.remove("reward-claimed");
+    updateCoinRewardButton();
+  }, 1200);
+  SfxManager.play?.("select");
+  return true;
+}
+
+let coinRewardTimerInterval = null;
+function startCoinRewardTimer() {
+  window.clearInterval(coinRewardTimerInterval);
+  coinRewardTimerInterval = window.setInterval(updateCoinRewardButton, 1000);
+}
+
+let shopEventsBound = false;
+function bindShop() {
+  if (shopEventsBound) return;
+  shopEventsBound = true;
+  const shopOverlay = document.getElementById("shopOverlay");
+  const rewardModal = document.getElementById("coinRewardModal");
+  buttons.shop?.addEventListener("click", openShop);
+  document.getElementById("closeShopX")?.addEventListener("click", closeShop);
+  document.getElementById("closeShopButton")?.addEventListener("click", closeShop);
+  document.getElementById("coinsRewardButton")?.addEventListener("click", () => {
+    if (isCoinRewardAvailable(PlayerProfile)) claimCoinReward();
+    else openCoinRewardModal();
+  });
+  document.getElementById("coinRewardCloseButton")?.addEventListener("click", closeCoinRewardModal);
+  document.getElementById("coinRewardClaimButton")?.addEventListener("click", () => {
+    if (claimCoinReward()) closeCoinRewardModal();
+  });
+  shopOverlay?.addEventListener("click", event => {
+    if (event.target === shopOverlay) closeShop();
+  });
+  rewardModal?.addEventListener("click", event => {
+    if (event.target === rewardModal) closeCoinRewardModal();
   });
 }
 
@@ -1481,6 +2675,7 @@ function bindPlayerProfile() {
   });
 }
 let newHighScoreReached = false;
+let newRecordBonusShown = false;
 let menuMessageKey = "";
 let heldKeys = {
   left: false,
@@ -1516,7 +2711,7 @@ const AudioManager = {
       return;
     }
 
-    const savedMenuTrackId = localStorage.getItem(STORAGE_KEYS.selectedMenuTrack) || DEFAULT_MENU_TRACK_ID;
+    const storedMenuTrackId = localStorage.getItem(STORAGE_KEYS.selectedMenuTrack);
     const savedGameplayTrackId = localStorage.getItem(STORAGE_KEYS.selectedGameplayTrack);
     let legacyGameplayTrackId = null;
 
@@ -1529,9 +2724,16 @@ const AudioManager = {
       legacyGameplayTrackId = null;
     }
 
-    this.selectedMenuTrackId = this.getTrack(savedMenuTrackId).id;
+    const savedMenuTrackId = !storedMenuTrackId || REMOVED_MUSIC_TRACK_IDS.has(storedMenuTrackId)
+      ? DEFAULT_MENU_TRACK_ID
+      : storedMenuTrackId;
+    const gameplayTrackId = savedGameplayTrackId || legacyGameplayTrackId;
+
+    this.selectedMenuTrackId = this.getMenuTrack(savedMenuTrackId).id;
     this.selectedGameplayTrackId = this.getGameplayTrack(
-      savedGameplayTrackId || legacyGameplayTrackId || DEFAULT_GAMEPLAY_TRACK_ID
+      !gameplayTrackId || REMOVED_MUSIC_TRACK_IDS.has(gameplayTrackId)
+        ? DEFAULT_GAMEPLAY_TRACK_ID
+        : gameplayTrackId
     ).id;
 
     this.menuTrackIndex = this.getPlaylistIndex("menu", this.selectedMenuTrackId);
@@ -1548,8 +2750,12 @@ const AudioManager = {
     return MUSIC_TRACKS.find((track) => track.id === trackId) || MUSIC_TRACKS[0];
   },
 
+  getMenuTrack(trackId) {
+    return MENU_TRACKS.find((track) => track.id === trackId) || this.getTrack(DEFAULT_MENU_TRACK_ID);
+  },
+
   getGameplayTrack(trackId) {
-    return this.getTrack(trackId);
+    return GAMEPLAY_TRACKS.find((track) => track.id === trackId) || this.getTrack(DEFAULT_GAMEPLAY_TRACK_ID);
   },
 
   getCurrentGameplayTrackId() {
@@ -1648,11 +2854,13 @@ const AudioManager = {
   getTrackTargetVolume(track) {
     if (track === "menu") {
       const trackId = this.menuMusic?._trackId || this.selectedMenuTrackId;
-      return this.getMusicScale() * this.getTrack(trackId).baseVolume;
+      const selectedTrack = this.getMenuTrack(trackId);
+      return Math.min(1, this.getMusicScale() * selectedTrack.baseVolume * (selectedTrack.gain || 1));
     }
 
     const trackId = this.gameplayMusic?._trackId || this.getCurrentGameplayTrackId();
-    return this.getMusicScale() * this.getGameplayTrack(trackId).baseVolume;
+    const selectedTrack = this.getGameplayTrack(trackId);
+    return Math.min(1, this.getMusicScale() * selectedTrack.baseVolume * (selectedTrack.gain || 1));
   },
 
   setGameplayPlaylist(trackIds) {
@@ -1821,7 +3029,7 @@ const AudioManager = {
   },
 
   changeMenuTrack(trackId) {
-    const track = this.getTrack(trackId);
+    const track = this.getMenuTrack(trackId);
     if (!track) {
       return;
     }
@@ -2061,7 +3269,7 @@ const SfxManager = {
     });
   },
 
-  play(name) {
+  play(name, volumeMultiplier = 1) {
     const soundName = SFX_ALIASES[name] || name;
     const sound = this.sounds[soundName];
     const volumeScale = this.getVolumeScale();
@@ -2071,7 +3279,7 @@ const SfxManager = {
     }
 
     const audio = sound.audio.cloneNode(true);
-    audio.volume = clamp(sound.baseVolume * volumeScale, 0, 1);
+    audio.volume = clamp(sound.baseVolume * volumeScale * volumeMultiplier, 0, 1);
     audio.currentTime = 0;
 
     const playPromise = audio.play();
@@ -2157,10 +3365,13 @@ const SfxManager = {
 
 function initGame() {
   applyActiveModeTheme();
+  loadBlockSprites();
   AudioManager.init();
   SfxManager.init();
   PlayerProfile.load();
   bindPlayerProfile();
+  bindShop();
+  startCoinRewardTimer();
   initMenuStars();
   bindEvents();
   updateStats();
@@ -2187,11 +3398,15 @@ function bindEvents() {
   buttons.controls.addEventListener("click", openControls);
   buttons.controlsBack.addEventListener("click", () => openSettings(settingsOpenedFrom));
   buttons.pause.addEventListener("click", pauseGame);
+  document.getElementById("towerContinueButton")?.addEventListener("click", () => chooseTowerStartLevel(PlayerProfile.towerProgress.maxUnlockedLevel));
+  document.getElementById("towerRestartProgressButton")?.addEventListener("click", () => chooseTowerStartLevel(1));
+  document.getElementById("towerResumeBackButton")?.addEventListener("click", closeTowerResumeDialog);
   if (buttons.restart) {
     buttons.restart.addEventListener("click", restartGame);
   }
 
   buttons.soundToggle.addEventListener("click", () => toggleSetting("soundEffects"));
+  buttons.opponentSoundsToggle?.addEventListener("click", () => toggleSetting("opponentSounds"));
   buttons.musicToggle.addEventListener("click", () => toggleSetting("music"));
   buttons.musicPicker.addEventListener("click", () => {
     openMusicPicker();
@@ -2259,7 +3474,13 @@ function bindEvents() {
     }
   });
   window.addEventListener("beforeunload", () => {
-    if (currentPiece && gameState !== GAME_STATES.gameOver) {
+    const canPersistCurrentMatch = [
+      GAME_STATES.playing,
+      GAME_STATES.lineClearing,
+      GAME_STATES.paused,
+      GAME_STATES.countdown
+    ].includes(gameState);
+    if (currentPiece && canPersistCurrentMatch) {
       saveGame();
     }
   });
@@ -2290,6 +3511,9 @@ function showScreen(state) {
   } else if (state === GAME_STATES.controls) {
     screens.controls.classList.remove("hidden");
     activeScreen = screens.controls;
+  } else if (state === GAME_STATES.online) {
+    screens.online.classList.remove("hidden");
+    activeScreen = screens.online;
   } else {
     screens.game.classList.remove("hidden");
   }
@@ -2317,6 +3541,15 @@ function resetScreenScroll(screenElement) {
 }
 
 function startGame() {
+  if (
+    selectedMode === "tower" &&
+    requestedTowerStartLevel === null &&
+    PlayerProfile.towerProgress.lastCompletedLevel > 0 &&
+    !window.VoxelOnline?.isMatchActive?.()
+  ) {
+    showTowerResumeDialog();
+    return;
+  }
   applyActiveModeTheme();
   closePlayerProfile();
   if (animationFrameId) {
@@ -2328,9 +3561,6 @@ function startGame() {
   clearSavedGame();
   resetGameData();
   createNextQueue();
-  spawnPiece();
-  gameState = GAME_STATES.playing;
-  startPlayTimer();
   showScreen(GAME_STATES.playing);
   hideOverlay();
   resetTiming();
@@ -2339,6 +3569,19 @@ function startGame() {
   drawUI();
   lastTime = performance.now();
   animationFrameId = requestAnimationFrame(update);
+  if (selectedMode === "tower") {
+    const startLevel = requestedTowerStartLevel || 1;
+    requestedTowerStartLevel = null;
+    startModeIntro(() => startTowerLevel(startLevel));
+    return;
+  }
+  spawnPiece();
+  startModeIntro(() => {
+    gameState = GAME_STATES.playing;
+    startPlayTimer();
+    resetTiming();
+    saveGame();
+  });
 }
 
 function initMenuStars() {
@@ -2377,6 +3620,7 @@ function restartGame() {
 
 function resetGameData() {
   clearTaskCompletedToasts();
+  clearAchievementToasts();
   board = createBoard();
   currentPiece = null;
   nextQueue = [];
@@ -2394,6 +3638,15 @@ function resetGameData() {
   relaxSavesRemaining = selectedMode === "relax" ? RELAX_MAX_SAVES : 0;
   relaxSavesUsed = 0;
   relaxLifeRecoveryActive = false;
+  currentTowerLevel = 1;
+  currentTowerLevelLines = 0;
+  towerLevelTargetLines = 3;
+  towerLevelCompleted = false;
+  clearTowerTransition();
+  isTowerIntroPlaying = false;
+  towerIntroFinishing = false;
+  towerIntroBlocks = [];
+  towerIntroElapsed = 0;
   bonusMessages = [];
   comboStreak = 0;
   backToBackTetris = false;
@@ -2406,6 +3659,7 @@ function resetGameData() {
   playTimeMs = 0;
   playTimerStartedAt = null;
   newHighScoreReached = false;
+  newRecordBonusShown = false;
   isGameResultSaved = false;
   lastGameXpGain = 0;
   lastGameCoinsGain = 0;
@@ -2413,6 +3667,7 @@ function resetGameData() {
   lastGameCompletedTasksCount = 0;
   lastGameTotalTasksCount = PlayerProfile.dailyTasks.length || 6;
   lastNewlyCompletedTasks = [];
+  lastGameAchievements = [];
   lastGameProfileBefore = null;
   lastGameProfileAfter = null;
   clearHeldKeys();
@@ -2423,6 +3678,9 @@ function resetGameData() {
 
 function pauseGame() {
   if (gameState !== GAME_STATES.playing && gameState !== GAME_STATES.countdown) {
+    return;
+  }
+  if (gameState === GAME_STATES.countdown && ui.overlay.dataset.state === "mode-start") {
     return;
   }
 
@@ -2578,10 +3836,13 @@ function goToMainMenu() {
 
   stopCountdown();
   stopPlayTimer();
+  clearTowerTransition();
   gameState = GAME_STATES.mainMenu;
   clearModePreviewTheme();
   clearHeldKeys();
   hideOverlay();
+  ui.towerLevelHeader?.classList.add("hidden");
+  ui.towerLevelOverlay?.classList.add("hidden");
   updateMenuUI();
   AudioManager.stopGameplayPlaylistAndReturnToMenu();
   showScreen(GAME_STATES.mainMenu);
@@ -2638,13 +3899,39 @@ function selectMode(mode) {
   }
 
   selectedMode = modeId;
+  requestedTowerStartLevel = null;
   highScore = loadHighScore(selectedMode);
   localStorage.setItem(STORAGE_KEYS.selectedMode, selectedMode);
   applyActiveModeTheme();
   updateModeCards();
-  showMenuMessage(selectedMode === "relax" ? "relaxModeSelected" : "classicModeSelected");
+  clearMenuMessage();
   updateMenuUI();
   goToMainMenu();
+}
+
+function startModeIntro(callback) {
+  if (isResumeCountdownActive) return;
+  clearResumeCountdown();
+  isResumeCountdownActive = true;
+  const currentToken = ++resumeCountdownToken;
+  gameState = GAME_STATES.countdown;
+  clearHeldKeys();
+  showScreen(GAME_STATES.countdown);
+  countdownSteps = ["3", "2", "1"];
+  countdownStepIndex = 0;
+
+  countdownSteps.forEach((step, index) => {
+    resumeCountdownTimeouts.push(window.setTimeout(() => {
+      if (currentToken !== resumeCountdownToken || !isResumeCountdownActive) return;
+      countdownStepIndex = index;
+      renderModeStartOverlay(step);
+    }, index * 720));
+  });
+
+  resumeCountdownTimeouts.push(window.setTimeout(() => {
+    if (currentToken !== resumeCountdownToken || !isResumeCountdownActive) return;
+    finishResumeCountdown(callback);
+  }, countdownSteps.length * 720));
 }
 
 function updateModeCards() {
@@ -2676,6 +3963,11 @@ function showExitMessage() {
 function showMenuMessage(messageKey) {
   menuMessageKey = messageKey;
   ui.menuMessage.textContent = getText(messageKey);
+}
+
+function clearMenuMessage() {
+  menuMessageKey = "";
+  ui.menuMessage.textContent = "";
 }
 
 function toggleSetting(name) {
@@ -2749,6 +4041,7 @@ function normalizeSettings(sourceSettings) {
   normalized.startLevel = Math.max(1, Math.floor(Number(normalized.startLevel) || DEFAULT_SETTINGS.startLevel));
   normalized.music = normalized.music !== false;
   normalized.soundEffects = normalized.soundEffects !== false;
+  normalized.opponentSounds = normalized.opponentSounds !== false;
   normalized.ghostPiece = normalized.ghostPiece !== false;
   normalized.showGrid = normalized.showGrid !== false;
 
@@ -2780,6 +4073,7 @@ function updateSettingsUI() {
   const displayedEffectsVolume = settings.soundEffects ? settings.effectsVolume : 0;
 
   updateToggleValue(ui.soundValue, settings.soundEffects);
+  updateToggleValue(ui.opponentSoundsValue, settings.opponentSounds);
   updateToggleValue(ui.musicValue, settings.music);
   ui.musicVolume.value = displayedMusicVolume;
   ui.musicVolume.disabled = !settings.music;
@@ -2847,7 +4141,7 @@ function renderMusicPicker() {
   buttons.musicPickerCancel.textContent = getText("cancel");
   buttons.musicPickerSave.textContent = getText("save");
 
-  ui.menuMusicPickerList.innerHTML = MUSIC_TRACKS.map((track) => {
+  ui.menuMusicPickerList.innerHTML = MENU_TRACKS.map((track) => {
     const isSelected = track.id === pendingMenuTrackId;
     return "<button class=\"music-track-option" + (isSelected ? " is-selected" : "") + "\" type=\"button\" data-track-id=\"" + track.id + "\">" +
       "<span class=\"music-track-name\">" + track.name + "</span>" +
@@ -2855,7 +4149,7 @@ function renderMusicPicker() {
     "</button>";
   }).join("");
 
-  ui.gameplayMusicPickerList.innerHTML = MUSIC_TRACKS.map((track) => {
+  ui.gameplayMusicPickerList.innerHTML = GAMEPLAY_TRACKS.map((track) => {
     const isSelected = track.id === pendingGameplayTrackId;
     return "<button class=\"music-track-option" + (isSelected ? " is-selected" : "") + "\" type=\"button\" data-track-id=\"" + track.id + "\">" +
       "<span class=\"music-track-name\">" + track.name + "</span>" +
@@ -2965,18 +4259,19 @@ function updateAudioSettings(smooth = false) {
   }
 }
 
-function playSound(name) {
+function playSound(name, options = {}) {
   if (!settings.soundEffects) {
     return;
   }
 
-  const volume = (settings.masterVolume / 100) * (settings.effectsVolume / 100);
+  const volumeScale = typeof options === "number" ? options : Number(options.volume ?? 1);
+  const volume = (settings.masterVolume / 100) * (settings.effectsVolume / 100) * clamp(volumeScale, 0, 1);
   if (volume <= 0) {
     return;
   }
 
   audioState.lastSound = { name, volume };
-  SfxManager.play(name);
+  SfxManager.play(name, clamp(volumeScale, 0, 1));
 }
 
 function playMusic() {
@@ -3000,22 +4295,18 @@ function setEffectsVolume(value, smooth = false) {
 }
 
 function updateMenuUI() {
-  if (ui.selectedModeLabel && ui.selectedModeValue) {
-    ui.selectedModeLabel.firstChild.nodeValue = getText("selectedMode") + ": ";
-    ui.selectedModeValue.textContent = getSelectedModeText();
-  } else if (ui.selectedModeLabel) {
-    ui.selectedModeLabel.textContent = getText("selectedMode") + ": " + getSelectedModeText();
+  const menuMode = getMenuModePresentation();
+  if (ui.selectedModeValue) ui.selectedModeValue.textContent = getSelectedModeText();
+  if (ui.selectedModeEyebrow) ui.selectedModeEyebrow.textContent = getText("selectedMode");
+  if (ui.selectedModeRecordLabel) ui.selectedModeRecordLabel.textContent = getText("highScore");
+  if (ui.selectedModeDescription) {
+    ui.selectedModeDescription.textContent = menuMode.description[currentLanguage] || menuMode.description.ru;
   }
+  if (ui.selectedModeIcon) ui.selectedModeIcon.src = menuMode.icon;
+  if (ui.selectedModeLabel) ui.selectedModeLabel.dataset.mode = normalizeMode(selectedMode);
 
-  const inlineHighScoreLine = document.querySelector("#mainMenuScreen .high-score-line");
-  if (inlineHighScoreLine && inlineHighScoreLine.firstChild) {
-    inlineHighScoreLine.firstChild.nodeValue = getText("highScore") + ": ";
-  }
   if (ui.menuHighScore) {
     ui.menuHighScore.textContent = highScore;
-    if (ui.menuHighScore.parentElement && ui.menuHighScore.parentElement.firstChild) {
-      ui.menuHighScore.parentElement.firstChild.nodeValue = getText("highScore") + ": ";
-    }
   }
   document.querySelectorAll(".menu-high-score-readout").forEach((element) => {
     element.textContent = highScore;
@@ -3072,7 +4363,7 @@ function loadLanguage() {
 
 function getText(key) {
   const languagePack = translations[currentLanguage] || translations.ru;
-  return languagePack[key] || translations.en[key] || key;
+  return languagePack[key] || translations.ru[key] || translations.en[key] || key;
 }
 
 function getSelectedModeText() {
@@ -3128,6 +4419,22 @@ function setIdText(id, text) {
 
 function updateTexts() {
   document.documentElement.lang = currentLanguage;
+  setText("#onlineButton .menu-button-label", getText("onlineDuel"));
+  setText("#onlineScreen h2", getText("onlineDuel"));
+  setText(".online-topbar-center > strong", getText("onlineDuel"));
+  setIdText("createOnlineRoomButton", getText("createRoom"));
+  setIdText("joinOnlineRoomButton", getText("joinRoom"));
+  setIdText("onlineExitMatchButton", getText("exit"));
+  setIdText("onlineResultTitle", getText("duelFinished"));
+  setIdText("onlineBackButton", getText("back"));
+  setText("#onlineLocalPlayerHeader > span:first-child > b", getText("you"));
+  setHudLabelText(".online-local-next-panel .label", getText("next"));
+  document.querySelectorAll(".online-player-header").forEach(header => {
+    header.querySelectorAll("small").forEach((label, i) => label.textContent = getText(["score", "lines", "level"][i]));
+  });
+  document.querySelectorAll(".online-opponent-tools .online-preview-title").forEach((label, i) => {
+    label.textContent = getText(["hold", "next", "bonuses"][i]);
+  });
 
   setMenuButtonText(buttons.startGame, getText("startGame"));
   setMenuButtonText(buttons.continueGame, getText("continueGame"));
@@ -3147,6 +4454,7 @@ function updateTexts() {
   setText("#gameScreen .eyebrow .eyebrow-text", getText("selectedMode"));
 
   setText("#soundToggle .settings-label", getText("soundEffects"));
+  setText("#opponentSoundsToggle .settings-label", getText("opponentSounds"));
   setText("#musicToggle .settings-label", getText("music"));
   setIdText("musicVolumeLabel", getText("musicVolume"));
   if (ui.musicPickerSettingsLabel) {
@@ -3182,8 +4490,8 @@ function updateTexts() {
   const modeData = [
     ["classicMode", "modeDescriptionClassic"],
     ["relaxMode", "modeDescriptionRelax"],
+    ["towerMode", "modeDescriptionTower"],
     ["speedMode", "modeDescriptionSpeed", "comingSoon"],
-    ["survivalMode", "modeDescriptionSurvival", "comingSoon"],
     ["challengeMode", "modeDescriptionChallenge", "comingSoon"],
     ["timeAttackMode", "modeDescriptionTimeAttack", "comingSoon"],
     ["hardcoreMode", "modeDescriptionHardcore", "comingSoon"]
@@ -3262,6 +4570,312 @@ function updateTexts() {
   }
 }
 
+function getTowerLevelConfig(level) {
+  const safeLevel = Math.max(1, Math.floor(Number(level) || 1));
+  const earlyRows = 3 + safeLevel;
+  const laterRows = 8 + Math.floor((safeLevel - 5) / 2);
+  return {
+    rows: Math.min(safeLevel <= 5 ? earlyRows : laterRows, 12),
+    fillChance: Math.min(0.42 + safeLevel * 0.025, 0.76),
+    gaps: Math.max(14 - Math.floor(safeLevel / 2), 5),
+    targetLines: Math.min(2 + safeLevel, 14),
+    fallAnimationSpeed: Math.max(32, 90 - safeLevel * 3),
+    gameSpeedMultiplier: Math.min(1 + safeLevel * 0.025, 1.40)
+  };
+}
+
+const TOWER_BLOCK_VARIANTS = ["gold", "amber", "bronze", "darkGold", "blackGold"];
+
+const TOWER_BLOCK_PALETTES = {
+  gold: { light: "#fff4a3", main: "#f6c945", mid: "#c58a14", dark: "#5c3a08", edge: "#ffe37a", glow: "rgba(246, 201, 69, 0.62)" },
+  amber: { light: "#ffd97a", main: "#e8a51c", mid: "#a9630b", dark: "#452706", edge: "#ffc857", glow: "rgba(232, 165, 28, 0.55)" },
+  bronze: { light: "#e5b979", main: "#b87832", mid: "#78451e", dark: "#302016", edge: "#d39b55", glow: "rgba(184, 120, 50, 0.46)" },
+  darkGold: { light: "#c8a64d", main: "#8f6b18", mid: "#59400e", dark: "#201b10", edge: "#b99535", glow: "rgba(143, 107, 24, 0.42)" },
+  blackGold: { light: "#8f7a3a", main: "#3a3422", mid: "#201e18", dark: "#090b0f", edge: "#9f8337", glow: "rgba(159, 131, 55, 0.32)" }
+};
+
+function getRandomTowerBlockVariant(random = Math.random) {
+  return TOWER_BLOCK_VARIANTS[Math.floor(random() * TOWER_BLOCK_VARIANTS.length)];
+}
+
+function createTowerBlock(random = Math.random) {
+  return {
+    type: "tower",
+    material: "gold_black",
+    variant: getRandomTowerBlockVariant(random)
+  };
+}
+
+function normalizeTowerBlock(block, random = Math.random) {
+  if (block && typeof block === "object" && block.type === "tower") {
+    return {
+      type: "tower",
+      material: "gold_black",
+      variant: TOWER_BLOCK_VARIANTS.includes(block.variant)
+        ? block.variant
+        : "darkGold"
+    };
+  }
+  return createTowerBlock(random);
+}
+
+function generateTowerBoardForLevel(level, random = Math.random) {
+  const towerBoard = createBoard();
+  const config = getTowerLevelConfig(level);
+  const startY = ROWS - config.rows;
+
+  for (let y = startY; y < ROWS; y += 1) {
+    const relativeY = y - startY;
+    let chance = config.fillChance;
+    if (relativeY < 2) chance -= 0.08;
+    if (relativeY >= config.rows - 2) chance += 0.07;
+
+    for (let x = 0; x < COLS; x += 1) {
+      if (random() < chance) {
+        towerBoard[y][x] = createTowerBlock(random);
+      }
+    }
+
+    const minimumOpenCells = level <= 3 ? 3 : 2;
+    let openCells = towerBoard[y].filter((cell) => !cell).length;
+    while (openCells < minimumOpenCells) {
+      const x = Math.floor(random() * COLS);
+      if (towerBoard[y][x]) {
+        towerBoard[y][x] = null;
+        openCells += 1;
+      }
+    }
+  }
+
+  let emptyCells = towerBoard.slice(startY).flat().filter((cell) => !cell).length;
+  while (emptyCells < config.gaps) {
+    const y = startY + Math.floor(random() * config.rows);
+    const x = Math.floor(random() * COLS);
+    if (towerBoard[y][x]) {
+      towerBoard[y][x] = null;
+      emptyCells += 1;
+    }
+  }
+
+  for (let y = 0; y < Math.min(4, ROWS); y += 1) {
+    towerBoard[y].fill(null);
+  }
+  return towerBoard;
+}
+
+function generateTowerStartBoard(target, height = 4, random = Math.random) {
+  const generated = generateTowerBoardForLevel(Math.max(1, height - 3), random);
+  generated.forEach((row, y) => { target[y] = row.slice(); });
+  return target;
+}
+
+function updateTowerLevelUI() {
+  const visible = selectedMode === "tower" && !window.VoxelOnline?.isMatchActive?.();
+  ui.towerLevelHeader?.classList.toggle("hidden", !visible);
+  if (!visible) return;
+  if (ui.towerLevelValue) ui.towerLevelValue.textContent = "УРОВЕНЬ " + currentTowerLevel;
+  if (ui.towerProgressText) ui.towerProgressText.textContent = currentTowerLevelLines + " / " + towerLevelTargetLines;
+}
+
+function showTowerLevelOverlay(level) {
+  if (!ui.towerLevelOverlay) return;
+  ui.towerLevelOverlay.classList.remove("hidden", "fade-out", "is-complete");
+  ui.towerCompleteReward?.classList.add("hidden");
+  if (ui.towerOverlayTitle) ui.towerOverlayTitle.textContent = "УРОВЕНЬ " + level;
+  if (ui.towerOverlaySubtitle) ui.towerOverlaySubtitle.textContent = "Башня формируется...";
+}
+
+function hideTowerLevelOverlay() {
+  if (!ui.towerLevelOverlay) return;
+  ui.towerLevelOverlay.classList.add("fade-out");
+  window.setTimeout(() => {
+    ui.towerLevelOverlay.classList.add("hidden");
+    ui.towerLevelOverlay.classList.remove("fade-out", "is-complete");
+  }, 350);
+}
+
+function startTowerLevel(level) {
+  const safeLevel = Math.max(1, Math.floor(Number(level) || 1));
+  clearTowerTransitionTimeout();
+  stopPlayTimer();
+  clearHeldKeys();
+  currentTowerLevel = safeLevel;
+  currentTowerLevelLines = 0;
+  towerLevelTargetLines = getTowerLevelConfig(safeLevel).targetLines;
+  towerLevelCompleted = false;
+  towerTransitionInProgress = true;
+  isTowerIntroPlaying = true;
+  towerIntroFinishing = false;
+  towerIntroElapsed = 0;
+  board = createBoard();
+  currentPiece = null;
+  holdPieceType = null;
+  canHold = true;
+  level = safeLevel;
+  gameState = GAME_STATES.towerIntro;
+  updateTowerLevelUI();
+  updateStats();
+  drawHoldPiece();
+  showTowerLevelOverlay(safeLevel);
+
+  const config = getTowerLevelConfig(safeLevel);
+  const targetBoard = generateTowerBoardForLevel(safeLevel);
+  towerIntroBlocks = [];
+  targetBoard.forEach((row, y) => row.forEach((color, x) => {
+    if (!color) return;
+    towerIntroBlocks.push({
+      x,
+      targetY: y,
+      startY: -2 - Math.random() * 7,
+      currentY: -2,
+      color,
+      delay: Math.random() * 360,
+      duration: config.fallAnimationSpeed * (5.2 + Math.random() * 1.3),
+      settled: false
+    });
+  }));
+  towerIntroBlocks.sort((left, right) => right.targetY - left.targetY);
+  drawUI();
+}
+
+function updateTowerIntro(deltaTime) {
+  if (!isTowerIntroPlaying || towerIntroFinishing) return;
+  towerIntroElapsed += deltaTime;
+  let finished = true;
+  towerIntroBlocks.forEach((item) => {
+    if (item.settled) return;
+    const activeTime = towerIntroElapsed - item.delay;
+    if (activeTime < 0) {
+      finished = false;
+      return;
+    }
+    const progress = clamp(activeTime / item.duration, 0, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    item.currentY = item.startY + (item.targetY - item.startY) * eased;
+    if (progress < 1) {
+      finished = false;
+      return;
+    }
+    item.settled = true;
+    item.currentY = item.targetY;
+    board[item.targetY][item.x] = normalizeTowerBlock(item.color);
+  });
+  if (finished) finishTowerIntro();
+}
+
+function finishTowerIntro() {
+  if (towerIntroFinishing) return;
+  towerIntroFinishing = true;
+  hideTowerLevelOverlay();
+  window.setTimeout(() => {
+    towerIntroBlocks = [];
+    isTowerIntroPlaying = false;
+    towerIntroFinishing = false;
+    towerTransitionInProgress = false;
+    gameState = GAME_STATES.playing;
+    spawnPiece();
+    if (gameState === GAME_STATES.playing) {
+      startPlayTimer();
+      resetTiming();
+      saveGame();
+    }
+  }, 350);
+}
+
+function drawTowerIntroBlocks(renderContext = ctx) {
+  if (!isTowerIntroPlaying) return;
+  towerIntroBlocks.forEach((item) => {
+    if (item.settled || towerIntroElapsed < item.delay) return;
+    const block = normalizeTowerBlock(item.color);
+    drawBlockPixels(renderContext, item.x * BLOCK_SIZE, item.currentY * BLOCK_SIZE, BLOCK_SIZE, block, 1, {
+      variant: "settled",
+      mode: "tower",
+      towerVariant: block.variant
+    });
+  });
+}
+
+function updateTowerProgress(cleared) {
+  if (selectedMode !== "tower" || isTowerIntroPlaying || towerLevelCompleted) return;
+  currentTowerLevelLines += cleared;
+  updateTowerLevelUI();
+  if (currentTowerLevelLines >= towerLevelTargetLines) completeTowerLevel();
+}
+
+function completeTowerLevel() {
+  if (towerLevelCompleted || towerTransitionInProgress) return;
+  towerLevelCompleted = true;
+  towerTransitionInProgress = true;
+  stopPlayTimer();
+  clearHeldKeys();
+  currentPiece = null;
+  gameState = GAME_STATES.towerComplete;
+  const completedLevel = currentTowerLevel;
+  const xpReward = 50;
+  const coinReward = 10;
+  PlayerProfile.towerProgress.lastCompletedLevel = Math.max(PlayerProfile.towerProgress.lastCompletedLevel, completedLevel);
+  PlayerProfile.towerProgress.maxUnlockedLevel = Math.max(PlayerProfile.towerProgress.maxUnlockedLevel, completedLevel + 1);
+  PlayerProfile.towerProgress.bestLevel = Math.max(PlayerProfile.towerProgress.bestLevel, completedLevel);
+  PlayerProfile.towerProgress.totalCompleted += 1;
+  PlayerProfile.coins += coinReward;
+  const unlockedAchievements = PlayerProfile.evaluateAchievements?.() || [];
+  PlayerProfile.save();
+  PlayerProfile.addXp(xpReward);
+  if (typeof showAchievementToasts === "function") {
+    showAchievementToasts(unlockedAchievements);
+  }
+  clearSavedGame();
+
+  ui.towerLevelOverlay?.classList.remove("hidden", "fade-out");
+  ui.towerLevelOverlay?.classList.add("is-complete");
+  if (ui.towerOverlayTitle) ui.towerOverlayTitle.textContent = "УРОВЕНЬ ПРОЙДЕН";
+  if (ui.towerOverlaySubtitle) ui.towerOverlaySubtitle.textContent = "Башня разобрана · Уровень " + completedLevel + " завершён";
+  if (ui.towerCompleteReward) {
+    ui.towerCompleteReward.innerHTML = "Награда:<br><strong>+" + xpReward + " XP</strong><br><strong>+" + coinReward + " монет</strong><small>Переход на следующий уровень...</small>";
+    ui.towerCompleteReward.classList.remove("hidden");
+  }
+  towerTransitionTimeoutId = window.setTimeout(() => {
+    towerTransitionTimeoutId = null;
+    if (selectedMode !== "tower" || gameState !== GAME_STATES.towerComplete) return;
+    startTowerLevel(completedLevel + 1);
+  }, 1600);
+}
+
+function clearTowerTransitionTimeout() {
+  if (towerTransitionTimeoutId !== null) {
+    window.clearTimeout(towerTransitionTimeoutId);
+    towerTransitionTimeoutId = null;
+  }
+}
+
+function clearTowerTransition() {
+  clearTowerTransitionTimeout();
+  towerTransitionInProgress = false;
+}
+
+function showTowerResumeDialog() {
+  if (!ui.towerResumeOverlay) return;
+  const progress = PlayerProfile.towerProgress;
+  if (ui.towerResumeProgress) {
+    ui.towerResumeProgress.textContent = "Пройдено уровней: " + progress.lastCompletedLevel;
+  }
+  const continueButton = document.getElementById("towerContinueButton");
+  if (continueButton) continueButton.textContent = "Продолжить с уровня " + progress.maxUnlockedLevel;
+  ui.towerResumeOverlay.classList.remove("hidden");
+  ui.towerResumeOverlay.setAttribute("aria-hidden", "false");
+}
+
+function closeTowerResumeDialog() {
+  ui.towerResumeOverlay?.classList.add("hidden");
+  ui.towerResumeOverlay?.setAttribute("aria-hidden", "true");
+}
+
+function chooseTowerStartLevel(levelToStart) {
+  requestedTowerStartLevel = Math.max(1, Math.floor(Number(levelToStart) || 1));
+  closeTowerResumeDialog();
+  startGame();
+}
+
 function createBoard() {
   return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
 }
@@ -3289,13 +4903,35 @@ function takePieceType() {
 
 function createPiece(type) {
   const matrix = cloneMatrix(TETROMINOES[type]);
-  return {
+  return assignTowerVariantsToPiece({
     type,
     matrix,
     color: COLORS[type],
     x: Math.floor((COLS - matrix[0].length) / 2),
     y: 0
-  };
+  });
+}
+
+function assignTowerVariantsToPiece(piece) {
+  if (!piece || selectedMode !== "tower") return piece;
+  piece.towerVariants = piece.matrix.map((row) => row.map((cell) => (
+    cell ? getRandomTowerBlockVariant() : null
+  )));
+  return piece;
+}
+
+function getStableTowerPreviewVariant(pieceType, row, column) {
+  const text = String(pieceType || "tower") + "-" + row + "-" + column;
+  let hash = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
+  }
+  return TOWER_BLOCK_VARIANTS[hash % TOWER_BLOCK_VARIANTS.length];
+}
+
+function getTowerVariantForPieceBlock(piece, row, column) {
+  return piece?.towerVariants?.[row]?.[column]
+    || getStableTowerPreviewVariant(piece?.type, row, column);
 }
 
 function restorePiece(savedPiece) {
@@ -3303,13 +4939,17 @@ function restorePiece(savedPiece) {
     return null;
   }
 
-  return {
+  const piece = {
     type: savedPiece.type,
     matrix: cloneMatrix(savedPiece.matrix || TETROMINOES[savedPiece.type]),
     color: COLORS[savedPiece.type],
     x: savedPiece.x,
-    y: savedPiece.y
+    y: savedPiece.y,
+    towerVariants: Array.isArray(savedPiece.towerVariants)
+      ? savedPiece.towerVariants.map((row) => Array.isArray(row) ? row.slice() : [])
+      : null
   };
+  return piece.towerVariants || selectedMode !== "tower" ? piece : assignTowerVariantsToPiece(piece);
 }
 
 function createNextQueue() {
@@ -3415,6 +5055,9 @@ function rotatePiece() {
   for (const offset of wallKickOffsets) {
     if (!checkCollision(currentPiece, offset, 0, rotated)) {
       currentPiece.matrix = rotated;
+      if (Array.isArray(currentPiece.towerVariants)) {
+        currentPiece.towerVariants = rotateMatrix(currentPiece.towerVariants);
+      }
       currentPiece.x += offset;
       drawUI();
       return;
@@ -3447,7 +5090,7 @@ function hardDrop() {
   lockPiece();
 }
 
-function createHardDropTrail(piece, endY) {
+function createHardDropTrail(piece, endY, gameInstance = null) {
   const cells = [];
   piece.matrix.forEach((row, y) => {
     row.forEach((cell, x) => {
@@ -3457,13 +5100,19 @@ function createHardDropTrail(piece, endY) {
     });
   });
 
-  const settings = getDropTrailSettings();
-  hardDropTrail = {
+  const settings = getDropTrailSettings(gameInstance?.mode || selectedMode);
+  const trail = {
     elapsed: 0,
+    startedAt: performance.now(),
     duration: settings.duration,
     settings,
     cells
   };
+  if (gameInstance) {
+    gameInstance.hardDropTrail = trail;
+    return trail;
+  }
+  hardDropTrail = trail;
 }
 
 function updateHardDropTrail(deltaTime) {
@@ -3518,7 +5167,13 @@ function lockPiece() {
       const boardY = currentPiece.y + y;
 
       if (boardY >= 0) {
-        board[boardY][boardX] = currentPiece.color;
+        board[boardY][boardX] = selectedMode === "tower"
+          ? {
+              type: "tower",
+              material: "gold_black",
+              variant: getTowerVariantForPieceBlock(currentPiece, y, x)
+            }
+          : currentPiece.color;
       }
     });
   });
@@ -3607,6 +5262,10 @@ function finishLineClearAnimation() {
 
   if (cleared > 0 && animation.awardRewards) {
     applyLineClearRewards(cleared);
+  }
+
+  if (selectedMode === "tower" && towerLevelCompleted) {
+    return;
   }
 
   gameState = GAME_STATES.playing;
@@ -3727,6 +5386,8 @@ function updateDustParticles(deltaTime) {
 function applyLineClearRewards(cleared) {
   const rewardMessages = [];
   const lineScore = LINE_POINTS[cleared] * level;
+  const previousLevel = level;
+  let beatRecord = false;
   let bonusScore = 0;
 
   comboStreak += 1;
@@ -3734,15 +5395,10 @@ function applyLineClearRewards(cleared) {
   lines += cleared;
   score += lineScore;
 
-  if (cleared === 1) {
-    rewardMessages.push(createBonusMessage("LINE CLEAR", lineScore, "line"));
-  } else if (cleared === 2) {
-    rewardMessages.push(createBonusMessage("DOUBLE", lineScore, "double"));
-  } else if (cleared === 3) {
-    rewardMessages.push(createBonusMessage("TRIPLE", lineScore, "triple"));
-  } else if (cleared === 4) {
+  rewardMessages.push(createBonusMessage(null, lineScore, getLineClearBonusType(cleared)));
+
+  if (cleared === 4) {
     tetrisCount += 1;
-    rewardMessages.push(createBonusMessage("TETRIS!", lineScore, "tetris"));
 
     if (backToBackTetris) {
       const backToBackScore = BACK_TO_BACK_BONUS_POINTS * level;
@@ -3763,35 +5419,66 @@ function applyLineClearRewards(cleared) {
     }
     const comboScore = comboStreak * COMBO_BONUS_POINTS * level;
     bonusScore += comboScore;
-    rewardMessages.push(createBonusMessage("COMBO", comboScore, "combo", comboStreak));
+    rewardMessages.push(createBonusMessage(null, comboScore, getComboBonusType(comboStreak), comboStreak));
   }
 
   if (isPerfectClear()) {
     perfectClearCount += 1;
     const perfectClearScore = PERFECT_CLEAR_BONUS_POINTS * level;
     bonusScore += perfectClearScore;
-    rewardMessages.push(createBonusMessage("PERFECT CLEAR!", perfectClearScore, "perfectClear"));
+    rewardMessages.push(createBonusMessage(null, perfectClearScore, "perfectClear"));
   }
 
   score += bonusScore;
+  beatRecord = score > highScore;
   updateLevel();
 
+  if (level > previousLevel) {
+    rewardMessages.push(createBonusMessage(null, 0, "levelUp", 0, "LEVEL " + level));
+  }
+
+  if (beatRecord && !newRecordBonusShown) {
+    newRecordBonusShown = true;
+    newHighScoreReached = true;
+    rewardMessages.push(createBonusMessage(null, 0, "newRecord", 0, "BEST SCORE"));
+  }
+
   updateScore();
+  updateTowerProgress(cleared);
 
   addBonusMessages(rewardMessages);
 }
 
-function createBonusMessage(title, points = 0, type = null, combo = 0) {
+function getLineClearBonusType(linesCleared) {
+  if (linesCleared >= 4) return "tetris";
+  if (linesCleared === 3) return "tripleLine";
+  if (linesCleared === 2) return "doubleLine";
+  return "lineClear";
+}
+
+function getComboBonusType(comboCount) {
+  if (comboCount >= 8) return "comboLegendary";
+  if (comboCount >= 5) return "comboBig";
+  if (comboCount >= 3) return "comboMedium";
+  return "comboSmall";
+}
+
+function isComboBonusType(type) {
+  return type === "combo" || String(type || "").startsWith("combo");
+}
+
+function createBonusMessage(title, points = 0, type = null, combo = 0, valueText = "") {
   const visualType = type || getBonusTypeFromTitle(title);
   const comboValue = combo || getComboLevelFromTitle(title);
   const visual = getBonusVisualStyle(visualType, comboValue);
 
   return {
-    title,
+    title: title || visual.label,
     points,
     type: visualType,
     combo: comboValue,
-    comboText: visualType === "combo" && comboValue > 0 ? "x" + comboValue : "",
+    comboText: isComboBonusType(visualType) && comboValue > 0 ? "x" + comboValue : "",
+    valueText,
     className: visual.className,
     color: visual.color,
     glow: visual.glow,
@@ -3805,10 +5492,10 @@ function addBonusMessages(messages) {
     return;
   }
 
-  bonusMessages = messages
+  const incoming = messages
     .map(normalizeBonusMessage)
-    .sort((a, b) => getBonusMessagePriority(b) - getBonusMessagePriority(a))
-    .slice(0, MAX_BONUS_MESSAGES);
+    .sort((a, b) => getBonusMessagePriority(b) - getBonusMessagePriority(a));
+  bonusMessages = incoming.concat(bonusMessages).slice(0, MAX_BONUS_MESSAGES);
   renderBonusPanel();
 }
 
@@ -3818,11 +5505,12 @@ function normalizeBonusMessage(message) {
   const visual = getBonusVisualStyle(type, combo);
 
   return {
-    title: type === "combo" ? "COMBO" : message.title,
+    title: message.title || visual.label,
     points: message.points || 0,
     type,
     combo,
-    comboText: message.comboText || (type === "combo" && combo > 0 ? "x" + combo : ""),
+    comboText: message.comboText || (isComboBonusType(type) && combo > 0 ? "x" + combo : ""),
+    valueText: message.valueText || "",
     className: message.className || visual.className,
     color: message.color || visual.color,
     glow: message.glow || visual.glow,
@@ -3834,11 +5522,20 @@ function normalizeBonusMessage(message) {
 function getBonusMessagePriority(message) {
   const priorities = {
     perfectClear: 100,
+    comboLegendary: 98,
+    newRecord: 96,
     tetris: 90,
-    combo: 80,
+    comboBig: 88,
+    comboMedium: 78,
+    levelUp: 76,
+    comboSmall: 68,
+    combo: 68,
     backToBack: 70,
+    tripleLine: 55,
     triple: 55,
+    doubleLine: 45,
     double: 45,
+    lineClear: 35,
     line: 35
   };
 
@@ -3882,7 +5579,7 @@ function renderBonusPanel() {
   bonusMessages.slice(0, MAX_BONUS_MESSAGES).forEach((message) => {
     const item = document.createElement("div");
     const classNames = ["bonus-message", message.className];
-    if (message.type === "combo") {
+    if (isComboBonusType(message.type)) {
       classNames.push("combo-message");
     }
 
@@ -3895,9 +5592,9 @@ function renderBonusPanel() {
 
     const title = document.createElement("span");
     title.className = "bonus-title";
-    title.textContent = message.type === "combo" ? "COMBO" : message.title;
+    title.textContent = message.title;
 
-    if (message.type === "combo") {
+    if (isComboBonusType(message.type)) {
       const comboNumber = document.createElement("span");
       comboNumber.className = "combo-number";
       comboNumber.textContent = message.comboText || "x" + (message.combo || 2);
@@ -3908,7 +5605,7 @@ function renderBonusPanel() {
 
     const points = document.createElement("span");
     points.className = "bonus-points";
-    points.textContent = message.points > 0 ? "+" + message.points : "";
+    points.textContent = message.valueText || (message.points > 0 ? "+" + message.points : "");
     item.appendChild(points);
 
     ui.bonusList.appendChild(item);
@@ -4035,91 +5732,14 @@ function getComboLevelFromTitle(title) {
 
 function getBonusVisualStyle(type, combo = 0) {
   if (type === "combo") {
-    return getComboVisualStyle(combo);
+    return BONUS_EVENT_TYPES[getComboBonusType(combo)];
   }
-
-  const styles = {
-    line: {
-      className: "bonus-line",
-      color: "#67e8f9",
-      glow: "rgba(103, 232, 249, 0.65)"
-    },
-    double: {
-      className: "bonus-double",
-      color: "#60a5fa",
-      glow: "rgba(96, 165, 250, 0.65)"
-    },
-    triple: {
-      className: "bonus-triple",
-      color: "#22c55e",
-      glow: "rgba(34, 197, 94, 0.65)"
-    },
-    tetris: {
-      className: "bonus-tetris",
-      color: "#facc15",
-      glow: "rgba(250, 204, 21, 0.75)"
-    },
-    backToBack: {
-      className: "bonus-back-to-back",
-      color: "#a855f7",
-      glow: "rgba(168, 85, 247, 0.75)"
-    },
-    perfectClear: {
-      className: "bonus-perfect-clear",
-      color: "#ff4fd8",
-      glow: "rgba(255, 79, 216, 0.8)"
-    }
-  };
-
-  return styles[type] || styles.line;
+  const aliases = { line: "lineClear", double: "doubleLine", triple: "tripleLine" };
+  return BONUS_EVENT_TYPES[aliases[type] || type] || BONUS_EVENT_TYPES.lineClear;
 }
 
 function getComboVisualStyle(combo) {
-  if (combo >= 8) {
-    return {
-      className: "combo-legendary",
-      color: "#ff4fd8",
-      glow: "rgba(255, 79, 216, 0.85)"
-    };
-  }
-
-  if (combo >= 6) {
-    return {
-      className: "combo-epic",
-      color: "#a855f7",
-      glow: "rgba(168, 85, 247, 0.8)"
-    };
-  }
-
-  if (combo >= 5) {
-    return {
-      className: "combo-orange",
-      color: "#fb923c",
-      glow: "rgba(251, 146, 60, 0.8)"
-    };
-  }
-
-  if (combo >= 4) {
-    return {
-      className: "combo-gold",
-      color: "#facc15",
-      glow: "rgba(250, 204, 21, 0.8)"
-    };
-  }
-
-  if (combo >= 3) {
-    return {
-      className: "combo-green",
-      color: "#22c55e",
-      glow: "rgba(34, 197, 94, 0.75)"
-    };
-  }
-
-  return {
-    className: "combo-cyan",
-    color: "#67e8f9",
-    glow: "rgba(103, 232, 249, 0.75)"
-  };
+  return BONUS_EVENT_TYPES[getComboBonusType(combo)];
 }
 
 function getBonusMessageOpacity(message) {
@@ -4145,6 +5765,10 @@ function updateScore() {
 }
 
 function updateLevel() {
+  if (selectedMode === "tower") {
+    level = currentTowerLevel;
+    return;
+  }
   const linesPerLevel = selectedMode === "relax" ? 20 : 10;
   level = Math.floor(lines / linesPerLevel) + 1;
 }
@@ -4156,6 +5780,11 @@ function updateHighScore() {
     saveModeBestScores();
     if (selectedMode === "classic") {
       localStorage.setItem(STORAGE_KEYS.highScore, String(highScore));
+    }
+    if (!newRecordBonusShown && score > 0 && (gameState === GAME_STATES.playing || gameState === GAME_STATES.lineClearing)) {
+      newRecordBonusShown = true;
+      newHighScoreReached = true;
+      addBonusMessages([createBonusMessage(null, 0, "newRecord", 0, "BEST SCORE")]);
     }
   }
 }
@@ -4172,7 +5801,8 @@ function loadModeBestScores() {
   const legacyClassicScore = profileNumber(localStorage.getItem(STORAGE_KEYS.highScore));
   const scores = {
     classic: Math.max(profileNumber(savedScores.classic), legacyClassicScore),
-    relax: profileNumber(savedScores.relax)
+    relax: profileNumber(savedScores.relax),
+    tower: profileNumber(savedScores.tower ?? savedScores.survival)
   };
   localStorage.setItem(STORAGE_KEYS.bestScores, JSON.stringify(scores));
   return scores;
@@ -4181,7 +5811,8 @@ function loadModeBestScores() {
 function saveModeBestScores() {
   localStorage.setItem(STORAGE_KEYS.bestScores, JSON.stringify({
     classic: profileNumber(modeBestScores.classic),
-    relax: profileNumber(modeBestScores.relax)
+    relax: profileNumber(modeBestScores.relax),
+    tower: profileNumber(modeBestScores.tower)
   }));
 }
 
@@ -4238,6 +5869,7 @@ function updateStats() {
     element.textContent = highScore;
   });
   updateRelaxSaveIndicator();
+  updateTowerLevelUI();
 }
 
 function updateRelaxLivesUI(lives, maxLives = RELAX_MAX_SAVES) {
@@ -4258,6 +5890,21 @@ function updateRelaxLivesUI(lives, maxLives = RELAX_MAX_SAVES) {
 
   ui.relaxLivesHearts.replaceChildren(hearts);
   ui.relaxLivesCount.textContent = safeLives + " / " + safeMaxLives;
+  if (ui.mobileRelaxLivesHearts && ui.mobileRelaxLivesCount) {
+    ui.mobileRelaxLivesHearts.replaceChildren(
+      ...Array.from(ui.relaxLivesHearts.children, heart => heart.cloneNode(true))
+    );
+    ui.mobileRelaxLivesCount.textContent = ui.relaxLivesCount.textContent;
+  }
+  const duelHearts = document.getElementById("playerRelaxLivesHearts");
+  const duelCount = document.getElementById("playerRelaxLivesCount");
+  if (duelHearts && duelCount) {
+    duelHearts.replaceChildren(...Array.from(ui.relaxLivesHearts.children, heart => heart.cloneNode(true)));
+    duelCount.textContent = ui.relaxLivesCount.textContent;
+  }
+  document.querySelectorAll(".online-lives-title").forEach(label => {
+    label.textContent = getText("relaxSaves");
+  });
 }
 
 function updateRelaxSaveIndicator() {
@@ -4267,6 +5914,10 @@ function updateRelaxSaveIndicator() {
 
   const isRelax = selectedMode === "relax";
   ui.relaxSaveIndicator.classList.toggle("hidden", !isRelax);
+  if (ui.mobileRelaxSaveIndicator) {
+    ui.mobileRelaxSaveIndicator.classList.toggle("hidden", !isRelax);
+    ui.mobileRelaxSaveIndicator.setAttribute("aria-label", getText("relaxSaves"));
+  }
 
   const label = ui.relaxSaveIndicator.querySelector(".relax-save-label");
   if (label) {
@@ -4279,6 +5930,9 @@ function updateRelaxSaveIndicator() {
 function getDropInterval() {
   if (selectedMode === "relax") {
     return Math.max(160, 1250 - (level - 1) * 45);
+  }
+  if (selectedMode === "tower") {
+    return Math.max(180, 1000 / getTowerLevelConfig(currentTowerLevel).gameSpeedMultiplier);
   }
   return Math.max(90, 1000 - (level - 1) * 85);
 }
@@ -4339,7 +5993,11 @@ function drawUI() {
   drawHoldPiece();
 }
 
-function drawBoard() {
+function drawBoard(gameInstance = null) {
+  if (gameInstance) {
+    drawGameInstance(gameInstance);
+    return;
+  }
   ctx.fillStyle = "#0b0e15";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -4357,6 +6015,7 @@ function drawBoard() {
     drawLineClearAnimation();
   } else {
     drawBoardCells(board);
+    drawTowerIntroBlocks(ctx);
     drawGhostPiece();
 
     if (currentPiece) {
@@ -4368,6 +6027,218 @@ function drawBoard() {
   ctx.restore();
 }
 
+function drawGameInstance(gameInstance) {
+  const renderContext = gameInstance.ctx;
+  const renderCanvas = gameInstance.canvas;
+  if (!renderContext || !renderCanvas) {
+    return;
+  }
+
+  const cellSize = renderCanvas.width / COLS;
+  const now = performance.now();
+  const shake = getGameInstanceShakeOffset(gameInstance, now);
+  renderContext.clearRect(0, 0, renderCanvas.width, renderCanvas.height);
+  renderContext.fillStyle = selectedMode === "relax" ? "#061817" : "#0b0e15";
+  renderContext.fillRect(0, 0, renderCanvas.width, renderCanvas.height);
+  renderContext.save();
+  renderContext.translate(shake.x, shake.y);
+
+  if (settings.showGrid) {
+    drawGrid(renderContext, renderCanvas.width, renderCanvas.height, cellSize);
+  }
+
+  drawInstanceHardDropTrail(gameInstance, now, cellSize);
+  const lineEffect = gameInstance.lineClearEffect;
+  if (lineEffect && now - lineEffect.startedAt < lineEffect.duration) {
+    drawInstanceLineClearEffect(gameInstance, lineEffect, now, cellSize);
+  } else {
+    gameInstance.lineClearEffect = null;
+    drawBoardCells(gameInstance.board || [], renderContext, cellSize, gameInstance.mode || selectedMode);
+  }
+
+  if (!gameInstance.isGameOver && gameInstance.currentPiece) {
+    drawGhostPiece(gameInstance);
+    drawPiece(gameInstance.currentPiece, renderContext, cellSize, "active", gameInstance.mode || selectedMode);
+  }
+
+  drawInstanceLandingEffect(gameInstance, now, cellSize);
+  drawInstanceParticles(gameInstance, now);
+  renderContext.restore();
+}
+
+function drawInstanceHardDropTrail(gameInstance, now, cellSize) {
+  const trail = gameInstance.hardDropTrail;
+  if (!trail) {
+    return;
+  }
+  const elapsed = now - trail.startedAt;
+  if (elapsed >= trail.duration) {
+    gameInstance.hardDropTrail = null;
+    return;
+  }
+  const progress = clamp(elapsed / trail.duration, 0, 1);
+  const alpha = trail.settings.alpha * Math.pow(1 - progress, 1.8);
+  const renderContext = gameInstance.ctx;
+  renderContext.save();
+  renderContext.globalAlpha = alpha;
+  renderContext.globalCompositeOperation = trail.settings.composite || "screen";
+  trail.cells.forEach((cell) => {
+    const x = cell.x * cellSize + cellSize * 0.28;
+    const y = Math.max(0, cell.startY * cellSize + cellSize * 0.45);
+    const bottom = Math.min(gameInstance.canvas.height, (cell.endY + 1) * cellSize - cellSize * 0.22);
+    const height = Math.max(cellSize * 0.4, bottom - y);
+    const gradient = renderContext.createLinearGradient(x, y, x, y + height);
+    trail.settings.colors.forEach((color, index) => {
+      gradient.addColorStop(index / Math.max(1, trail.settings.colors.length - 1), color);
+    });
+    renderContext.fillStyle = gradient;
+    renderContext.shadowColor = trail.settings.glow;
+    renderContext.shadowBlur = 8;
+    renderContext.fillRect(x, y, cellSize * trail.settings.widthFactor, height);
+  });
+  renderContext.restore();
+}
+
+function createPieceLandingEffect(gameInstance, piece) {
+  if (!gameInstance || !piece) {
+    return;
+  }
+  const cells = [];
+  piece.matrix.forEach((row, y) => row.forEach((filled, x) => {
+    if (filled && piece.y + y >= 0) {
+      cells.push({ x: piece.x + x, y: piece.y + y });
+    }
+  }));
+  gameInstance.landingEffect = {
+    cells,
+    startedAt: performance.now(),
+    duration: 190
+  };
+  gameInstance.shake = {
+    startedAt: performance.now(),
+    duration: 120,
+    intensity: selectedMode === "relax" ? 1.6 : 2.5
+  };
+}
+
+function createInstanceLineClearEffect(gameInstance, preBoard, postBoard, clearedRows) {
+  if (!gameInstance || !clearedRows.length) {
+    return;
+  }
+  const startedAt = performance.now();
+  const effectSettings = getLineBreakEffectSettings(gameInstance.mode || selectedMode);
+  const cellSize = gameInstance.canvas.width / COLS;
+  const particles = [];
+  clearedRows.forEach((rowY) => {
+    for (let index = 0; index < 34; index += 1) {
+      particles.push({
+        x: Math.random() * gameInstance.canvas.width,
+        y: rowY * cellSize + Math.random() * cellSize,
+        vx: (Math.random() - 0.5) * 90,
+        vy: -20 - Math.random() * 70,
+        size: 1.5 + Math.random() * 3.5,
+        color: effectSettings.colors[index % effectSettings.colors.length],
+        startedAt,
+        duration: 360 + Math.random() * 180
+      });
+    }
+  });
+  gameInstance.lineClearEffect = {
+    preBoard: preBoard.map((row) => row.slice()),
+    postBoard: postBoard.map((row) => row.slice()),
+    clearedRows: clearedRows.slice(),
+    startedAt,
+    duration: LINE_CLEAR_DURATION,
+    effectSettings
+  };
+  gameInstance.particles.push(...particles);
+  gameInstance.shake = {
+    startedAt,
+    duration: effectSettings.shakeDuration,
+    intensity: effectSettings.shakeIntensity * 0.72
+  };
+}
+
+function drawInstanceLineClearEffect(gameInstance, effect, now, cellSize) {
+  const renderContext = gameInstance.ctx;
+  const elapsed = now - effect.startedAt;
+  const progress = clamp(elapsed / effect.duration, 0, 1);
+  const source = progress < 0.62 ? effect.preBoard : effect.postBoard;
+  drawBoardCells(source, renderContext, cellSize, gameInstance.mode || selectedMode);
+  const pulse = Math.sin(clamp(elapsed / 210, 0, 1) * Math.PI);
+  if (pulse > 0) {
+    renderContext.save();
+    renderContext.globalAlpha = effect.effectSettings.flashAlpha * pulse;
+    renderContext.fillStyle = effect.effectSettings.glow;
+    renderContext.shadowColor = effect.effectSettings.glow;
+    renderContext.shadowBlur = 12;
+    effect.clearedRows.forEach((rowY) => {
+      renderContext.fillRect(1, rowY * cellSize + 1, gameInstance.canvas.width - 2, cellSize - 2);
+    });
+    renderContext.restore();
+  }
+}
+
+function drawInstanceLandingEffect(gameInstance, now, cellSize) {
+  const effect = gameInstance.landingEffect;
+  if (!effect) {
+    return;
+  }
+  const progress = (now - effect.startedAt) / effect.duration;
+  if (progress >= 1) {
+    gameInstance.landingEffect = null;
+    return;
+  }
+  const renderContext = gameInstance.ctx;
+  renderContext.save();
+  renderContext.globalAlpha = (1 - progress) * 0.62;
+  renderContext.strokeStyle = selectedMode === "relax" ? "#99f6e4" : "#e0faff";
+  renderContext.lineWidth = Math.max(1, cellSize * 0.055);
+  effect.cells.forEach((cell) => {
+    const inset = progress * cellSize * 0.22;
+    renderContext.strokeRect(cell.x * cellSize + inset, cell.y * cellSize + inset, cellSize - inset * 2, cellSize - inset * 2);
+  });
+  renderContext.restore();
+}
+
+function drawInstanceParticles(gameInstance, now) {
+  const renderContext = gameInstance.ctx;
+  gameInstance.particles = (gameInstance.particles || []).filter((particle) => now - particle.startedAt < particle.duration);
+  renderContext.save();
+  gameInstance.particles.forEach((particle) => {
+    const elapsed = (now - particle.startedAt) / 1000;
+    const progress = clamp((now - particle.startedAt) / particle.duration, 0, 1);
+    renderContext.globalAlpha = (1 - progress) * 0.8;
+    renderContext.fillStyle = particle.color;
+    renderContext.shadowColor = particle.color;
+    renderContext.shadowBlur = 4;
+    renderContext.fillRect(
+      particle.x + particle.vx * elapsed,
+      particle.y + particle.vy * elapsed + 110 * elapsed * elapsed,
+      particle.size,
+      particle.size
+    );
+  });
+  renderContext.restore();
+}
+
+function getGameInstanceShakeOffset(gameInstance, now) {
+  const shake = gameInstance.shake;
+  if (!shake) {
+    return { x: 0, y: 0 };
+  }
+  const progress = (now - shake.startedAt) / shake.duration;
+  if (progress >= 1) {
+    gameInstance.shake = null;
+    return { x: 0, y: 0 };
+  }
+  const strength = shake.intensity * (1 - progress);
+  return {
+    x: (Math.random() - 0.5) * strength * 2,
+    y: (Math.random() - 0.5) * strength * 2
+  };
+}
+
 function drawHardDropTrail() {
   if (!hardDropTrail) {
     return;
@@ -4377,7 +6248,7 @@ function drawHardDropTrail() {
   const alpha = hardDropTrail.settings.alpha * Math.pow(1 - progress, 1.8);
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.globalCompositeOperation = "screen";
+  ctx.globalCompositeOperation = hardDropTrail.settings.composite || "screen";
 
   hardDropTrail.cells.forEach((cell) => {
     const x = cell.x * BLOCK_SIZE + BLOCK_SIZE * 0.28;
@@ -4389,9 +6260,9 @@ function drawHardDropTrail() {
       gradient.addColorStop(index / (hardDropTrail.settings.colors.length - 1), color);
     });
     ctx.fillStyle = gradient;
-    ctx.shadowColor = selectedMode === "relax" ? "rgba(45, 212, 191, 0.45)" : "rgba(56, 189, 248, 0.5)";
+    ctx.shadowColor = hardDropTrail.settings.glow;
     ctx.shadowBlur = 8;
-    ctx.fillRect(x, y, BLOCK_SIZE * 0.44, height);
+    ctx.fillRect(x, y, BLOCK_SIZE * hardDropTrail.settings.widthFactor, height);
   });
   ctx.restore();
 }
@@ -4423,11 +6294,11 @@ function getScreenShakeOffset() {
   };
 }
 
-function drawBoardCells(sourceBoard) {
+function drawBoardCells(sourceBoard, renderContext = ctx, cellSize = BLOCK_SIZE, mode = selectedMode) {
   sourceBoard.forEach((row, y) => {
     row.forEach((color, x) => {
       if (color) {
-        drawBlock(ctx, x, y, BLOCK_SIZE, color, 1);
+        drawBlock(renderContext, x, y, cellSize, color, 1, "settled", mode, getStableTowerPreviewVariant(color?.type || color, y, x));
       }
     });
   });
@@ -4629,26 +6500,26 @@ function easeInOutCubic(value) {
     : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 }
 
-function drawGrid() {
-  ctx.strokeStyle = "#242a3a";
-  ctx.lineWidth = 1;
+function drawGrid(renderContext = ctx, width = canvas.width, height = canvas.height, cellSize = BLOCK_SIZE) {
+  renderContext.strokeStyle = selectedMode === "relax" ? "rgba(94, 234, 212, 0.16)" : "#242a3a";
+  renderContext.lineWidth = 1;
 
   for (let x = 0; x <= COLS; x += 1) {
-    ctx.beginPath();
-    ctx.moveTo(x * BLOCK_SIZE, 0);
-    ctx.lineTo(x * BLOCK_SIZE, canvas.height);
-    ctx.stroke();
+    renderContext.beginPath();
+    renderContext.moveTo(x * cellSize, 0);
+    renderContext.lineTo(x * cellSize, height);
+    renderContext.stroke();
   }
 
   for (let y = 0; y <= ROWS; y += 1) {
-    ctx.beginPath();
-    ctx.moveTo(0, y * BLOCK_SIZE);
-    ctx.lineTo(canvas.width, y * BLOCK_SIZE);
-    ctx.stroke();
+    renderContext.beginPath();
+    renderContext.moveTo(0, y * cellSize);
+    renderContext.lineTo(width, y * cellSize);
+    renderContext.stroke();
   }
 }
 
-function drawPiece(piece) {
+function drawPiece(piece, renderContext = ctx, cellSize = BLOCK_SIZE, variant = "active", mode = selectedMode) {
   piece.matrix.forEach((row, y) => {
     row.forEach((cell, x) => {
       if (!cell) {
@@ -4657,21 +6528,27 @@ function drawPiece(piece) {
 
       const boardY = piece.y + y;
       if (boardY >= 0) {
-        drawBlock(ctx, piece.x + x, boardY, BLOCK_SIZE, piece.color, 1, "active");
+        drawBlock(renderContext, piece.x + x, boardY, cellSize, piece.color, 1, variant, mode, getTowerVariantForPieceBlock(piece, y, x));
       }
     });
   });
 }
 
-function drawGhostPiece() {
-  if (!settings.ghostPiece || !currentPiece || gameState === GAME_STATES.gameOver) {
+function drawGhostPiece(gameInstance = null) {
+  const piece = gameInstance ? gameInstance.currentPiece : currentPiece;
+  const isOver = gameInstance ? gameInstance.isGameOver : gameState === GAME_STATES.gameOver;
+  if (!settings.ghostPiece || !piece || isOver) {
     return;
   }
 
-  const ghost = getGhostPiece();
-  if (!ghost || ghost.y === currentPiece.y) {
+  const ghost = gameInstance ? getGameInstanceGhostPiece(gameInstance) : getGhostPiece();
+  if (!ghost || ghost.y === piece.y) {
     return;
   }
+
+  const renderContext = gameInstance ? gameInstance.ctx : ctx;
+  const cellSize = gameInstance ? gameInstance.canvas.width / COLS : BLOCK_SIZE;
+  const mode = gameInstance?.mode || selectedMode;
 
   ghost.matrix.forEach((row, y) => {
     row.forEach((cell, x) => {
@@ -4681,26 +6558,79 @@ function drawGhostPiece() {
 
       const boardY = ghost.y + y;
       if (boardY >= 0) {
-        drawBlock(ctx, ghost.x + x, boardY, BLOCK_SIZE, ghost.color, 0.28, "ghost");
+        drawBlock(renderContext, ghost.x + x, boardY, cellSize, ghost.color, 0.28, "ghost", mode, getTowerVariantForPieceBlock(piece, y, x));
       }
     });
   });
 }
 
-function drawBlock(context, x, y, size, color, alpha = 1, variant = "settled") {
-  drawBlockPixels(context, x * size, y * size, size, color, alpha, { variant });
+function getGameInstanceGhostPiece(gameInstance) {
+  const piece = gameInstance.currentPiece;
+  if (!piece) {
+    return null;
+  }
+  const ghost = {
+    matrix: piece.matrix.map((row) => row.slice()),
+    color: piece.color,
+    type: piece.type,
+    towerVariants: Array.isArray(piece.towerVariants) ? piece.towerVariants.map((row) => row.slice()) : null,
+    x: piece.x,
+    y: piece.y
+  };
+  while (!checkGameInstanceCollision(gameInstance.board, ghost, 0, 1)) {
+    ghost.y += 1;
+  }
+  return ghost;
+}
+
+function checkGameInstanceCollision(instanceBoard, piece, offsetX, offsetY) {
+  for (let y = 0; y < piece.matrix.length; y += 1) {
+    for (let x = 0; x < piece.matrix[y].length; x += 1) {
+      if (!piece.matrix[y][x]) {
+        continue;
+      }
+      const boardX = piece.x + x + offsetX;
+      const boardY = piece.y + y + offsetY;
+      if (boardX < 0 || boardX >= COLS || boardY >= ROWS) {
+        return true;
+      }
+      if (boardY >= 0 && instanceBoard[boardY]?.[boardX]) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function drawBlock(context, x, y, size, color, alpha = 1, variant = "settled", mode = selectedMode, towerVariant = null) {
+  drawBlockPixels(context, x * size, y * size, size, color, alpha, { variant, mode, towerVariant });
 }
 
 function drawBlockPixels(context, px, py, size, color, alpha = 1, options = {}) {
   const variant = options.variant || "settled";
-  const palette = selectedMode === "relax" ? getRelaxGlassPalette(color) : getBlockPalette(color);
+  const mode = options.mode || selectedMode;
+  const spriteSkin = getActiveBlockSkin(mode);
+  const spriteAlpha = variant === "ghost" ? Math.min(alpha, 0.28) : variant === "active" ? alpha : variant === "preview" ? alpha * 0.96 : alpha * 0.9;
+  if (drawSpriteBlock(context, px, py, size, spriteSkin, {
+    alpha: spriteAlpha,
+    glow: variant === "active" || variant === "preview",
+    glowColor: BLOCK_SPRITE_GLOWS[spriteSkin]
+  })) {
+    return;
+  }
+  if (mode === "tower" || (color && typeof color === "object" && color.type === "tower")) {
+    const towerVariant = color?.variant || options.towerVariant || "gold";
+    drawTowerBlockPixels(context, px, py, size, towerVariant, alpha, variant);
+    return;
+  }
+  const palette = mode === "relax" ? getRelaxGlassPalette(color) : getBlockPalette(color);
 
   if (variant === "ghost") {
     drawGhostBlockPixels(context, px, py, size, palette, alpha);
     return;
   }
 
-  if (selectedMode === "relax") {
+  if (mode === "relax") {
     drawRelaxGlassBlockPixels(context, px, py, size, palette, alpha, variant);
     return;
   }
@@ -4791,6 +6721,172 @@ function drawBlockPixels(context, px, py, size, color, alpha = 1, options = {}) 
   drawRoundedRect(context, blockX + 0.5, blockY + 0.5, blockSize - 1, blockSize - 1, radius);
   context.stroke();
 
+  context.restore();
+}
+
+function drawTowerYellowBlackBlock(context, x, y, size, towerVariant = "gold", alpha = 1, renderVariant = "settled") {
+  drawTowerBlockPixels(context, x, y, size, towerVariant, alpha, renderVariant);
+}
+
+function drawTowerBlockPixels(context, x, y, size, towerVariant = "gold", alpha = 1, renderVariant = "settled") {
+  const palette = TOWER_BLOCK_PALETTES[towerVariant] || TOWER_BLOCK_PALETTES.gold;
+  const gap = Math.max(1, size * 0.05);
+  const radius = Math.max(3, size * 0.1);
+  const bx = x + gap;
+  const by = y + gap;
+  const bs = size - gap * 2;
+  const isActive = renderVariant === "active";
+  const isPreview = renderVariant === "preview";
+  const isGhost = renderVariant === "ghost";
+
+  if (isGhost) {
+    context.save();
+    context.globalAlpha = Math.min(alpha, 0.24);
+    context.strokeStyle = palette.edge;
+    context.lineWidth = Math.max(1.4, size * 0.055);
+    context.setLineDash([Math.max(3, size * 0.18), Math.max(2, size * 0.1)]);
+    drawRoundedRect(context, bx, by, bs, bs, radius);
+    context.stroke();
+    context.globalAlpha = Math.min(alpha * 0.16, 0.045);
+    context.fillStyle = palette.main;
+    context.fill();
+    context.restore();
+    return;
+  }
+
+  // Keep the material color stable when a piece locks. Settled blocks are
+  // distinguished mostly by their softer glow, not by a large opacity jump.
+  const visualAlpha = alpha * (isActive ? 1 : isPreview ? 0.94 : 0.91);
+  const glowStrength = isActive ? 0.34 : isPreview ? 0.16 : 0.1;
+
+  context.save();
+  context.globalAlpha = visualAlpha;
+  context.shadowColor = palette.glow;
+  context.shadowBlur = size * glowStrength;
+  const base = context.createLinearGradient(bx, by, bx, by + bs);
+  base.addColorStop(0, palette.light);
+  base.addColorStop(0.2, palette.main);
+  base.addColorStop(0.58, palette.mid);
+  base.addColorStop(1, palette.dark);
+  drawRoundedRect(context, bx, by, bs, bs, radius);
+  context.fillStyle = base;
+  context.fill();
+  context.shadowBlur = 0;
+
+  context.save();
+  drawRoundedRect(context, bx, by, bs, bs, radius);
+  context.clip();
+  const diagonal = context.createLinearGradient(bx, by, bx + bs, by + bs);
+  diagonal.addColorStop(0, "rgba(255,255,255,0.32)");
+  diagonal.addColorStop(0.38, isActive ? "rgba(255,226,103,0.28)" : "rgba(255,226,103,0.14)");
+  diagonal.addColorStop(1, "rgba(255,226,103,0)");
+  context.fillStyle = diagonal;
+  context.beginPath();
+  context.moveTo(bx, by);
+  context.lineTo(bx + bs, by);
+  context.lineTo(bx + bs * 0.58, by + bs);
+  context.lineTo(bx, by + bs);
+  context.closePath();
+  context.fill();
+
+  const lowerMetal = context.createLinearGradient(bx, by + bs * 0.48, bx, by + bs);
+  lowerMetal.addColorStop(0, "rgba(0,0,0,0)");
+  lowerMetal.addColorStop(0.55, "rgba(0,0,0,0.34)");
+  lowerMetal.addColorStop(1, "rgba(0,0,0,0.64)");
+  context.fillStyle = lowerMetal;
+  context.fillRect(bx, by + bs * 0.45, bs, bs * 0.55);
+  context.restore();
+
+  const highlight = context.createLinearGradient(bx, by, bx, by + bs * 0.35);
+  highlight.addColorStop(0, isActive ? "rgba(255,255,255,0.52)" : "rgba(255,255,255,0.24)");
+  highlight.addColorStop(1, "rgba(255,255,255,0)");
+  drawRoundedRect(context, bx + size * 0.1, by + size * 0.08, bs - size * 0.2, bs * 0.2, radius * 0.55);
+  context.fillStyle = highlight;
+  context.fill();
+
+  drawRoundedRect(context, bx, by, bs, bs, radius);
+  context.lineWidth = Math.max(1, size * 0.045);
+  context.strokeStyle = palette.edge;
+  context.stroke();
+  drawRoundedRect(context, bx + size * 0.08, by + size * 0.08, bs - size * 0.16, bs - size * 0.16, radius * 0.55);
+  context.lineWidth = Math.max(1, size * 0.018);
+  context.strokeStyle = "rgba(255,247,173,0.25)";
+  context.stroke();
+  context.restore();
+}
+
+function drawTowerBlockVariantDetails(context, bx, by, bs, size, variant) {
+  const lineWidth = Math.max(1, size * 0.025);
+  context.save();
+  context.lineCap = "round";
+
+  if (variant === "stripe") {
+    context.strokeStyle = "rgba(5,6,10,0.55)";
+    context.lineWidth = Math.max(1, size * 0.055);
+    for (let index = 0; index < 3; index += 1) {
+      const sx = bx + bs * (0.38 + index * 0.15);
+      context.beginPath();
+      context.moveTo(sx, by + bs * 0.62);
+      context.lineTo(sx + bs * 0.16, by + bs * 0.38);
+      context.stroke();
+    }
+  } else if (variant === "panel") {
+    context.strokeStyle = "rgba(255,230,80,0.42)";
+    context.lineWidth = lineWidth;
+    context.beginPath();
+    context.moveTo(bx + bs * 0.18, by + bs * 0.7);
+    context.lineTo(bx + bs * 0.55, by + bs * 0.7);
+    context.lineTo(bx + bs * 0.78, by + bs * 0.52);
+    context.stroke();
+    context.fillStyle = "rgba(255,230,80,0.65)";
+    drawRoundedRect(context, bx + bs * 0.18, by + bs * 0.46, bs * 0.18, bs * 0.04, 2);
+    context.fill();
+  } else if (variant === "frame") {
+    context.strokeStyle = "rgba(5,6,10,0.52)";
+    context.lineWidth = Math.max(1, size * 0.04);
+    drawRoundedRect(context, bx + bs * 0.16, by + bs * 0.16, bs * 0.68, bs * 0.68, Math.max(2, size * 0.06));
+    context.stroke();
+  } else if (variant === "diagonal") {
+    context.beginPath();
+    context.moveTo(bx + bs * 0.12, by + bs * 0.88);
+    context.lineTo(bx + bs * 0.88, by + bs * 0.12);
+    context.strokeStyle = "rgba(255,247,173,0.35)";
+    context.lineWidth = lineWidth;
+    context.stroke();
+  } else if (variant === "grid") {
+    context.strokeStyle = "rgba(255,230,80,0.2)";
+    context.lineWidth = 1;
+    for (let index = 1; index < 4; index += 1) {
+      const gx = bx + bs * index / 4;
+      const gy = by + bs * index / 4;
+      context.beginPath();
+      context.moveTo(gx, by + bs * 0.1);
+      context.lineTo(gx, by + bs * 0.9);
+      context.moveTo(bx + bs * 0.1, gy);
+      context.lineTo(bx + bs * 0.9, gy);
+      context.stroke();
+    }
+  } else if (variant === "core") {
+    const core = context.createLinearGradient(bx, by + bs * 0.25, bx, by + bs * 0.72);
+    core.addColorStop(0, "#fff7ad");
+    core.addColorStop(1, "#facc15");
+    context.shadowColor = "rgba(255,230,80,0.8)";
+    context.shadowBlur = size * 0.15;
+    context.fillStyle = core;
+    drawRoundedRect(context, bx + bs * 0.7, by + bs * 0.28, bs * 0.12, bs * 0.42, Math.max(2, size * 0.04));
+    context.fill();
+  } else if (variant === "corner") {
+    context.strokeStyle = "rgba(255,247,173,0.34)";
+    context.lineWidth = lineWidth;
+    context.beginPath();
+    context.moveTo(bx + bs * 0.16, by + bs * 0.36);
+    context.lineTo(bx + bs * 0.16, by + bs * 0.16);
+    context.lineTo(bx + bs * 0.36, by + bs * 0.16);
+    context.moveTo(bx + bs * 0.64, by + bs * 0.84);
+    context.lineTo(bx + bs * 0.84, by + bs * 0.84);
+    context.lineTo(bx + bs * 0.84, by + bs * 0.64);
+    context.stroke();
+  }
   context.restore();
 }
 
@@ -4929,7 +7025,11 @@ function drawMiniPiece(context, type, originX, originY, size) {
 
       const px = offsetX + x * size;
       const py = offsetY + y * size;
-      drawBlockPixels(context, px, py, size, type, 0.9, { variant: "preview" });
+      drawBlockPixels(context, px, py, size, type, 0.9, {
+        variant: "preview",
+        mode: selectedMode,
+        towerVariant: getStableTowerPreviewVariant(type, y, x)
+      });
     });
   });
 }
@@ -4993,15 +7093,32 @@ function renderCountdownOverlay(value) {
   drawUI();
 }
 
+function renderModeStartOverlay(value) {
+  ui.overlay.dataset.state = "mode-start";
+  ui.overlay.classList.remove("is-go");
+  ui.overlayTitle.textContent = getSelectedModeText().toUpperCase();
+  ui.overlayDetails.innerHTML =
+    "<p class='mode-start-description'>" + getModeStartDescription() + "</p>" +
+    "<p class='mode-start-count'><strong>" + value + "</strong></p>";
+  ui.overlayActions.innerHTML = "";
+  ui.overlay.classList.remove("hidden");
+  drawUI();
+}
+
 function renderGameOverOverlay() {
   ui.overlay.dataset.state = "game-over";
   ui.overlay.classList.remove("is-go");
   ui.overlayTitle.textContent = getText("gameOver").toUpperCase();
   ui.overlayDetails.innerHTML = getGameOverDetails();
   ui.overlayActions.innerHTML = "";
-  ui.overlayActions.appendChild(createOverlayButton(getText("restart"), restartGame, { variant: "primary", icon: "icon-restart" }));
+  if (selectedMode === "tower") {
+    ui.overlayActions.appendChild(createOverlayButton("Начать с предыдущего уровня", restartFromLastCompletedTowerLevel, { variant: "primary", icon: "icon-restart" }));
+  } else {
+    ui.overlayActions.appendChild(createOverlayButton(getText("restart"), restartGame, { variant: "primary", icon: "icon-restart" }));
+  }
   ui.overlayActions.appendChild(createOverlayButton(getText("mainMenu"), goToMainMenu, { icon: "icon-modes" }));
   ui.overlay.classList.remove("hidden");
+  animateGameOverRewards();
 }
 
 function getGameOverDetails() {
@@ -5019,6 +7136,17 @@ function getGameOverDetails() {
   const relaxSaveLine = selectedMode === "relax"
     ? "<p><span>" + getText("relaxSavesUsed") + "</span><strong>" + relaxSavesUsed + " / " + RELAX_MAX_SAVES + "</strong></p>"
     : "";
+  const towerProgressLine = selectedMode === "tower"
+    ? "<p><span>Достигнут уровень</span><strong>" + currentTowerLevel + "</strong></p>" +
+      "<p><span>Последний пройденный</span><strong>" + PlayerProfile.towerProgress.lastCompletedLevel + "</strong></p>"
+    : "";
+  const achievementsSection = lastGameAchievements.length > 0
+    ? "<section class='game-over-section game-over-achievements'><h3>НОВЫЕ ДОСТИЖЕНИЯ</h3><div class='game-over-achievement-list'>" +
+      lastGameAchievements.map(achievement =>
+        "<p><span class='game-over-achievement-icon'>" + achievement.icon + "</span><strong>" + achievement.title + "</strong></p>"
+      ).join("") +
+      "</div></section>"
+    : "";
 
   return "<div class='game-over-report'>" +
     recordLine +
@@ -5027,6 +7155,7 @@ function getGameOverDetails() {
       "<p><span>" + getText("score") + "</span><strong>" + score + "</strong></p>" +
       "<p><span>" + getText("lines") + "</span><strong>" + lines + "</strong></p>" +
       "<p><span>" + getText("level") + "</span><strong>" + level + "</strong></p>" +
+      towerProgressLine +
       "<p><span>" + getText("piecesPlaced") + "</span><strong>" + piecesPlaced + "</strong></p>" +
       "<p><span>" + getText("playTime") + "</span><strong>" + formatPlayTime(getCurrentPlayTimeMs()) + "</strong></p>" +
       "<p><span>" + getText("bestCombo") + "</span><strong>x" + bestCombo + "</strong></p>" +
@@ -5035,16 +7164,49 @@ function getGameOverDetails() {
       relaxSaveLine +
     "</div></section>" +
     "<section class='game-over-section game-over-rewards'><h3>" + getProfileText("rewards") + "</h3><div class='game-over-list'>" +
-      "<p class='game-over-xp'><span>" + getProfileText("xpGained") + "</span><strong>+" + lastGameXpGain + " XP</strong></p>" +
-      "<p class='game-over-coins'><span>" + getProfileText("coinsGained") + "</span><strong>+" + lastGameCoinsGain + "</strong></p>" +
+      "<p class='game-over-xp'><span>" + getProfileText("xpGained") + "</span><strong class='game-over-reward-count' data-target='" + lastGameXpGain + "' data-prefix='+' data-suffix=' XP'>+" + lastGameXpGain + " XP</strong></p>" +
+      "<p class='game-over-coins'><span>" + getProfileText("coinsGained") + "</span><strong class='game-over-reward-count' data-target='" + lastGameCoinsGain + "' data-prefix='+' data-suffix=''>+" + lastGameCoinsGain + "</strong></p>" +
       "<p class='game-over-tasks'><span>" + getProfileText("tasksCompleted") + "</span><strong>" + lastGameCompletedTasksCount + " / " + lastGameTotalTasksCount + "</strong></p>" +
       taskRewardLine +
     "</div></section>" +
     "<section class='game-over-section game-over-profile-progress'><h3>" + getProfileText("profileProgress") + "</h3><div class='game-over-list'>" +
       "<p><span>" + getProfileText("playerLevel") + "</span><strong>" + playerLevel + "</strong></p>" +
+      "<p><span>Ранг</span><strong>" + getPlayerRank(after.level).title + "</strong></p>" +
       "<p><span>" + getProfileText("xpProgress") + "</span><strong>" + beforeXp + " <b aria-hidden='true'>→</b> " + afterXp + "</strong></p>" +
-    "</div></section>" +
+    "</div></section>" + achievementsSection +
   "</div>";
+}
+
+function animateGameOverRewards() {
+  const token = ++gameOverRewardAnimationToken;
+  const values = ui.overlayDetails.querySelectorAll(".game-over-reward-count");
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+
+  values.forEach((element, index) => {
+    const target = Math.max(0, Number(element.dataset.target) || 0);
+    const prefix = element.dataset.prefix || "";
+    const suffix = element.dataset.suffix || "";
+    if (reduceMotion || target === 0) {
+      element.textContent = prefix + target + suffix;
+      return;
+    }
+
+    element.textContent = prefix + "0" + suffix;
+    const delay = 180 + index * 180;
+    window.setTimeout(() => {
+      if (token !== gameOverRewardAnimationToken) return;
+      const startedAt = performance.now();
+      const duration = 780;
+      const updateValue = now => {
+        if (token !== gameOverRewardAnimationToken) return;
+        const progress = clamp((now - startedAt) / duration, 0, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = prefix + Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(updateValue);
+      };
+      requestAnimationFrame(updateValue);
+    }, delay);
+  });
 }
 
 function getRelaxGlassPalette(colorOrType) {
@@ -5091,10 +7253,18 @@ function createOverlayButton(label, onClick, options = {}) {
 }
 
 function hideOverlay() {
+  gameOverRewardAnimationToken += 1;
   ui.overlay.classList.add("hidden");
   ui.overlay.classList.remove("is-go");
   ui.overlay.removeAttribute("data-state");
   ui.overlayActions.innerHTML = "";
+}
+
+function restartFromLastCompletedTowerLevel() {
+  const lastCompleted = Math.max(0, PlayerProfile.towerProgress.lastCompletedLevel);
+  requestedTowerStartLevel = Math.max(1, Math.min(Math.max(1, currentTowerLevel - 1), lastCompleted || 1));
+  hideOverlay();
+  startGame();
 }
 
 function gameOver() {
@@ -5102,10 +7272,15 @@ function gameOver() {
     return;
   }
 
+  if (window.VoxelOnline?.handleLocalGameOver?.()) {
+    return;
+  }
+
   applyActiveModeTheme();
+  clearTowerTransition();
   clearResumeCountdown();
   stopPlayTimer();
-  newHighScoreReached = score > highScore;
+  newHighScoreReached = newHighScoreReached || score > highScore;
   playSound("game-over");
   updateHighScore();
   if (!isGameResultSaved) {
@@ -5126,6 +7301,7 @@ function gameOver() {
     });
     lastGameXpGain = matchRewards.xpGain;
     lastGameCoinsGain = matchRewards.coinsGain;
+    lastGameAchievements = matchRewards.unlockedAchievements || [];
     lastGameProfileAfter = getPlayerProfileSnapshot();
     const completedTasksAfter = getCompletedDailyTasks();
     lastNewlyCompletedTasks = getNewlyCompletedTasks(completedTasksBefore, completedTasksAfter);
@@ -5137,6 +7313,7 @@ function gameOver() {
   updateStats();
   updateRelaxSaveIndicator();
   clearSavedGame();
+  currentPiece = null;
   gameState = GAME_STATES.gameOver;
   clearHeldKeys();
   AudioManager.stopGameplayPlaylistAndReturnToMenu();
@@ -5147,6 +7324,10 @@ function gameOver() {
 }
 
 function saveGame() {
+  if (window.VoxelOnline?.isMatchActive?.()) {
+    return;
+  }
+
   if (!currentPiece || gameState === GAME_STATES.gameOver) {
     return;
   }
@@ -5157,7 +7338,8 @@ function saveGame() {
       type: currentPiece.type,
       matrix: currentPiece.matrix,
       x: currentPiece.x,
-      y: currentPiece.y
+      y: currentPiece.y,
+      towerVariants: currentPiece.towerVariants || null
     },
     nextQueue,
     holdPieceType,
@@ -5177,6 +7359,9 @@ function saveGame() {
     selectedMode,
     relaxSavesRemaining,
     relaxSavesUsed,
+    currentTowerLevel,
+    currentTowerLevelLines,
+    towerLevelTargetLines,
     settings,
     highScore,
     bag
@@ -5218,6 +7403,7 @@ function loadGame() {
     playTimerStartedAt = null;
     bonusMessages = [];
     clearTaskCompletedToasts();
+    clearAchievementToasts();
     isGameResultSaved = false;
     lastGameXpGain = 0;
     lastGameCoinsGain = 0;
@@ -5225,6 +7411,7 @@ function loadGame() {
     lastGameCompletedTasksCount = 0;
     lastGameTotalTasksCount = PlayerProfile.dailyTasks.length || 6;
     lastNewlyCompletedTasks = [];
+    lastGameAchievements = [];
     lastGameProfileBefore = null;
     lastGameProfileAfter = null;
     selectedMode = normalizeMode(saved.selectedMode);
@@ -5234,6 +7421,15 @@ function loadGame() {
     relaxSavesUsed = selectedMode === "relax"
       ? clamp(profileNumber(saved.relaxSavesUsed), 0, RELAX_MAX_SAVES)
       : 0;
+    currentTowerLevel = selectedMode === "tower" ? Math.max(1, profileNumber(saved.currentTowerLevel, 1)) : 1;
+    currentTowerLevelLines = selectedMode === "tower" ? profileNumber(saved.currentTowerLevelLines) : 0;
+    towerLevelTargetLines = selectedMode === "tower"
+      ? Math.max(1, profileNumber(saved.towerLevelTargetLines, getTowerLevelConfig(currentTowerLevel).targetLines))
+      : 3;
+    towerLevelCompleted = false;
+    isTowerIntroPlaying = false;
+    towerIntroFinishing = false;
+    towerIntroBlocks = [];
     hardDropTrail = null;
     screenShake = { active: false, intensity: 0, startedAt: 0, duration: 0 };
     applyActiveModeTheme();
@@ -5248,6 +7444,7 @@ function loadGame() {
     }
 
     updateStats();
+    updateTowerLevelUI();
     updateRelaxSaveIndicator();
     renderBonusPanel();
     updateSettingsUI();
@@ -5323,6 +7520,8 @@ function update(time = 0) {
     }
   } else if (gameState === GAME_STATES.lineClearing) {
     updateLineClearAnimation(deltaTime);
+  } else if (gameState === GAME_STATES.towerIntro) {
+    updateTowerIntro(deltaTime);
   }
 
   drawUI();
@@ -5356,6 +7555,22 @@ function processHeldKeys(deltaTime) {
 }
 
 function handleKeyDown(event) {
+  if (isCoinRewardModalOpen()) {
+    if (event.code === "Escape") {
+      event.preventDefault();
+      closeCoinRewardModal();
+    }
+    return;
+  }
+
+  if (isShopOpen()) {
+    if (event.code === "Escape") {
+      event.preventDefault();
+      closeShop();
+    }
+    return;
+  }
+
   if (isDailyTasksOpen()) {
     if (event.code === "Escape") {
       event.preventDefault();
@@ -5415,6 +7630,9 @@ function handleKeyDown(event) {
 }
 
 function handlePlayingKeyDown(event) {
+  if (selectedMode === "tower" && (isTowerIntroPlaying || towerTransitionInProgress || towerLevelCompleted)) {
+    return;
+  }
   if (event.code === "ArrowLeft") {
     if (!event.repeat) {
       heldKeys.left = true;

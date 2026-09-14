@@ -1,0 +1,208 @@
+/* Lobby presentation only: existing IDs and network handlers are unchanged. */
+#onlineScreen {
+  padding: 32px 24px;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+#onlineScreen .online-shell {
+  width: min(1050px, 100%);
+  max-height: none;
+  padding: 44px 52px;
+  margin: auto;
+  gap: 0;
+  overflow: visible;
+  border-radius: 28px;
+  border: 1px solid rgba(80, 235, 255, .48);
+  background: linear-gradient(135deg, rgba(7, 28, 42, .78), rgba(3, 12, 26, .88));
+  box-shadow: 0 0 28px rgba(0, 220, 255, .12), inset 0 0 24px rgba(255, 255, 255, .025);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-sizing: border-box;
+}
+
+#onlineScreen .online-shell::before { display: none; }
+#onlineScreen .online-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+#onlineScreen .online-title-wrap { gap: 18px; }
+#onlineScreen .online-title-copy { min-width: 0; }
+#onlineScreen .online-duel-icon { width: 82px; height: 82px; }
+#onlineScreen .online-header h2 {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 12px rgba(160, 255, 255, .18);
+}
+#onlineScreen .online-title-copy p {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(210, 245, 255, .78);
+}
+#onlineScreen .online-connection-badge {
+  width: max-content;
+  max-width: none;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 16px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.2;
+}
+#onlineScreen .online-connection-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#onlineScreen .online-connection-badge[data-state="online"]::before {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, .4);
+}
+#onlineScreen .online-message { font-size: 15px; line-height: 1.4; margin-bottom: 18px; }
+#onlineScreen .online-message:empty { display: none; }
+#onlineScreen .online-message:not(:empty) ~ .online-entry-view .online-entry-hint { display: none; }
+#onlineScreen .online-duel-start-panel.hidden,
+#onlineScreen .online-duel-room-panel.hidden {
+  display: none !important;
+}
+#onlineScreen .online-entry-view { width: 100%; gap: 0; }
+
+#onlineScreen .online-mode-panel {
+  --online-mode-accent: #67e8f9;
+  --online-mode-glow: rgba(56, 189, 248, .2);
+  border-color: color-mix(in srgb, var(--online-mode-accent) 48%, transparent);
+  box-shadow: inset 0 0 20px var(--online-mode-glow);
+}
+
+#onlineScreen .online-mode-panel[data-mode="relax"] {
+  --online-mode-accent: #34d399;
+  --online-mode-glow: rgba(45, 212, 191, .2);
+}
+
+#onlineScreen .online-mode-panel[data-mode="tower"] {
+  --online-mode-accent: #fbbf24;
+  --online-mode-glow: rgba(245, 158, 11, .22);
+}
+
+#onlineScreen .online-mode-panel :is(select, #onlineGuestMode) {
+  border-color: color-mix(in srgb, var(--online-mode-accent) 62%, transparent);
+}
+#onlineScreen .online-entry-hint {
+  margin: 0 0 24px;
+  text-align: center;
+  color: rgba(220, 250, 255, .78);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#onlineScreen :is(#createOnlineRoomButton, #joinOnlineRoomButton, #onlineBackButton) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 46px;
+  color: #f8fdff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: none;
+  border: 1px solid rgba(80, 235, 255, .58);
+  background: linear-gradient(135deg, rgba(0, 190, 220, .20), rgba(0, 90, 150, .15));
+  transition: background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+#onlineScreen :is(#createOnlineRoomButton, #joinOnlineRoomButton, #onlineBackButton)::after {
+  content: "";
+  position: absolute;
+  right: 25px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #99f6e4;
+  border-right: 2px solid #99f6e4;
+  transform: rotate(45deg);
+}
+#onlineScreen #createOnlineRoomButton {
+  min-height: 78px;
+  border-radius: 18px;
+  font-size: 24px;
+  box-shadow: 0 0 22px rgba(0, 220, 255, .14), inset 0 0 18px rgba(255, 255, 255, .035);
+}
+#onlineScreen .online-divider {
+  margin: 28px 0 24px;
+  gap: 20px;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  color: rgba(210, 245, 255, .6);
+}
+#onlineScreen .online-join-row > div { grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; }
+#onlineScreen .online-join-row label { font-size: 14px; }
+#onlineScreen :is(#onlineRoomCodeInput, #joinOnlineRoomButton) {
+  height: 68px;
+  min-height: 68px;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+#onlineScreen #onlineRoomCodeInput {
+  padding: 0 22px;
+  font-size: 24px;
+  font-weight: 700;
+  background: rgba(3, 12, 26, .62);
+}
+#onlineScreen #onlineRoomCodeInput::placeholder { color: rgba(230, 245, 255, .35); }
+#onlineScreen #onlineBackButton {
+  width: min(360px, 100%);
+  min-height: 64px;
+  margin: 32px auto 0;
+  border-radius: 16px;
+  background: rgba(4, 16, 32, .55);
+  box-shadow: none;
+}
+#onlineScreen :is(#createOnlineRoomButton, #joinOnlineRoomButton, #onlineBackButton):hover:not(:disabled) {
+  border-color: rgba(130, 250, 255, .85);
+  background: rgba(0, 150, 180, .26);
+  box-shadow: 0 0 22px rgba(0, 220, 255, .2);
+}
+#onlineScreen :is(button, input):focus-visible { outline: 2px solid #99f6e4; outline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  #onlineScreen .online-header { grid-template-columns: 1fr; gap: 16px; }
+  #onlineScreen .online-connection-badge { justify-self: start; margin-left: 100px; }
+}
+@media (max-width: 900px) {
+  #onlineScreen { padding: 24px 16px; }
+  #onlineScreen .online-shell { width: min(720px, 100%); padding: 32px 28px; }
+  #onlineScreen .online-join-row > div { grid-template-columns: 1fr; }
+  #onlineScreen #onlineBackButton { width: 100%; }
+}
+@media (max-width: 540px) {
+  #onlineScreen { padding: 16px 12px; }
+  #onlineScreen .online-shell { padding: 24px 20px; border-radius: 22px; }
+  #onlineScreen .online-title-wrap { gap: 12px; }
+  #onlineScreen .online-duel-icon { width: 52px; height: 52px; }
+  #onlineScreen .online-header h2 { font-size: 28px; }
+  #onlineScreen .online-title-copy p { font-size: 14px; }
+  #onlineScreen .online-connection-badge { margin-left: 0; }
+  #onlineScreen .online-entry-hint { font-size: 14px; }
+  #onlineScreen #createOnlineRoomButton { font-size: 20px; min-height: 72px; }
+  #onlineScreen .online-divider { font-size: 12px; gap: 10px; }
+}
+@media (max-height: 800px) and (min-width: 1101px) {
+  #onlineScreen { padding: 24px; }
+  #onlineScreen .online-shell { padding: 32px 48px; }
+  #onlineScreen .online-header { margin-bottom: 24px; }
+}
